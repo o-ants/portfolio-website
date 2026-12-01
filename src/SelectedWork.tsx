@@ -263,8 +263,7 @@ export default function SelectedWork({ language }: { language: Language }) {
   return (
     <section id="work" className="selected-section work-gallery" aria-labelledby="selected-title">
       <div className="section-heading">
-        <h2 id="selected-title"><span className="section-index">01 /</span>{text.selected}</h2>
-        <p>{text.selectedText}</p>
+        <h2 id="selected-title"><span className="section-index">Case/01</span>Selected Projects</h2>
       </div>
       <div ref={track} className="work-track" style={{ '--work-steps': totalSteps } as CSSProperties}>
         <div ref={scene} className="work-scene">
