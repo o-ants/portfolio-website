@@ -17,16 +17,15 @@ export function deckPose(index: number, position: number, selected: number | nul
   if (selected !== null) {
     const offset = index - selected
     const side = Math.sign(offset)
-    const activeHeight = Math.min(.88, .42 * height / cardHeight)
-    if (!side) return [0, reduced ? 0 : 24, 0, .75, activeHeight]
+    if (!side) return [0, 0, 0, 1, 1]
 
     scale = mix(.62, .9, depth)
     z = reduced ? 0 : mix(-120, -15, depth)
     angle = reduced ? -34 : -60
     scaleY = scale * (reduced ? .68 : 1)
-    const gap = cardHeight * activeHeight / 2 / (reduced ? 1 : 1 - 24 / perspective) + Math.max(4, height * .009)
+    const gap = cardHeight / 2 + Math.max(4, height * .009)
     const neighbors = side < 0 ? selected : last - selected
-    const step = Math.min(height * .059, (height * .46 - gap) / Math.max(1, neighbors - 1))
+    const step = clamp((height * .46 - gap) / Math.max(1, neighbors - 1), 0, height * .059)
     const nearEdge = -side * cardHeight * scaleY / 2
     const radians = angle * Math.PI / 180
     y = side * (gap + (Math.abs(offset) - 1) * step) * (1 - (z + nearEdge * Math.sin(radians)) / perspective) - nearEdge * Math.cos(radians)

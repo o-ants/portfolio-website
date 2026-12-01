@@ -2,9 +2,14 @@ import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from
 import { copy, type Language } from './content'
 import { clamp, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
+import folderBack from './assets/selected-work/folder-back.webp'
+import folderFront from './assets/selected-work/folder-front.webp'
 
 const last = selectedProjects.length - 1
+const foldSteps = 1.15
+const totalSteps = last + foldSteps * 2 + .5
 const detailEasing = 'cubic-bezier(.38,0,.25,1)'
+const smoothStep = (value: number) => value * value * (3 - 2 * value)
 
 function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProjects)[number]; alt?: string }) {
   return <img className="work-cover" src={project.image} alt={alt} width={1280} height={729} draggable={false} />
@@ -18,6 +23,7 @@ export default function SelectedWork({ language }: { language: Language }) {
   const track = useRef<HTMLDivElement>(null)
   const scene = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const deck = useRef<HTMLDivElement>(null)
   const cards = useRef<HTMLButtonElement[]>([])
   const dialog = useRef<HTMLDialogElement>(null)
   const detailPanel = useRef<HTMLDivElement>(null)
@@ -37,8 +43,9 @@ export default function SelectedWork({ language }: { language: Language }) {
   const scrollMetrics = () => {
     const bounds = track.current!.getBoundingClientRect()
     const height = scene.current!.clientHeight
-    const interval = (bounds.height - height) / (last + .5)
-    return { height, interval, start: window.scrollY + bounds.top, position: clamp(-bounds.top / interval, 0, last), pinned: bounds.top <= 1 && bounds.bottom >= height - 1 }
+    const interval = Math.max(1, (bounds.height - height) / totalSteps)
+    const progress = clamp(-bounds.top / interval, 0, totalSteps)
+    return { height, interval, start: window.scrollY + bounds.top, progress, position: clamp(progress - foldSteps, 0, last), pinned: bounds.top <= 1 && bounds.bottom >= height - 1 }
   }
 
   useEffect(() => {
@@ -47,7 +54,7 @@ export default function SelectedWork({ language }: { language: Language }) {
     let frame = 0
     let previous = 0
     let position = 0
-    let scrollReveal = false
+    let scrollProgress = 0
     let poses: number[][] = []
     let eased: number[][] = []
     let displayed = 0
@@ -56,12 +63,17 @@ export default function SelectedWork({ language }: { language: Language }) {
     const draw = (time: number) => {
       frame = 0
       if (phase.current !== 'stack') return
-      const { position: target, pinned } = scrollMetrics()
+      const { position: target, progress } = scrollMetrics()
       const dt = previous ? clamp(time - previous, 1, 64) : 16
       const response = (ms: number) => reduced.matches ? 1 : 1 - Math.exp(-dt / ms)
       position = Math.abs(position - target) < .0005 ? target : mix(position, target, response(78))
-      scrollReveal = pinned && (scrollReveal || target > 0)
-      const selected = focus.current ?? hover.current ?? touchSelection.current ?? (scrollReveal ? Math.round(position) : null)
+      scrollProgress = Math.abs(scrollProgress - progress) < .0005 ? progress : mix(scrollProgress, progress, response(78))
+      const fold = Math.min(clamp(scrollProgress / foldSteps, 0, 1), clamp((totalSteps - .5 - scrollProgress) / foldSteps, 0, 1))
+      const openness = smoothStep(fold)
+      const stageElement = stage.current!
+      stageElement.style.setProperty('--folder-open', String(reduced.matches ? Number(openness > .5) : openness))
+      deck.current!.inert = openness < .88
+      const selected = openness > .82 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
       if (label !== displayed) {
         displayed = label
@@ -70,7 +82,7 @@ export default function SelectedWork({ language }: { language: Language }) {
 
       const height = stage.current!.clientHeight
       const cardHeight = cards.current[0].offsetHeight
-      let moving = position !== target
+      let moving = position !== target || scrollProgress !== progress
       cards.current.forEach((card, index) => {
         const goal = deckPose(index, position, selected, last, height, cardHeight, reduced.matches)
         const amount = response(selected !== null && index !== selected ? 72 : 105)
@@ -109,7 +121,9 @@ export default function SelectedWork({ language }: { language: Language }) {
     const observer = new ResizeObserver(() => {
       poses = []
       eased = []
-      position = scrollMetrics().position
+      const metrics = scrollMetrics()
+      position = metrics.position
+      scrollProgress = metrics.progress
       schedule.current()
     })
     const galleryPanel = stage.current!
@@ -236,7 +250,7 @@ export default function SelectedWork({ language }: { language: Language }) {
         { transform: 'translateY(0)', opacity: 1 },
       ], { duration: 180, easing: 'ease-out' })
     } else if (!inDetail && (gesture.selected || Math.sign(steps) * (index - position) > .06)) {
-      window.scrollTo({ top: start + index * interval, behavior: reduced ? 'instant' : 'smooth' })
+      window.scrollTo({ top: start + (foldSteps + index) * interval, behavior: reduced ? 'instant' : 'smooth' })
     }
   }
 
@@ -247,7 +261,7 @@ export default function SelectedWork({ language }: { language: Language }) {
         <h2 id="selected-title"><span className="section-index">01 /</span>{text.selected}</h2>
         <p>{text.selectedText}</p>
       </div>
-      <div ref={track} className="work-track" style={{ '--work-steps': last + .5 } as CSSProperties}>
+      <div ref={track} className="work-track" style={{ '--work-steps': totalSteps } as CSSProperties}>
         <div ref={scene} className="work-scene">
           <div ref={stage} className="work-panel"
             onPointerMove={event => {
@@ -265,9 +279,8 @@ export default function SelectedWork({ language }: { language: Language }) {
             onTouchMove={moveTouch}
             onTouchEnd={event => finishTouch(event)}
             onTouchCancel={() => { touch.current = null; schedule.current() }}>
-            <div className="work-active"><small>{selectedProjects[active].category}</small><span>{selectedProjects[active].title}</span></div>
-            <span className="work-count">{selectedProjects.length} {language === 'ru' ? 'проектов' : 'projects'}</span>
-            <div className="work-deck">
+            <div className="work-folder work-folder-back" aria-hidden="true"><img src={folderBack} alt="" draggable={false} /></div>
+            <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
                 <button key={item.title} ref={element => { if (element) cards.current[index] = element }}
                   type="button" className="work-card" style={{ zIndex: index }}
@@ -288,10 +301,10 @@ export default function SelectedWork({ language }: { language: Language }) {
                     }
                   }}>
                   <ProjectVisual project={item} />
-                  <span className="work-arrow" aria-hidden="true">↗</span>
                 </button>
               ))}
             </div>
+            <div className="work-folder work-folder-front" aria-hidden="true"><img src={folderFront} alt="" draggable={false} /></div>
             {mobileAction && <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>}
           </div>
         </div>
