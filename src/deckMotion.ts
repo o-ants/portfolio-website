@@ -1,4 +1,5 @@
 const perspective = 1240
+export const deckFoldAngle = 60
 
 export const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 export const mix = (from: number, to: number, amount: number) => from + (to - from) * amount
@@ -11,7 +12,7 @@ export function deckPose(index: number, position: number, selected: number | nul
   let scale = mix(.62, .92, depth)
   let y = (distance * step + mix(-span / 2, span * .33, position / last)) * height
   let z = reduced ? 0 : mix(-125, 4, depth)
-  let angle = reduced ? -34 : mix(-51, -60, clamp(Math.abs(distance) / 2, 0, 1))
+  let angle = reduced ? -34 : mix(-51, -deckFoldAngle, clamp(Math.abs(distance) / 2, 0, 1))
   let scaleY = scale * (reduced ? .77 : 1)
 
   if (selected !== null) {
@@ -21,7 +22,7 @@ export function deckPose(index: number, position: number, selected: number | nul
 
     scale = mix(.62, .9, depth)
     z = reduced ? 0 : mix(-120, -15, depth)
-    angle = reduced ? -34 : -60
+    angle = reduced ? -34 : -deckFoldAngle
     scaleY = scale * (reduced ? .68 : 1)
     const gap = cardHeight / 2 + Math.max(4, height * .009)
     const neighbors = side < 0 ? selected : last - selected

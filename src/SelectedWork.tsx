@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
 import { copy, type Language } from './content'
-import { clamp, deckPose, mix, swipeSteps } from './deckMotion'
+import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
 import folderBack from './assets/selected-work/folder-back.webp'
 import folderFront from './assets/selected-work/folder-front.webp'
+import folderTabs from './assets/selected-work/folder-tabs.webp'
+import folderInk from './assets/selected-work/folder-ink.webp'
 
 const last = selectedProjects.length - 1
 const foldSteps = 1.15
@@ -72,6 +74,9 @@ export default function SelectedWork({ language }: { language: Language }) {
       const openness = smoothStep(fold)
       const stageElement = stage.current!
       stageElement.style.setProperty('--folder-open', String(reduced.matches ? Number(openness > .5) : openness))
+      const coverTurn = smoothStep(clamp(fold / .74, 0, 1))
+      stageElement.style.setProperty('--folder-angle', `${reduced.matches ? 0 : coverTurn * deckFoldAngle}deg`)
+      stageElement.style.setProperty('--folder-ink-offset', `${reduced.matches ? 0 : coverTurn * 14}%`)
       deck.current!.inert = openness < .88
       const selected = openness > .82 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
@@ -279,7 +284,10 @@ export default function SelectedWork({ language }: { language: Language }) {
             onTouchMove={moveTouch}
             onTouchEnd={event => finishTouch(event)}
             onTouchCancel={() => { touch.current = null; schedule.current() }}>
-            <div className="work-folder work-folder-back" aria-hidden="true"><img src={folderBack} alt="" draggable={false} /></div>
+            <div className="work-folder work-folder-back" aria-hidden="true">
+              <img className="work-folder-back-cover" src={folderBack} alt="" draggable={false} />
+              <img className="work-folder-tabs" src={folderTabs} alt="" draggable={false} />
+            </div>
             <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
                 <button key={item.title} ref={element => { if (element) cards.current[index] = element }}
@@ -304,7 +312,10 @@ export default function SelectedWork({ language }: { language: Language }) {
                 </button>
               ))}
             </div>
-            <div className="work-folder work-folder-front" aria-hidden="true"><img src={folderFront} alt="" draggable={false} /></div>
+            <div className="work-folder work-folder-front" aria-hidden="true">
+              <img className="work-folder-face" src={folderFront} alt="" draggable={false} />
+              <img className="work-folder-ink" src={folderInk} alt="" draggable={false} />
+            </div>
             {mobileAction && <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>}
           </div>
         </div>
