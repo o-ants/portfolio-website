@@ -1,20 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
-import { bankingRegulations, copy, otherProjects, projects, type Language } from './content'
+import { copy, type Language } from './content'
 import { clamp, deckPose, mix, swipeSteps } from './deckMotion'
+import { selectedProjects } from './selectedProjects'
 
-const selectedProjects = [...projects, ...otherProjects.slice(0, 3), bankingRegulations]
 const last = selectedProjects.length - 1
 const detailEasing = 'cubic-bezier(.38,0,.25,1)'
 
-function category(project: (typeof selectedProjects)[number]) {
-  return 'type' in project ? project.type : 'group' in project ? project.group : 'Sber Bank'
-}
-
-function ProjectVisual({ index, language }: { index: number; language: Language }) {
-  const project = selectedProjects[index]
-  return 'image' in project
-    ? <img className="work-cover" src={project.image} alt={language === 'ru' ? 'Дашборд банковских нормативов Сбера' : 'Sber Bank banking regulations dashboard'} draggable={false} />
-    : <span className="work-placeholder"><strong>{project.title}</strong><small>{copy[language].image}</small></span>
+function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProjects)[number]; alt?: string }) {
+  return <img className="work-cover" src={project.image} alt={alt} width={1280} height={729} draggable={false} />
 }
 
 export default function SelectedWork({ language }: { language: Language }) {
@@ -272,7 +265,7 @@ export default function SelectedWork({ language }: { language: Language }) {
             onTouchMove={moveTouch}
             onTouchEnd={event => finishTouch(event)}
             onTouchCancel={() => { touch.current = null; schedule.current() }}>
-            <div className="work-active"><small>{category(selectedProjects[active])}</small><span>{selectedProjects[active].title}</span></div>
+            <div className="work-active"><small>{selectedProjects[active].category}</small><span>{selectedProjects[active].title}</span></div>
             <span className="work-count">{selectedProjects.length} {language === 'ru' ? 'проектов' : 'projects'}</span>
             <div className="work-deck">
               {selectedProjects.map((item, index) => (
@@ -294,7 +287,7 @@ export default function SelectedWork({ language }: { language: Language }) {
                       open(event.detail ? hovered ?? index : index)
                     }
                   }}>
-                  <ProjectVisual index={index} language={language} />
+                  <ProjectVisual project={item} />
                   <span className="work-arrow" aria-hidden="true">↗</span>
                 </button>
               ))}
@@ -312,10 +305,10 @@ export default function SelectedWork({ language }: { language: Language }) {
           </div>
           {project && detail !== null && <div className="work-detail-body">
             <div className="work-detail-intro">
-              <div><small>{category(project)}</small><h2 id="work-case-title">{project.title}</h2></div>
-              <p>{'en' in project ? project[language] : 'image' in project ? text.soon : text.placeholder}</p>
+              <div><small>{project.category}</small><h2 id="work-case-title">{project.title}</h2></div>
+              <p lang="en">{project.description}</p>
             </div>
-            <div className="work-case-visual"><ProjectVisual index={detail} language={language} /></div>
+            <div className="work-case-visual"><ProjectVisual project={project} alt={`${text.preview}: ${project.title}`} /></div>
           </div>}
         </div>
       </dialog>
