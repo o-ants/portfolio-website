@@ -1,30 +1,9 @@
-import { useState } from 'react'
-import { copy, otherProjects, type Language } from './content'
-
-export default function OtherProjects({ language, onOpen }: { language: Language; onOpen: (index: number) => void }) {
-  const [paused, setPaused] = useState(false)
-  const text = copy[language]
-  const rows = [otherProjects.map((_, index) => index), [3, 4, 0, 1, 2]]
-  return <section className="other-section" id="other" aria-labelledby="other-title">
-    <div className="section-heading reveal"><h2 id="other-title"><span className="section-index">02 /</span>{text.other}</h2><p>{text.otherText}</p></div>
-    <div className={`project-marquees${paused ? ' is-paused' : ''}`}>
-      {rows.map((row, rowIndex) => <div className={`project-marquee row-${rowIndex}`} key={rowIndex}>
-        <div className="marquee-track">
-          {[0, 1].map(duplicate => <div className="marquee-group" key={duplicate} aria-hidden={duplicate === 1 ? true : undefined}>
-            {row.map(index => {
-              const item = otherProjects[index]
-              return <article className="marquee-card" key={item.title}>
-                <button className="marquee-card-button" tabIndex={duplicate === 1 ? -1 : undefined} onClick={() => onOpen(index + 3)} aria-label={`${text.preview}: ${item.title}`}>
-                  <span className="marquee-card-top"><span>0{index + 1}</span><span>{item.group}</span></span>
-                  <span className="marquee-placeholder"><span aria-hidden="true">+</span><small>{text.image}</small></span>
-                  <span className="marquee-card-caption"><strong>{item.title}</strong><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></span>
-                </button>
-              </article>
-            })}
-          </div>)}
-        </div>
-      </div>)}
-    </div>
-    <div className="gallery-bottom marquee-bottom"><span>{language === 'en' ? 'Small initiatives. Different perspectives.' : 'Небольшие инициативы. Разные взгляды.'}</span><button className="marquee-pause" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? (language === 'en' ? 'Play animation' : 'Продолжить анимацию') : (language === 'en' ? 'Pause animation' : 'Остановить анимацию')}</button></div>
-  </section>
-}
+import { useEffect, useRef } from 'react'
+import { clamp, mix } from './deckMotion'
+import type { Language } from './content'
+import basket from './assets/layout/0.png'
+import delivery from './assets/layout/1.png'
+import banking from './assets/layout/2.png'
+import recipes from './assets/layout/3.jpg'
+const projects=[{title:'X5 Group — Market basket analysis',tags:['FoodTech','B2C','Web'],text:'Designed a web and mobile experience turning food habits into healthy product picks with one-tap cart sync across two retail apps',image:basket},{title:'Pyaterochka — Heavy Item Delivery',tags:['E-commerce','B2C','Delivery'],text:'Designed an end-to-end in-app delivery experience for a grocery retailer, allowing customers to shop in-store and have heavy purchases delivered to their doorstep',image:delivery},{title:'Sber CIB — Banking Analytics Platform',tags:['FinTech','Web','B2B'],text:'An internal analytics platform designed to help bank analysts monitor and analyze CIB performance indicators and regulatory metrics.',image:banking},{title:'X5 Group — Recipes Made Simple',tags:['FinTech','Accessibility','Inclusive Design'],text:'Designed an accessible recipe website for a charitable foundation, with plain-language instructions, audio-supported recipes, and difficulty levels',image:recipes}]
+export default function OtherProjects(_: {language:Language;onOpen:(index:number)=>void}){const rail=useRef<HTMLDivElement>(null);useEffect(()=>{const el=rail.current!;const reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;let previous=0;const current=projects.map(()=>0);const draw=(now:number)=>{frame=0;const bounds=el.getBoundingClientRect();const response=1-Math.exp(-Math.min(64,now-(previous||now-16))/78);previous=now;let unsettled=false;Array.from(el.children).forEach((child,i)=>{const card=child as HTMLElement;const rect=card.getBoundingClientRect();const distance=(rect.left+rect.width/2-(bounds.left+bounds.width/2))/bounds.width;const target=reduced.matches?0:clamp(distance,-1,1);current[i]=mix(current[i],target,response);if(Math.abs(current[i]-target)>.001)unsettled=true;card.style.setProperty('--rail-turn',String(current[i]));});if(unsettled)frame=requestAnimationFrame(draw)};const schedule=()=>{if(!frame)frame=requestAnimationFrame(draw)};const wheel=(e:WheelEvent)=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?el.clientWidth:1);if((delta>0&&el.scrollLeft<el.scrollWidth-el.clientWidth-1)||(delta<0&&el.scrollLeft>1)){e.preventDefault();el.scrollLeft+=delta}};el.addEventListener('scroll',schedule,{passive:true});el.addEventListener('wheel',wheel,{passive:false});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);schedule();return()=>{cancelAnimationFrame(frame);el.removeEventListener('scroll',schedule);el.removeEventListener('wheel',wheel);window.removeEventListener('resize',schedule);reduced.removeEventListener('change',schedule)}},[]);return <section className="folio-other" id="other"><div className="folio-heading"><span>Case/02</span><h2>Other Projects</h2></div><div className="folio-rail" ref={rail} tabIndex={0} role="region" aria-label="Other projects, horizontally scrollable">{projects.map(p=><article className="folio-small-card" key={p.title}><div className="folio-small-content"><ul>{p.tags.map(t=><li key={t}>{t}</li>)}</ul><h3>{p.title}</h3><p>{p.text}</p></div><img src={p.image} alt={`${p.title} interface preview`} draggable="false"/></article>)}</div></section>}
