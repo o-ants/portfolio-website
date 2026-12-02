@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
+import { useEffect, useRef, useState, useId, type CSSProperties, type TouchEvent } from 'react'
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
@@ -13,7 +13,8 @@ const detailEasing = 'cubic-bezier(.38,0,.25,1)'
 const smoothStep = (value: number) => value * value * (3 - 2 * value)
 
 function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProjects)[number]; alt?: string }) {
-  return <img className="work-cover" src={project.image} alt={alt} width={1280} height={729} draggable={false} />
+  const logoId = useId().replace(/:/g, '')
+  return <span className="work-project-visual"><img className="work-cover" src={project.image} alt={alt} width={1280} height={729} draggable={false} />{project.title === 'Romb Finance' && <svg className="work-logo-correction" viewBox="0 0 1280 729" aria-hidden="true"><defs><filter id={`${logoId}-ink`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="2 -1 0 0 0 2 -1 0 0 0 2 -1 0 0 0 0 0 0 1 0"/></filter><clipPath id={`${logoId}-clip`}><rect x="32" y="108" width="52" height="52" rx="12"/></clipPath></defs><image href={project.image} width="1280" height="729" filter={`url(#${logoId}-ink)`} clipPath={`url(#${logoId}-clip)`}/></svg>}</span>
 }
 
 export default function SelectedWork({ language }: { language: Language }) {
@@ -294,7 +295,7 @@ export default function SelectedWork({ language }: { language: Language }) {
             <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
                 <button key={item.title} ref={element => { if (element) cards.current[index] = element }}
-                  type="button" className="work-card" style={{ zIndex: index }}
+                  type="button" className="work-card" style={{ zIndex: index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
                   aria-label={`${text.preview}: ${item.title}`}
                   onFocus={event => { if (phase.current === 'stack' && event.currentTarget.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
