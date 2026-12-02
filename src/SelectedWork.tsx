@@ -101,7 +101,10 @@ export default function SelectedWork({ language }: { language: Language }) {
         const pose = openness < .999 ? goal : interpolate(poses[index], eased[index])
         poses[index] = pose
         const [y, z, angle, scaleX, scaleY] = pose
-        card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${angle}deg) scale(${scaleX}, ${scaleY})`
+        // Keep the nearest projected edge inside the shared folder width.
+        const projectedDepth = cardHeight * scaleY * Math.abs(Math.sin(angle * Math.PI / 180)) / 2
+        const fit = Math.min(1, (1 - z / 1240) / (scaleX + projectedDepth / 1240))
+        card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${angle}deg) scale(${scaleX * fit}, ${scaleY * fit})`
         card.style.setProperty('--shade', String(Math.min(.16, Math.abs(index - (selected ?? position)) * .02)))
         moving ||= pose.some((value, axis) => value !== goal[axis]) || eased[index].some((value, axis) => value !== goal[axis])
       })
