@@ -74,3 +74,8 @@
 .folio-about-grid>div>p,.folio-about-grid .folio-exploring{max-width:600px}
 
 .folio-about{max-width:1280px;margin-inline:0 auto}
+
+/* Clockwise seven-colour border; playback speed changes without restarting its phase. */
+@property --card-border-angle{syntax:"<angle>";initial-value:0deg;inherits:true}
+.folio-small-card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;padding:2px;background:conic-gradient(from var(--card-border-angle),#1677ff,#8b5cf6,#ec4899,#f97316,#e8d923,#43c853,#16bca0,#1677ff);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.72;transition:opacity .2s}
+.folio-small-card:hover::after{opacity:1}
