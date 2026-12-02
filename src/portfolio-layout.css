@@ -52,3 +52,8 @@
 .is-mobile .folio-screen{position:absolute;left:42px;top:0;width:240px;height:280px;z-index:1}
 .is-mobile .folio-screen.is-back{left:290px;top:54px;width:220px;height:250px;z-index:0}
 @media(max-width:760px){.folio-small-card{flex-basis:min(590px,88vw)}.folio-small-content{padding:24px 20px 0;height:188px}.folio-small-content h3{font-size:18px}.folio-small-content li{font-size:10px;padding:3px 6px}.folio-small-content p{font-size:12px;line-height:1.2}.folio-card-arrow{right:20px;top:24px;width:28px;height:28px}.folio-card-visual{margin-inline:20px}.is-mobile .folio-screen{left:3%;width:52%}.is-mobile .folio-screen.is-back{left:54%;width:46%}}
+
+/* Keep the lower screen edge straight; avoid perspective resampling of UI text. */
+.folio-screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.folio-rail{perspective:none}
+.folio-small-card{transform:none}
