@@ -36,3 +36,19 @@
 .folio-footer h2{--new-york-opsz:48}
 @media(max-width:1100px){.folio-hero h1{--new-york-opsz:36}.folio-heading h2,.folio-about h3{--new-york-opsz:34.5}}
 @media(max-width:760px){.folio-hero h1{--new-york-opsz:27}.work-gallery .section-heading h2,.folio-heading h2,.folio-about h3{--new-york-opsz:28.5}.folio-footer h2{--new-york-opsz:37.5}}
+
+/* Other Projects: measured from Figma 502:106605, original source screens. */
+.folio-small-card{height:480px;flex-basis:590px;border:1px solid #ffffff24;background:#111;border-radius:24px}
+.folio-small-content{padding:32px 32px 0;height:188px}
+.folio-small-content ul{gap:8px;margin-bottom:10px;min-height:26px;padding-right:44px;align-items:center}
+.folio-small-content li{font-size:14px;line-height:18px;padding:3px 10px;white-space:nowrap}
+.folio-small-content h3{font-size:22px;line-height:1.01;margin-bottom:8px;font-weight:500}
+.folio-small-content p{font-size:14px;line-height:1.01}
+.folio-card-arrow{width:36px;height:36px;right:32px;top:32px}
+.folio-card-visual{position:relative;margin:10px 32px 0;height:280px;overflow:hidden}
+.folio-screen{border:1px solid #ffffff20;background:#242725;border-radius:20px;padding:10px;overflow:hidden;height:305px}
+.folio-screen img{display:block;width:100%;height:auto;border-radius:10px 10px 0 0}
+.folio-card-visual.is-mobile{margin-top:10px;height:280px;overflow:visible}
+.is-mobile .folio-screen{position:absolute;left:42px;top:0;width:240px;height:280px;z-index:1}
+.is-mobile .folio-screen.is-back{left:290px;top:54px;width:220px;height:250px;z-index:0}
+@media(max-width:760px){.folio-small-card{flex-basis:min(590px,88vw)}.folio-small-content{padding:24px 20px 0;height:188px}.folio-small-content h3{font-size:18px}.folio-small-content li{font-size:10px;padding:3px 6px}.folio-small-content p{font-size:12px;line-height:1.2}.folio-card-arrow{right:20px;top:24px;width:28px;height:28px}.folio-card-visual{margin-inline:20px}.is-mobile .folio-screen{left:3%;width:52%}.is-mobile .folio-screen.is-back{left:54%;width:46%}}
