@@ -4,7 +4,7 @@
 @media(max-width:1100px){.folio-header,.folio-header nav{font-size:20px}.folio-hero h1{font-size:48px}.folio-greeting{padding:0}.folio-about-grid{gap:40px}.folio-about p{font-size:20px}.folio-heading h2,.folio-about h3{font-size:46px}}
 @media(max-width:760px){.folio-header{font-size:17px;padding-top:30px;flex-wrap:wrap;gap:25px}.folio-header nav{font-size:16px;gap:18px}.folio-languages{font-size:14px;gap:10px}.folio-hero{padding:70px 0;min-height:0}.folio-greeting{margin-bottom:45px}.folio-greeting p{font-size:28px}.folio-greeting p span{font-size:30px}.folio-greeting>span{font-size:16px}.folio-hero h1{font-size:36px}.folio-intro{font-size:20px;margin-top:35px}.folio-other,.folio-about,.folio-experience{padding:65px 0}.folio-heading h2,.folio-about h3{font-size:38px}.folio-rail{margin-top:30px}.folio-small-card{flex-basis:min(590px,88vw);height:480px}.folio-small-content{padding:24px}.folio-small-card>img{width:calc(100% - 48px);margin-inline:24px}.folio-about-grid{grid-template-columns:1fr;margin-top:40px}.folio-about-grid>img{max-width:544px}.folio-job strong{font-size:28px}.folio-job small,.folio-job-date{font-size:16px}.folio-job button{gap:14px}.folio-chevron{width:32px;height:32px;flex-shrink:0}.folio-job-panel p{font-size:20px;padding-right:0}.folio-footer h2{font-size:50px}.folio-footer>p{font-size:20px}.folio-contact{gap:22px;flex-wrap:wrap;font-size:18px}}
 @media(prefers-reduced-motion:reduce){.folio-small-card{transform:none}.folio-job-panel{transition:none}}
-@font-face{font-family:"Suisse Int'l";src:url('./assets/layout/SuisseIntl-Regular.otf');font-weight:400;font-display:swap}@font-face{font-family:"Suisse Int'l";src:url('./assets/layout/SuisseIntl-Medium.otf');font-weight:500 700;font-display:swap}@font-face{font-family:"New York";src:url('./assets/layout/NewYork.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:"Suisse Int'l";src:url('./assets/layout/SuisseIntl-Regular.otf');font-weight:400;font-display:swap}@font-face{font-family:"Suisse Int'l";src:url('./assets/layout/SuisseIntl-Medium.otf');font-weight:500 700;font-display:swap}@font-face{font-family:"New York";src:url('./assets/layout/NewYork.ttf') format('truetype');font-style:normal;font-weight:400 1000;font-display:swap}
 .folio-small-card:last-child>img{object-fit:cover;object-position:top}
 .folio-contact button{padding:0;text-align:left;font-size:inherit}.folio-contact button:hover{text-decoration:underline;text-underline-offset:6px}.folio-copy-status{display:block;min-height:22px;font-size:14px;margin-top:12px}.folio-footer>small{margin-top:16px}
 .folio-greeting>.folio-pending{font-size:24px}.folio-small-card:nth-child(3)>img{object-fit:cover;object-position:top;border-radius:16px}
@@ -25,3 +25,14 @@
 .folio-hero-highlight{color:#fff194}.folio-small-content .folio-tag-audience{background:transparent;color:#a0a0a0;border-color:#ffffff40}.folio-small-content li{color:#a0a0a0}.folio-small-content p{color:#8e8e8e}
 .folio-header{position:sticky;top:24px;z-index:100;background:#181818f5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 @media(max-width:760px){.folio-header{top:12px}}
+
+/* Exact New York Regular instance from the approved Figma handoff. */
+.folio-hero h1,.work-gallery .section-heading h2,.folio-heading h2,.folio-about h3,.folio-footer h2{font-style:normal;font-weight:400;font-optical-sizing:none}
+.folio-hero h1{letter-spacing:-.025em}
+@media(min-width:1101px){.folio-other .folio-heading h2,.folio-about .folio-heading h2,.folio-experience .folio-heading h2{line-height:74px;letter-spacing:-.025em}}
+
+/* Match the exported Figma outlines: 42 optical points at 56px, not opsz 256. */
+.folio-hero h1,.work-gallery .section-heading h2,.folio-heading h2,.folio-about h3,.folio-footer h2{font-variation-settings:"opsz" var(--new-york-opsz,42),"wght" 400}
+.folio-footer h2{--new-york-opsz:48}
+@media(max-width:1100px){.folio-hero h1{--new-york-opsz:36}.folio-heading h2,.folio-about h3{--new-york-opsz:34.5}}
+@media(max-width:760px){.folio-hero h1{--new-york-opsz:27}.work-gallery .section-heading h2,.folio-heading h2,.folio-about h3{--new-york-opsz:28.5}.folio-footer h2{--new-york-opsz:37.5}}
