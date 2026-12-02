@@ -4,7 +4,6 @@ import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
 import folderBack from './assets/selected-work/folder-back.webp'
 import folderFront from './assets/selected-work/folder-front.webp'
-import folderTabs from './assets/selected-work/folder-tabs.webp'
 import folderInk from './assets/selected-work/folder-ink.webp'
 
 const last = selectedProjects.length - 1
@@ -74,22 +73,24 @@ export default function SelectedWork({ language }: { language: Language }) {
       const openness = smoothStep(fold)
       const stageElement = stage.current!
       stageElement.style.setProperty('--folder-open', String(reduced.matches ? Number(openness > .5) : openness))
-      const coverTurn = smoothStep(clamp(fold / .74, 0, 1))
+      const coverTurn = openness
       stageElement.style.setProperty('--folder-angle', `${reduced.matches ? 0 : coverTurn * deckFoldAngle}deg`)
-      stageElement.style.setProperty('--folder-ink-offset', `${reduced.matches ? 0 : coverTurn * 14}%`)
-      deck.current!.inert = openness < .88
-      const selected = openness > .82 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
+      deck.current!.inert = openness < .999
+      const selected = openness >= .999 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
       if (label !== displayed) {
         displayed = label
         setActive(label)
       }
 
-      const height = stage.current!.clientHeight
+      const height = deck.current!.clientHeight
       const cardHeight = cards.current[0].offsetHeight
       let moving = position !== target || scrollProgress !== progress
       cards.current.forEach((card, index) => {
-        const goal = deckPose(index, position, selected, last, height, cardHeight, reduced.matches)
+        const openPose = deckPose(index, position, selected, last, height, cardHeight, reduced.matches)
+        // The real project tab remains part of its card throughout the fold.
+        const closedPose = [height * .13 + index * height * .008, -30 + index * 6, 0, .86 + index * .018, .86 + index * .018]
+        const goal = openPose.map((value, axis) => mix(closedPose[axis], value, openness))
         const amount = response(selected !== null && index !== selected ? 72 : 105)
         const interpolate = (from: number[] | undefined, to: number[]) => to.map((value, axis) => {
           const old = from?.[axis]
@@ -97,7 +98,7 @@ export default function SelectedWork({ language }: { language: Language }) {
           return mix(old, value, amount)
         })
         eased[index] = interpolate(eased[index], goal)
-        const pose = interpolate(poses[index], eased[index])
+        const pose = openness < .999 ? goal : interpolate(poses[index], eased[index])
         poses[index] = pose
         const [y, z, angle, scaleX, scaleY] = pose
         card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${angle}deg) scale(${scaleX}, ${scaleY})`
@@ -283,9 +284,9 @@ export default function SelectedWork({ language }: { language: Language }) {
             onTouchMove={moveTouch}
             onTouchEnd={event => finishTouch(event)}
             onTouchCancel={() => { touch.current = null; schedule.current() }}>
+            <div className="work-assembly">
             <div className="work-folder work-folder-back" aria-hidden="true">
               <img className="work-folder-back-cover" src={folderBack} alt="" draggable={false} />
-              <img className="work-folder-tabs" src={folderTabs} alt="" draggable={false} />
             </div>
             <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
@@ -314,6 +315,7 @@ export default function SelectedWork({ language }: { language: Language }) {
             <div className="work-folder work-folder-front" aria-hidden="true">
               <img className="work-folder-face" src={folderFront} alt="" draggable={false} />
               <img className="work-folder-ink" src={folderInk} alt="" draggable={false} />
+            </div>
             </div>
             {mobileAction && <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>}
           </div>
