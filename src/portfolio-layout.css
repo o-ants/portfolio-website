@@ -57,3 +57,9 @@
 .folio-screen{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .folio-rail{perspective:none}
 .folio-small-card{transform:none}
+
+/* Description typography and a shared bottom anchor for every screen preview. */
+.folio-small-content p{font-size:16px;line-height:1.375}
+.folio-small-content{height:auto}
+.folio-card-visual,.folio-card-visual.is-mobile{position:absolute;left:32px;right:32px;bottom:0;margin:0;height:280px}
+@media(max-width:760px){.folio-small-card{height:540px}.folio-card-visual,.folio-card-visual.is-mobile{left:20px;right:20px}}
