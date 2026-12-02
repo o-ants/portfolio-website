@@ -3,7 +3,7 @@ import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
 import folderBack from './assets/selected-work/folder-back.webp'
-import folderFront from './assets/selected-work/folder-front.webp'
+import folderFront from './assets/selected-work/folder-front.svg'
 import folderInk from './assets/selected-work/folder-ink.webp'
 
 const last = selectedProjects.length - 1
