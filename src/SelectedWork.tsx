@@ -312,7 +312,7 @@ export default function SelectedWork({ language }: { language: Language }) {
                       open(event.detail ? hovered ?? index : index)
                     }
                   }}>
-                  <ProjectVisual project={item} />
+                  <ProjectVisual project={item} /><span className="work-case-cta" aria-hidden="true">View Case Study</span>
                 </button>
               ))}
             </div>
