@@ -88,3 +88,25 @@
 .folio-header nav a{padding:9px 0;color:#fff}
 .folio-header nav a:first-child{padding:8px 16px;border:1px solid #737374;border-radius:24px;background:rgb(254 240 168 / 10%);line-height:22px}
 @media(max-width:760px){.folio-header{height:auto;min-height:72px;padding:16px;flex-wrap:wrap;gap:12px}.folio-header nav{gap:16px;flex-wrap:wrap;font-size:14px}.folio-header nav a:first-child{padding:8px 14px}}
+
+/* Navigation states occupy stable space, so switching never moves the labels. */
+.folio-header nav{gap:7px}
+.folio-header nav a,.folio-header nav a:first-child{padding:8px 16px;border:1px solid transparent;border-radius:24px;background:transparent;line-height:22px;transition:background .2s,border-color .2s,color .2s}
+.folio-header nav a[aria-current="location"]{background:rgb(254 240 168 / 10%);border-color:#737374}
+.folio-cv{opacity:1;cursor:default}
+.folio-cv,.folio-social a,.folio-view-all,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.folio-card-arrow{transition:background .2s,border-color .2s,color .2s,translate .2s}
+.folio-small-card{transition:border-color .2s,box-shadow .2s}
+.folio-header a:focus-visible,.folio-cv:focus-visible,.folio-social a:focus-visible,.folio-view-all:focus-visible,.folio-contact button:focus-visible,.folio-job button:focus-visible,.work-open:focus-visible,.work-detail-nav button:focus-visible{outline:2px solid #fff194;outline-offset:4px}
+@media(hover:hover){
+ .folio-header nav a:hover{background:#ffffff14;border-color:#737374}
+ .folio-header>a:hover,.folio-contact button:hover,.folio-view-all:hover{color:#fff194}
+ .folio-cv:hover,.folio-social a:hover,.work-open:hover,.work-detail-nav button:hover{background:#ffffff14;border-color:#dcdad6;box-shadow:0 0 16px #fff19412}
+ .folio-job button:hover{background:#ffffff06;color:#fff194}
+ .folio-job button:hover .folio-chevron{filter:brightness(1.4)}
+ .folio-small-card:hover{border-color:#ffffff60;box-shadow:0 0 20px #ffffff08}
+ .folio-small-card:hover .folio-card-arrow{background:#ffffff14;border-color:#dcdad6;color:#fff194;translate:2px -2px}
+ .work-card:hover::after{filter:brightness(1.25)}
+}
+@media(max-width:760px){.folio-header nav{gap:4px}.folio-header nav a,.folio-header nav a:first-child{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.folio-header nav a,.folio-cv,.folio-social a,.folio-view-all,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button,.folio-card-arrow,.folio-small-card{transition:none}}
