@@ -26,7 +26,7 @@ export default function SelectedWork({ language }: { language: Language }) {
   const scene = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const deck = useRef<HTMLDivElement>(null)
-  const cards = useRef<HTMLButtonElement[]>([])
+  const cards = useRef<HTMLDivElement[]>([])
   const dialog = useRef<HTMLDialogElement>(null)
   const detailPanel = useRef<HTMLDivElement>(null)
   const back = useRef<HTMLButtonElement>(null)
@@ -294,26 +294,15 @@ export default function SelectedWork({ language }: { language: Language }) {
             </div>
             <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
-                <button key={item.title} ref={element => { if (element) cards.current[index] = element }}
-                  type="button" className="work-card" style={{ zIndex: index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
+                <div key={item.title} ref={element => { if (element) cards.current[index] = element }}
+                  tabIndex={-1} className="work-card" style={{ zIndex: index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
                   aria-label={`${text.preview}: ${item.title}`}
                   onFocus={event => { if (phase.current === 'stack' && event.currentTarget.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
-                  onClick={event => {
-                    if (performance.now() - swipeEnd.current < 350) return
-                    if (event.detail && matchMedia('(pointer: coarse)').matches) {
-                      touchSelection.current = index
-                      focus.current = hover.current = null
-                      schedule.current()
-                    } else {
-                      const anchor = pointer.current
-                      const hovered = anchor && Math.hypot(event.clientX - anchor.x, event.clientY - anchor.y) < 5 ? hover.current : null
-                      open(event.detail ? hovered ?? index : index)
-                    }
-                  }}>
-                  <ProjectVisual project={item} /><span className="work-case-cta" aria-hidden="true">View Case Study</span>
-                </button>
+                  >
+                  <ProjectVisual project={item} /><button type="button" className="work-case-cta" onClick={()=>open(index)} aria-label={`View Case Study: ${item.title}`}>View Case Study</button>
+                </div>
               ))}
             </div>
             <div className="work-folder work-folder-front" aria-hidden="true">
