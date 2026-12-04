@@ -147,7 +147,7 @@ export default function SelectedWork({ language }: { language: Language }) {
         // Space projected widths evenly between the front and back of the fan.
         const width = mix(frontCard.projectedWidth, backWidth, behind / layerSpan)
         const widthFit = width * cameraDepth / (scaleX + width * topDepth)
-        const finalFit = mix(widthFit, Math.min(fit, widthFit), reveal)
+        const finalFit = mix(widthFit, fit, reveal)
         const boundedY = boundedTop * (cameraDepth - finalFit * topDepth) - finalFit * topSlope
         card.style.zIndex = String(Math.round(paintLayer * 100))
         card.toggleAttribute('data-stowed', index !== label && reveal >= .999)

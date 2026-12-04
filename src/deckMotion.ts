@@ -23,12 +23,13 @@ export function deckPose(index: number, position: number, selected: number | nul
     const previewY = Math.max(raisedY, previewTop + cardHeight * previewScale / 2)
     if (index === selected) return [previewY, 0, 0, previewScale, previewScale]
 
-    // Keep sheets nearly upright as their top edges slide under the folder lip.
-    scale = mix(.66, .8, depth)
+    // Keep the preview's projected width as the sheet slides under the folder lip.
     z = reduced ? 0 : mix(-120, -15, depth)
     angle = reduced ? 0 : -12
-    scaleY = scale
     const radians = angle * Math.PI / 180
+    const topDepth = -cardHeight * Math.sin(radians) / (2 * perspective)
+    scale = previewScale * (1 - z / perspective) / (1 + previewScale * topDepth)
+    scaleY = scale
     const topEdge = -cardHeight * scaleY / 2
     const projectedY = height * (.52 + (last - layer) * .008)
     y = projectedY * (1 - (z + topEdge * Math.sin(radians)) / perspective) - topEdge * Math.cos(radians)
