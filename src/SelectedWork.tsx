@@ -4,7 +4,6 @@ import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
 import folderBack from './assets/selected-work/folder-back.webp'
 import folderFront from './assets/selected-work/folder-front.svg'
-import folderInk from './assets/selected-work/folder-ink.webp'
 
 const last = selectedProjects.length - 1
 const foldSteps = 1.15
@@ -61,6 +60,7 @@ export default function SelectedWork({ language }: { language: Language }) {
     let eased: number[][] = []
     let displayed = 0
     let action = false
+    const header = document.querySelector<HTMLElement>('.folio-header')
 
     const draw = (time: number) => {
       frame = 0
@@ -79,6 +79,7 @@ export default function SelectedWork({ language }: { language: Language }) {
       deck.current!.inert = openness < .999
       const selected = openness >= .999 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
+      const reveal = smoothStep(clamp((openness - .68) / .32, 0, 1))
       if (label !== displayed) {
         displayed = label
         setActive(label)
@@ -86,28 +87,72 @@ export default function SelectedWork({ language }: { language: Language }) {
 
       const height = deck.current!.clientHeight
       const cardHeight = cards.current[0].offsetHeight
+      const deckTop = deck.current!.getBoundingClientRect().top
+      const sceneTop = scene.current!.getBoundingClientRect().top
+      const headerInset = clamp((header?.getBoundingClientRect().bottom ?? sceneTop) - sceneTop, 0, height * .2)
+      const topLimit = sceneTop + headerInset + 10 - (deckTop + height / 2)
+      const topBand = Math.max(1, height * .025)
+      const closedFront = scrollProgress > totalSteps / 2 ? last : 0
       let moving = position !== target || scrollProgress !== progress
-      cards.current.forEach((card, index) => {
-        const openPose = deckPose(index, position, selected, last, height, cardHeight, reduced.matches)
+      const frameCards = cards.current.map((card, index) => {
+        const rank = index >= label ? index - label : last - index
+        const layer = last - rank
+        const closedLayer = last - Math.abs(index - closedFront)
+        const fanPose = deckPose(index, position, null, layer, last, height, cardHeight, topLimit, reduced.matches)
+        const previewPose = deckPose(index, position, label, layer, last, height, cardHeight, topLimit, reduced.matches)
         // The real project tab remains part of its card throughout the fold.
-        const closedPose = [height * .13 + index * height * .008, -30 + index * 6, 0, .86 + index * .018, .86 + index * .018]
-        const goal = openPose.map((value, axis) => mix(closedPose[axis], value, openness))
-        const amount = response(selected !== null && index !== selected ? 72 : 105)
+        const closedScale = .86 + closedLayer * .018
+        const closedPose = [height * .13 + closedLayer * height * .008, -30 + closedLayer * 6, 0, closedScale, closedScale]
+        const paintLayer = mix(closedLayer, layer, openness)
+        const goal = fanPose.map((value, axis) => mix(mix(closedPose[axis], value, openness), previewPose[axis], reveal))
+        const amount = response(index === label ? 105 : 72)
         const interpolate = (from: number[] | undefined, to: number[]) => to.map((value, axis) => {
           const old = from?.[axis]
           if (old === undefined || Math.abs(old - value) < (axis > 2 ? .001 : .1)) return value
           return mix(old, value, amount)
         })
         eased[index] = interpolate(eased[index], goal)
-        const pose = openness < .999 ? goal : interpolate(poses[index], eased[index])
+        const pose = interpolate(poses[index], eased[index])
         poses[index] = pose
         const [y, z, angle, scaleX, scaleY] = pose
         // Keep the nearest projected edge inside the shared folder width.
-        const projectedDepth = cardHeight * scaleY * Math.abs(Math.sin(angle * Math.PI / 180)) / 2
+        const radians = angle * Math.PI / 180
+        const topOffset = -cardHeight * scaleY / 2
+        const topDepth = topOffset * Math.sin(radians) / 1240
+        const projectedDepth = Math.abs(topDepth) * 1240
         const fit = Math.min(1, (1 - z / 1240) / (scaleX + projectedDepth / 1240))
-        card.style.transform = `translate3d(0, ${y}px, ${z}px) rotateX(${angle}deg) scale(${scaleX * fit}, ${scaleY * fit})`
-        card.style.setProperty('--shade', String(Math.min(.16, Math.abs(index - (selected ?? position)) * .02)))
+        const cameraDepth = 1 - z / 1240
+        const depthScale = cameraDepth - fit * topDepth
+        const topSlope = topOffset * Math.cos(radians)
+        const projectedTop = (y + fit * topSlope) / depthScale
+        const projectedWidth = scaleX * fit / depthScale
         moving ||= pose.some((value, axis) => value !== goal[axis]) || eased[index].some((value, axis) => value !== goal[axis])
+        return { card, index, paintLayer, z, angle, scaleX, scaleY, fit, cameraDepth, topDepth, topSlope, projectedTop, projectedWidth }
+      })
+
+      const frontCard = frameCards.reduce((front, card) => card.paintLayer > front.paintLayer ? card : front)
+      const backCard = frameCards.reduce((back, card) => card.paintLayer < back.paintLayer ? card : back)
+      const layerSpan = Math.max(1, frontCard.paintLayer - backCard.paintLayer)
+      const backWidth = Math.min(backCard.projectedWidth, frontCard.projectedWidth * (1 - .025 * layerSpan))
+      const tabSpacing = height * mix(.009, .049, openness)
+      const fanTop = Math.max(frontCard.projectedTop, topLimit + topBand + frontCard.paintLayer * tabSpacing)
+      frameCards.forEach(({ card, index, paintLayer, z, angle, scaleX, scaleY, fit, cameraDepth, topDepth, topSlope, projectedTop }) => {
+        const behind = frontCard.paintLayer - paintLayer
+        const alignedTop = fanTop - behind * tabSpacing
+        const top = mix(projectedTop, alignedTop, 1 - reveal)
+        // Compress the upper part of the fan smoothly so adjacent tabs stay in order.
+        const boundedTop = top < topLimit + topBand
+          ? topLimit + topBand * Math.exp((top - topLimit - topBand) / topBand)
+          : top
+        // Space projected widths evenly between the front and back of the fan.
+        const width = mix(frontCard.projectedWidth, backWidth, behind / layerSpan)
+        const widthFit = width * cameraDepth / (scaleX + width * topDepth)
+        const finalFit = mix(widthFit, Math.min(fit, widthFit), reveal)
+        const boundedY = boundedTop * (cameraDepth - finalFit * topDepth) - finalFit * topSlope
+        card.style.zIndex = String(Math.round(paintLayer * 100))
+        card.toggleAttribute('data-stowed', index !== label && reveal >= .999)
+        card.style.transform = `translate3d(0, ${boundedY}px, ${z}px) rotateX(${angle}deg) scale(${scaleX * finalFit}, ${scaleY * finalFit})`
+        card.style.setProperty('--shade', String(Math.min(.16, Math.abs(index - (selected ?? position)) * .02)))
       })
       const showAction = coarse.matches && selected !== null && Math.abs(poses[selected][2]) <= 2
       if (showAction !== action) {
@@ -180,14 +225,17 @@ export default function SelectedWork({ language }: { language: Language }) {
 
   useEffect(() => {
     if (detail === null || phase.current !== 'opening') return
-    dialog.current!.showModal()
+    const caseDialog = dialog.current!
+    const outgoing = scene.current!.closest<HTMLElement>('.page') ?? scene.current!
+    caseDialog.showModal()
     detailPanel.current!.scrollTop = 0
     back.current!.focus({ preventScroll: true })
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const travel = caseDialog.clientHeight
     const options: KeyframeAnimationOptions = { duration: reduced ? 110 : 620, easing: detailEasing, fill: 'both' }
     animations.current = [
-      scene.current!.animate(reduced ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], options),
-      detailPanel.current!.animate(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], options),
+      outgoing.animate(reduced ? [{ opacity: 1 }, { opacity: 1 }] : [{ transform: 'translateY(0)' }, { transform: `translateY(${-travel}px)` }], options),
+      detailPanel.current!.animate(reduced ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${travel}px)` }, { transform: 'translateY(0)' }], options),
     ]
     void Promise.all(animations.current.map(animation => animation.finished)).then(() => {
       if (phase.current === 'opening') phase.current = 'detail'
@@ -295,10 +343,10 @@ export default function SelectedWork({ language }: { language: Language }) {
             <div ref={deck} className="work-deck" inert>
               {selectedProjects.map((item, index) => (
                 <div key={item.title} ref={element => { if (element) cards.current[index] = element }}
-                  tabIndex={-1} className="work-card" style={{ zIndex: index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
+                  tabIndex={-1} className="work-card" style={{ zIndex: last - index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
                   aria-label={`${text.preview}: ${item.title}`}
-                  onFocus={event => { if (phase.current === 'stack' && event.currentTarget.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
+                  onFocus={event => { if (phase.current === 'stack' && event.target.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
                   >
                   <ProjectVisual project={item} /><button type="button" className="work-case-cta" onClick={()=>open(index)} aria-label={`View Case Study: ${item.title}`}>View Case Study</button>
@@ -307,7 +355,12 @@ export default function SelectedWork({ language }: { language: Language }) {
             </div>
             <div className="work-folder work-folder-front" aria-hidden="true">
               <img className="work-folder-face" src={folderFront} alt="" draggable={false} />
-              <img className="work-folder-ink" src={folderInk} alt="" draggable={false} />
+              <svg className="work-folder-ink" viewBox="0 0 866 910" textRendering="geometricPrecision">
+                <text x="3" y="52" fontSize="54" textLength="449" lengthAdjust="spacingAndGlyphs">OLGA ANTSINOVA</text>
+                <text className="work-folder-title" x="0" y="474" fontSize="324" textLength="766" lengthAdjust="spacingAndGlyphs">Work.</text>
+                <text x="3" y="726" fontSize="78" textLength="389" lengthAdjust="spacingAndGlyphs">2021–2026</text>
+                <text x="3" y="898" fontSize="54" textLength="862" lengthAdjust="spacingAndGlyphs">Five projects across product design.</text>
+              </svg>
             </div>
             </div>
             {mobileAction && <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>}

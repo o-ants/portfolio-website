@@ -70,13 +70,30 @@
 .work-folder-back {z-index:0;transform-origin:50% 100%;transform:perspective(6000px) rotateX(var(--folder-angle,0deg))}
 .work-folder-front {
   z-index:2;transform-origin:50% 100%;
-  transform:perspective(6000px) rotateX(calc(-1.75 * var(--folder-angle,0deg)));
+  transform:perspective(6000px) rotateX(calc(-1.3 * var(--folder-angle,0deg)));
   opacity:1;backface-visibility:hidden;
 }
 .work-folder .work-folder-face {bottom:0}
-.work-folder .work-folder-ink {width:calc(433 / 1280 * 100%);left:5%;top:calc(283 / 882 * 100%)}
-.work-deck {position:absolute;z-index:1;inset:0 0 auto;height:calc(792 / 882 * 100%);perspective:1240px;pointer-events:none}
+.work-folder-ink {
+  position:absolute;width:calc(433 / 1280 * 100%);left:5%;top:calc(283 / 882 * 100%);
+  overflow:visible;fill:#aaa;font-family:"Suisse Int'l",Arial,sans-serif;
+}
+.work-folder-ink text {
+  transform-box:fill-box;transform-origin:center;
+  transform:scaleY(calc(1 + .35 * var(--folder-open,0)));
+  stroke:#111;stroke-width:1.2;
+}
+.work-folder-ink .work-folder-title {
+  fill:#e5e5e5;font-family:"New York",Georgia,serif;
+  transform:scaleY(calc(1 + .15 * var(--folder-open,0)));
+}
+.work-deck {
+  position:absolute;z-index:1;inset:0 0 auto;height:calc(792 / 882 * 100%);
+  perspective:1240px;pointer-events:none;
+  clip-path:inset(-100svh -100vw calc(-90 / 792 * 100%));
+}
 .work-deck[inert] .work-card { pointer-events: none; }
+.work-card[data-stowed], .work-card[data-stowed] .work-case-cta { pointer-events: none; }
 .work-card {
   position: absolute;
   inset: 0;
@@ -99,7 +116,8 @@
 .work-cover { display: block; width: 100%; height: 100%; object-fit: contain; }
 .work-open { display: none; }
 
-html.work-detail-open { overflow: hidden; }
+html.work-detail-open { overflow: hidden; scrollbar-gutter: stable; }
+html.work-detail-open body { overflow: visible; }
 .work-dialog {
   position: fixed;
   inset: 0;
