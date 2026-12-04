@@ -193,3 +193,6 @@ body:has(.other-preview[open]){overflow:hidden}
 .other-preview-more>h3{text-align:right}
 .other-preview-more>div{justify-content:flex-end}
 @media(max-width:900px){.other-preview{padding-inline:24px}.other-preview-more{width:100%;margin:0}}
+
+@media(min-width:901px) and (max-width:1373px){.other-preview-more{width:min(590px,100%)}}
+@media(max-width:900px){.other-preview-more{width:min(590px,100%)}}
