@@ -186,13 +186,10 @@ body:has(.other-preview[open]){overflow:hidden}
 .other-preview-more .folio-card-arrow{font-size:20px;line-height:1}
 @media(max-width:760px){.other-preview-more .folio-small-card{height:540px}.other-preview-more .folio-small-content{padding:24px 20px 0}.other-preview-more .folio-small-content h3{font-size:18px}}
 
-/* Align the next-project heading, divider and cards to one shared edge. */
-.other-preview{padding-inline:80px}
-.other-preview-layout{max-width:none}
-.other-preview-more{grid-column:1 / -1;width:min(1214px,100%);margin:0;justify-self:end}
-.other-preview-more>h3{text-align:right}
-.other-preview-more>div{justify-content:flex-end}
-@media(max-width:900px){.other-preview{padding-inline:24px}.other-preview-more{width:100%;margin:0}}
-
-@media(min-width:901px) and (max-width:1373px){.other-preview-more{width:min(590px,100%)}}
-@media(max-width:900px){.other-preview-more{width:min(590px,100%)}}
+/* Keep the project canvas centered: 80px gutters at 1440px. */
+.other-preview{padding-inline:max(40px,calc((100% - 1280px)/2))}
+.other-preview-layout{max-width:1280px}
+.other-preview-more{grid-column:2;width:100%;min-width:0;margin:0;justify-self:stretch}
+.other-preview-more>h3{text-align:left}
+.other-preview-more>div{justify-content:flex-start}
+@media(max-width:900px){.other-preview{padding-inline:24px}.other-preview-more{grid-column:1;width:100%;margin:0}}
