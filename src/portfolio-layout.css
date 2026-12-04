@@ -149,3 +149,22 @@ body:has(.other-preview[open]){overflow:hidden}
 .other-preview-more{border-top:1px solid #ffffff24;padding-top:40px}.other-preview-more h3{font-size:28px;font-weight:400;margin-bottom:24px}.other-preview-more>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.other-preview-more button{text-align:left;padding:0;min-width:0}.other-preview-more img{display:block;width:100%;height:160px;object-fit:contain;background:#191919;border-radius:12px;margin-bottom:16px}.other-preview-more span{font-size:16px;line-height:1.4}.other-preview-more button:hover{color:#fff194}
 @media(max-width:900px){.other-preview{padding:32px 24px 64px}.other-preview-layout{grid-template-columns:1fr;gap:40px}.other-preview-sidebar{position:static}.other-preview-tags{margin-top:24px}.other-preview-description{font-size:18px;margin-block:32px 56px}}
 @media(max-width:560px){.other-preview-more>div{grid-template-columns:1fr}.other-preview-more img{height:220px}.other-preview-images.is-mobile{padding:24px 12px;gap:12px}}
+
+/* Let the preview control cover the complete project card. */
+.folio-rail .folio-small-content{position:static}
+.folio-rail .folio-card-arrow::after{content:"";position:absolute;inset:-1px;border-radius:24px}
+.folio-rail .folio-card-arrow{position:static}
+.folio-rail .folio-card-arrow::before{content:"↗";position:absolute;right:32px;top:32px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #8c8c8c;border-radius:50%}
+.folio-rail .folio-card-arrow{width:0;height:0;border:0;font-size:0}
+.folio-rail .folio-card-arrow::before{font-size:20px}
+.folio-small-card:has(:focus-visible){outline:2px solid #fff194;outline-offset:4px}
+.other-preview-more>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.other-preview-more .folio-small-card{position:relative;display:block;width:100%;height:520px;overflow:hidden;border:1px solid #737374;border-radius:24px;background:#111;color:inherit;text-align:left}
+.other-preview-more .folio-small-content{padding:24px}
+.other-preview-more .folio-small-content ul{display:flex;flex-wrap:wrap;list-style:none;padding-left:0}
+.other-preview-more .folio-card-arrow{font-size:20px}
+.other-preview-more .folio-card-visual{left:20px;right:20px;height:250px}
+.other-preview-more .folio-screen img{height:auto;background:none;margin:0;border-radius:10px 10px 0 0}
+.other-preview-more .is-mobile .folio-screen{left:0;width:54%}
+.other-preview-more .is-mobile .folio-screen.is-back{left:55%;width:48%}
+.other-preview-more .folio-small-card:focus-visible{outline:2px solid #fff194;outline-offset:4px}
