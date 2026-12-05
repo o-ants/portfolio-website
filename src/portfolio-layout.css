@@ -316,3 +316,59 @@ body:has(.other-preview[open]){overflow:hidden}
 }
 
 .work-card:has(> a.work-case-cta) { cursor: pointer; }
+
+/* The home page shares one editorial column from the header through the footer. */
+.portfolio-home.page {
+  --folio-content-width: 1280px;
+  --folio-section-space: 112px;
+  --folio-section-heading-space: 16px;
+  --folio-section-content-space: 56px;
+  max-width: calc(var(--folio-content-width) + 160px);
+}
+
+.portfolio-home .work-gallery {
+  --work-panel-width: 100%;
+  --work-scene-height: 100svh;
+  --work-assembly-width: min(100cqw, calc(94svh * 1280 / 882));
+  padding-top: var(--folio-section-space);
+}
+
+.portfolio-home .work-gallery > .section-heading { margin: 0 0 16px; }
+.portfolio-home .work-scene { width: 100%; margin-inline: 0; }
+.portfolio-home .work-assembly {
+  width: var(--work-assembly-width);
+  margin-inline: 0 auto;
+  top: calc((var(--work-assembly-width) * 882 / 1280 - 100cqh) * var(--folder-entry, 1));
+}
+
+.portfolio-home :is(.folio-other, .folio-about, .folio-experience) {
+  padding: var(--folio-section-space) 0 0;
+  margin-inline: 0;
+}
+.portfolio-home :is(.section-index, .folio-heading > span) { margin-bottom: var(--folio-section-heading-space); }
+.portfolio-home :is(.work-gallery .section-heading h2, .folio-heading h2) {
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -.025em;
+}
+.portfolio-home .folio-rail {
+  width: 100%;
+  margin: var(--folio-section-content-space) 0 0;
+}
+.portfolio-home .folio-view-all { right: 0; }
+.portfolio-home .folio-about-grid { margin-top: var(--folio-section-content-space); }
+.portfolio-home .folio-experience > .folio-heading { margin-bottom: var(--folio-section-content-space); }
+.portfolio-home > .folio-footer { margin-top: var(--folio-section-space); }
+
+@media (max-width: 1100px) {
+  .portfolio-home.page { --folio-section-space: 88px; }
+  .portfolio-home :is(.work-gallery .section-heading h2, .folio-heading h2) { font-size: 48px; line-height: 56px; }
+}
+@media (max-width: 760px) {
+  .portfolio-home.page {
+    --folio-section-space: 72px;
+    --folio-section-heading-space: 12px;
+    --folio-section-content-space: 40px;
+  }
+  .portfolio-home :is(.work-gallery .section-heading h2, .folio-heading h2) { font-size: 36px; line-height: 44px; }
+}

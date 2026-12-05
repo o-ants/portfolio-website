@@ -78,6 +78,8 @@ export default function SelectedWork({ language }: { language: Language }) {
       const openness = smoothStep(fold)
       const stageElement = stage.current!
       stageElement.style.setProperty('--folder-open', String(reduced.matches ? Number(openness > .5) : openness))
+      const entryProgress = smoothStep(clamp(scrollProgress / foldSteps, 0, 1))
+      stageElement.style.setProperty('--folder-entry', String(1 - entryProgress))
       const coverTurn = openness
       stageElement.style.setProperty('--folder-angle', `${reduced.matches ? 0 : coverTurn * deckFoldAngle}deg`)
       deck.current!.inert = openness < .999
@@ -377,9 +379,9 @@ export default function SelectedWork({ language }: { language: Language }) {
               <img className="work-folder-face" src={folderFront} alt="" draggable={false} />
               <svg className="work-folder-ink" viewBox="0 0 866 910" textRendering="geometricPrecision">
                 <text x="3" y="52" fontSize="54" textLength="449" lengthAdjust="spacingAndGlyphs">OLGA ANTSINOVA</text>
-                <text className="work-folder-title" x="0" y="474" fontSize="324" textLength="766" lengthAdjust="spacingAndGlyphs">Work.</text>
+                <text className="work-folder-title" x="0" y="474" fontSize="324" textLength="710" lengthAdjust="spacingAndGlyphs">Work</text>
                 <text x="3" y="726" fontSize="78" textLength="389" lengthAdjust="spacingAndGlyphs">2021–2026</text>
-                <text x="3" y="898" fontSize="54" textLength="862" lengthAdjust="spacingAndGlyphs">Five projects across product design.</text>
+                <text x="3" y="898" fontSize="54" textLength="844" lengthAdjust="spacingAndGlyphs">Five projects across product design</text>
               </svg>
             </div>
             </div>

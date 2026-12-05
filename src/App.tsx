@@ -13,4 +13,4 @@ export default function App(){
   const language = getNutritionLanguage(window.location.search)
   if (language === 'en') return <Suspense fallback={null}><DesktopCase /></Suspense>
   if (language === 'ru') return <Suspense fallback={null}><NutritionCase language={language} /></Suspense>
-  return <><InkFlowField/><a className="skip-link" href="#main">Skip to content</a><div className="page" id="page-top"><PortfolioHeader/><main id="main"><PortfolioHero/><SelectedWork language="en"/><OtherProjects language="en" onOpen={()=>{}}/><PortfolioAbout/><WorkExperience/></main><PortfolioFooter/></div></>}
+  return <><InkFlowField/><a className="skip-link" href="#main">Skip to content</a><div className="page portfolio-home" id="page-top"><PortfolioHeader/><main id="main"><PortfolioHero/><SelectedWork language="en"/><OtherProjects language="en" onOpen={()=>{}}/><PortfolioAbout/><WorkExperience/></main><PortfolioFooter omitTerminalPeriod /></div></>}

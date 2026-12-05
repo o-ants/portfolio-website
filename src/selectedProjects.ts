@@ -17,7 +17,7 @@ export const selectedProjects = [
   {
     title: "X5 Blogger",
     category: "Creator Platform",
-    description: "A B2B platform designed to connect content creators with brands and streamline their collaboration. I led the UX/UI design of the creator and advertiser experiences, shaping complex workflows into a cohesive product from concept to MVP.",
+    description: "A B2B platform designed to connect content creators with brands and streamline their collaboration. I led the UX/UI design of the creator and advertiser experiences, shaping complex workflows into a cohesive product from concept to MVP",
     image: x5_blogger,
     glow: "#dbc9ff",
   },
