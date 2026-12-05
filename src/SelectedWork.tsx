@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, useId, type CSSProperties, type TouchEvent
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
+import { nutritionTitles } from './nutrition/content'
+import { nutritionUrl } from './nutrition/route'
 import folderBack from './assets/selected-work/folder-back.webp'
 import folderFront from './assets/selected-work/folder-front.svg'
 
@@ -18,6 +20,8 @@ function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProject
 
 export default function SelectedWork({ language }: { language: Language }) {
   const text = copy[language]
+  const caseAction = language === 'ru' ? 'Смотреть кейс' : 'View Case Study'
+  const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref && language === 'ru' ? nutritionTitles.ru : item.title
   const [active, setActive] = useState(0)
   const [mobileAction, setMobileAction] = useState(false)
   const [detail, setDetail] = useState<number | null>(null)
@@ -253,6 +257,14 @@ export default function SelectedWork({ language }: { language: Language }) {
     setDetail(index)
   }
 
+  useEffect(() => {
+    const requestedProject = new URLSearchParams(window.location.search).get('project')
+    const projectIndex = selectedProjects.findIndex(project => project.title.toLowerCase().replaceAll(' ', '-') === requestedProject)
+    if (projectIndex < 0 || selectedProjects[projectIndex].caseHref) return
+    const frame = requestAnimationFrame(() => open(projectIndex))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   const close = async () => {
     if (phase.current !== 'opening' && phase.current !== 'detail') return
     phase.current = 'closing'
@@ -345,11 +357,19 @@ export default function SelectedWork({ language }: { language: Language }) {
                 <div key={item.title} ref={element => { if (element) cards.current[index] = element }}
                   tabIndex={-1} className="work-card" style={{ zIndex: last - index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
-                  aria-label={`${text.preview}: ${item.title}`}
+                  aria-label={`${text.preview}: ${projectTitle(item)}`}
                   onFocus={event => { if (phase.current === 'stack' && event.target.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
+                  onClick={item.caseHref ? event => {
+                    if (!(event.target as Element).closest('a') && !event.metaKey && !event.ctrlKey && performance.now() - swipeEnd.current >= 350) {
+                      window.location.assign(nutritionUrl(language))
+                    }
+                  } : undefined}
                   >
-                  <ProjectVisual project={item} /><button type="button" className="work-case-cta" onClick={()=>open(index)} aria-label={`View Case Study: ${item.title}`}>View Case Study</button>
+                  <ProjectVisual project={item} />
+                  {item.caseHref
+                    ? <a className="work-case-cta" href={nutritionUrl(language)} aria-label={`${caseAction}: ${projectTitle(item)}`}>{caseAction}</a>
+                    : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`}>{caseAction}</button>}
                 </div>
               ))}
             </div>
@@ -363,7 +383,9 @@ export default function SelectedWork({ language }: { language: Language }) {
               </svg>
             </div>
             </div>
-            {mobileAction && <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>}
+            {mobileAction && (selectedProjects[active].caseHref
+              ? <a className="work-open" href={nutritionUrl(language)}>{caseAction} ↗</a>
+              : <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>)}
           </div>
         </div>
       </div>
@@ -376,10 +398,11 @@ export default function SelectedWork({ language }: { language: Language }) {
           </div>
           {project && detail !== null && <div className="work-detail-body">
             <div className="work-detail-intro">
-              <div><small>{project.category}</small><h2 id="work-case-title">{project.title}</h2></div>
+              <div><small>{project.category}</small><h2 id="work-case-title">{projectTitle(project)}</h2></div>
               <p lang="en">{project.description}</p>
             </div>
-            <div className="work-case-visual"><ProjectVisual project={project} alt={`${text.preview}: ${project.title}`} /></div>
+            {project.caseHref && <a className="work-preview-case-link" href={nutritionUrl(language)}>{caseAction} ↗</a>}
+            <div className="work-case-visual"><ProjectVisual project={project} alt={`${text.preview}: ${projectTitle(project)}`} /></div>
           </div>}
         </div>
       </dialog>

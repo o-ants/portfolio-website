@@ -193,3 +193,126 @@ body:has(.other-preview[open]){overflow:hidden}
 .other-preview-more>h3{text-align:left}
 .other-preview-more>div{justify-content:flex-start}
 @media(max-width:900px){.other-preview{padding-inline:24px}.other-preview-more{grid-column:1;width:100%;margin:0}}
+
+/* Desktop hero and portrait treatment from the portfolio review. */
+.folio-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  max-width: 1280px;
+  margin: 40px auto 0;
+  background: #111;
+}
+.folio-header > a { gap: 10px; justify-self: start; }
+.folio-header > a::before { display: block; width: 8px; height: 8px; background: #32d583; }
+.folio-languages {
+  justify-self: end;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 16px;
+  line-height: 22px;
+  gap: 8px;
+}
+.folio-languages > * { padding: 8px 12px; }
+.folio-languages [aria-current] { border-radius: 24px; border: 1px solid #737374; background: #ffffff19; }
+.folio-languages button:disabled { opacity: .7; }
+
+.folio-hero {
+  max-width: 1280px;
+  margin: 80px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(0, 432px);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(24px, 5vw, 128px);
+}
+.folio-hero .folio-greeting {
+  display: block;
+  height: auto;
+  margin: 0 0 24px;
+  font: 400 36px/1.4 "New York", Georgia, serif;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 27, "wght" 400;
+  letter-spacing: 0;
+  color: #ddd;
+}
+.folio-hero .folio-greeting span { margin-left: 4px; font-size: 1em; }
+.folio-hero h1 {
+  --new-york-opsz: 36;
+  font-size: clamp(32px, 3.34vw, 48px);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.folio-hero h1 .folio-hero-highlight {
+  font: italic 400 1em "New York", Georgia, serif;
+  font-synthesis: style;
+  letter-spacing: inherit;
+  color: #ddcaff;
+}
+.folio-hero .folio-intro { max-width: 520px; margin: 24px 0 0; font-size: 17px; line-height: 25px; color: #b0b0b0; }
+.folio-actions, .folio-hero .folio-social { display: flex; align-items: center; gap: 12px; }
+.folio-actions { margin-top: 32px; }
+.folio-hero .folio-cv, .folio-hero .folio-cv:hover {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 24px;
+  font-size: 16px;
+  line-height: 22px;
+  color: #050505;
+  background: #ddcaff;
+  box-shadow: none;
+}
+.folio-hero .folio-social img, .folio-hero .folio-social a { width: 44px; height: 44px; border-radius: 50%; }
+
+.folio-portrait { position: relative; width: 100%; aspect-ratio: 1; margin-top: 20px; }
+.folio-portrait svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.folio-portrait svg text { fill: #b0b0b0; font-size: 23px; }
+.folio-portrait-button {
+  position: absolute;
+  inset: 5.55%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #100d18;
+  isolation: isolate;
+}
+.folio-portrait-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #262626;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.folio-portrait-button img, .folio-portrait-button canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.folio-portrait-photo { opacity: 0; }
+.folio-portrait-button canvas { visibility: hidden; }
+
+.work-gallery { padding-top: clamp(56px, 5vw, 72px); }
+.work-gallery > .section-heading {
+  max-width: 1280px;
+  margin: 0 auto 33px;
+  position: relative;
+  z-index: 1;
+}
+.work-gallery .section-index { margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .folio-header { grid-template-columns: 1fr auto; margin-top: 24px; }
+  .folio-header nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; justify-content: center; }
+  .folio-header nav a, .folio-header nav a:first-child { padding-inline: 8px; }
+  .folio-languages { grid-row: 1; grid-column: 2; }
+  .folio-hero { margin-top: 56px; grid-template-columns: 1fr; gap: 32px; }
+  .folio-hero .folio-greeting { font-size: 28px; font-variation-settings: "opsz" 21, "wght" 400; }
+  .folio-portrait { max-width: 310px; justify-self: center; margin-top: 0; }
+  .work-gallery > .section-heading { margin-bottom: 24px; }
+}
+
+.work-card:has(> a.work-case-cta) { cursor: pointer; }

@@ -1,4 +1,5 @@
 import meal_planning from './assets/selected-work/meal-planning.webp'
+import { nutritionUrl } from './nutrition/route'
 import x5_blogger from './assets/selected-work/x5-blogger.webp'
 import romb_finance from './assets/selected-work/romb-finance.webp'
 import random_recipe from './assets/selected-work/random-recipe.webp'
@@ -10,6 +11,7 @@ export const selectedProjects = [
     category: "Personalized Nutrition",
     description: "A personalized meal-planning service that helps users build a weekly nutrition plan based on their goals, preferences, and calorie needs. I designed the end-to-end experience from onboarding and plan generation to daily meals, shopping, and plan management",
     image: meal_planning,
+    caseHref: nutritionUrl(),
     glow: "#c2f8c6",
   },
   {
