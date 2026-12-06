@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Language } from './content'
 import HeroPortrait from './HeroPortrait'
 import telegram from './assets/layout/telegram.svg'
@@ -6,23 +6,65 @@ import linkedin from './assets/layout/linkedin.svg'
 import portrait from './assets/layout/about-workspace.jpg'
 export function PortfolioHeader({ homeUrl = '', language = 'en' }: { homeUrl?: string; language?: Language } = {}){
  const [active,setActive]=useState('work');
+ const navigationTarget=useRef<string|null>(null);
+ const [menuOpen,setMenuOpen]=useState(false);
+ const menuId=useId();
+ const header=useRef<HTMLElement>(null);
+ const menuButton=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  if(!menuOpen)return;
+  const closeOutside=(event:PointerEvent)=>{
+   if(!header.current?.contains(event.target as Node))setMenuOpen(false);
+  };
+  const escape=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){setMenuOpen(false);menuButton.current?.focus();}
+  };
+  const desktop=window.matchMedia('(min-width:761px)');
+  const resize=()=>{if(desktop.matches)setMenuOpen(false);};
+  document.addEventListener('pointerdown',closeOutside);
+  document.addEventListener('keydown',escape);
+  desktop.addEventListener('change',resize);
+  return()=>{
+   document.removeEventListener('pointerdown',closeOutside);
+   document.removeEventListener('keydown',escape);
+   desktop.removeEventListener('change',resize);
+  };
+ },[menuOpen]);
  useEffect(()=>{
   if (homeUrl) return
   let frame=0;
-  const update=()=>{frame=0;const ids=['work','other','about','contact'];let current='work';const threshold=window.innerHeight*.35;for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=threshold)current=id}if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current='contact';setActive(current)};
+  const update=()=>{frame=0;if(navigationTarget.current)return;const ids=['work','other','about','contact'];let current='work';const threshold=window.innerHeight*.35;for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=threshold)current=id}if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)current='contact';setActive(current)};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
-  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
+  const resumeTracking=()=>{navigationTarget.current=null;schedule();};
+  const keyboardScroll=(event:KeyboardEvent)=>{
+   if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key))resumeTracking();
+  };
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',resumeTracking);
+  window.addEventListener('scrollend',resumeTracking);
+  window.addEventListener('wheel',resumeTracking,{passive:true});
+  window.addEventListener('touchstart',resumeTracking,{passive:true});
+  window.addEventListener('keydown',keyboardScroll);
+  update();
+  return()=>{
+   cancelAnimationFrame(frame);
+   window.removeEventListener('scroll',schedule);
+   window.removeEventListener('resize',resumeTracking);
+   window.removeEventListener('scrollend',resumeTracking);
+   window.removeEventListener('wheel',resumeTracking);
+   window.removeEventListener('touchstart',resumeTracking);
+   window.removeEventListener('keydown',keyboardScroll);
+  };
  },[homeUrl]);
  const labels = language === 'ru' ? ['Проекты', 'Другие проекты', 'Обо мне', 'Контакты'] : ['Work', 'Other projects', 'About', 'Contacts']
- return <header className="folio-header"><a href={`${homeUrl}#page-top`}>{language === 'ru' ? 'Ольга Анцинова' : 'Olga Antsinova'}</a><nav aria-label={language === 'ru' ? 'Основная навигация' : 'Main navigation'}>{['work','other','about','contact'].map((id,index)=><a key={id} href={`${homeUrl}#${id}`} aria-current={active===id?'location':undefined} onClick={()=>setActive(id)}>{labels[index]}</a>)}</nav>{!homeUrl && <div className="folio-languages" aria-label="Site language"><span aria-current="true">EN</span><button type="button" disabled title="Russian version unavailable">RU</button></div>}</header>
+ return <header ref={header} className={`folio-header${menuOpen?' is-menu-open':''}`} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setMenuOpen(false);}}><a href={`${homeUrl}#page-top`}>{language === 'ru' ? 'Ольга Анцинова' : 'Olga Antsinova'}</a><nav id={menuId} aria-label={language === 'ru' ? 'Основная навигация' : 'Main navigation'}>{['work','other','about','contact'].map((id,index)=><a key={id} href={`${homeUrl}#${id}`} aria-current={active===id?'location':undefined} onClick={()=>{navigationTarget.current=id;setActive(id);setMenuOpen(false);}}>{labels[index]}</a>)}</nav>{!homeUrl && <div className="folio-languages" aria-label="Site language"><span aria-current="true">EN</span><button type="button" disabled title="Russian version unavailable">RU</button></div>}<button ref={menuButton} type="button" className="folio-menu-toggle" aria-label={language==='ru'?(menuOpen?'Закрыть меню':'Открыть меню'):(menuOpen?'Close menu':'Open menu')} aria-expanded={menuOpen} aria-controls={menuId} onClick={()=>setMenuOpen(value=>!value)}><span/><span/><span/></button></header>
 }
 export function PortfolioHero() {
  return <section className="folio-hero" id="home" aria-labelledby="hero-title">
   <div className="folio-hero-copy">
    <p className="folio-greeting">Hi, I’m Olga <span aria-hidden="true">👋</span></p>
-   <h1 id="hero-title">Product Designer with 5+ years of experience designing <em className="folio-hero-highlight">B2C and B2B</em> digital products across e-commerce, fintech, and enterprise platforms</h1>
-   <p className="folio-intro">I turn complex problems into clear, intuitive experiences — balancing user needs, business goals, and real-world constraints</p>
+   <h1 id="hero-title">I bring clarity to complex products <br className="folio-hero-break" /><em className="folio-hero-highlight">through thoughtful design</em></h1>
+   <p className="folio-intro">Product designer with 5+ years of experience designing B2C and B2B products across e-commerce, fintech, and enterprise software.</p>
    <div className="folio-actions">
     <button className="folio-cv" type="button" disabled title="CV will be available soon">Download CV</button>
     <div className="folio-social">

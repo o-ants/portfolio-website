@@ -128,7 +128,9 @@
 .snapshot-related { border-top: 1px solid #303030; padding-top: 40px; }
 .snapshot-related > h2 { font-weight: 400; font-size: 28px; margin-bottom: 24px; }
 .snapshot-related-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 590px)); gap: 24px; }
-.snapshot-related .folio-small-card { position: relative; min-width: 0; }
+.snapshot-related .folio-small-card { position: relative; min-width: 0; height: 420px; }
+.snapshot-related .folio-small-content h3 { line-height: 1.2; }
+.snapshot-related .folio-card-visual, .snapshot-related .folio-card-visual.is-mobile { height: 210px; }
 .snapshot-related .folio-small-content { position: static; }
 
 .snapshot-related .folio-small-card .folio-card-arrow {
@@ -160,8 +162,13 @@
 @media (max-width: 760px) {
   .snapshot-content, .snapshot-visuals { gap: 48px; }
   .snapshot-description { font-size: 20px; line-height: 29px; }
-  .snapshot-overview, .snapshot-related-cards { grid-template-columns: 1fr; gap: 24px; }
+  .snapshot-overview { grid-template-columns: 1fr; gap: 24px; }
   .snapshot-scroll-cue { display: none; }
   .snapshot-web-viewport { max-height: 76svh; }
   .snapshot-related .folio-card-arrow > span { right: 20px; top: 24px; width: 28px; height: 28px; }
+}
+
+@media (max-width: 600px) {
+  .snapshot-related-cards { grid-template-columns: 1fr; }
+  .snapshot-related .folio-small-card { height: 440px; }
 }
