@@ -538,3 +538,28 @@
     margin-top: 0;
   }
 }
+
+/* Shared neutral outlines and lilac interaction treatment. */
+.folio-small-card { border-color: #8c8c8c; }
+.folio-small-card::after { display: none; }
+@media (max-width: 760px) {
+  .folio-header .folio-menu-toggle { border: 0; background: transparent; box-shadow: none; }
+}
+@media (hover: hover) {
+  :is(.folio-header nav a, .folio-hero .folio-cv, .folio-social a,
+    .portfolio-home .folio-view-all, .work-case-cta, .work-open,
+    .work-detail-nav button, .snapshot-web button, .snapshot-navigation a,
+    .na-back, .na-dock a, .nutrition-back, .nutrition-live):hover,
+  .folio-job button .folio-chevron:hover,
+  .folio-small-card:hover .folio-card-arrow > span {
+    color: #f5f0ff;
+    border-color: #cbb1fa;
+    background: linear-gradient(135deg, #403051, #191224 90%);
+    box-shadow: inset 0 1px #e2d0ff36, 0 0 14px #ddcaff14;
+  }
+  .folio-small-card:hover {
+    border-color: #cbb1fa;
+    box-shadow: 0 0 18px #ddcaff18;
+  }
+  .folio-header .folio-menu-toggle:hover { color: #ddcaff; }
+}
