@@ -83,7 +83,7 @@ export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
           <div><h2>Outcome</h2>{project.outcomeTitle && <strong>{project.outcomeTitle}</strong>}<p>{project.outcome}</p></div>
         </section>
 
-        <section className="snapshot-visuals" aria-label="Project visuals">
+        <section className={`snapshot-visuals${id === 'heavy-item-delivery' ? ' is-phone-flow' : ''}`} aria-label="Project visuals">
           {project.visuals?.map(({ title, src, width, height }) => (
             <img key={title} className="snapshot-composition" src={src} alt={title} width={width} height={height} loading="lazy" decoding="async" />
           ))}

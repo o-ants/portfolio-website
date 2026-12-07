@@ -7,7 +7,10 @@ import read from '../assets/other-projects/snapshots/read.webp'
 import ratios from '../assets/other-projects/snapshots/banking-ratios.webp'
 import integration from '../assets/other-projects/snapshots/banking-integration.webp'
 import dashboard from '../assets/other-projects/snapshots/banking-dashboard.webp'
-import delivery from '../assets/other-projects/snapshots/delivery-flow.webp'
+import deliveryStart from '../assets/other-projects/snapshots/delivery-start.webp'
+import deliveryAddress from '../assets/other-projects/snapshots/delivery-address.webp'
+import deliveryTime from '../assets/other-projects/snapshots/delivery-time.webp'
+import deliveryComplete from '../assets/other-projects/snapshots/delivery-complete.webp'
 
 type Visual = {
   title: string
@@ -54,7 +57,10 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
     contribution: 'Designed the end-to-end UX/UI flow, covering delivery setup, address selection, order confirmation, and edge cases.',
     outcome: 'Completed the design of the delivery journey, including its main scenarios and exception states.',
     visuals: [
-      { title: 'Four screens from the heavy item delivery flow', src: delivery, width: 1280, height: 655 },
+            { title: 'Delivery introduction', src: deliveryStart, width: 706, height: 1568 },
+      { title: 'Pickup and delivery addresses', src: deliveryAddress, width: 706, height: 1568 },
+      { title: 'Delivery time and order', src: deliveryTime, width: 706, height: 1568 },
+      { title: 'Completed delivery and feedback', src: deliveryComplete, width: 706, height: 1568 },
     ],
   },
   'recipes-made-simple': {
