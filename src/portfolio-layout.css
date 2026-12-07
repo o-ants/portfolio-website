@@ -497,10 +497,10 @@
   .folio-rail.is-grid .folio-small-card { height: 460px; }
 }
 
-/* Soft lilac tint for the hero action. */
+/* Neutral outline at rest, lilac accent on hover. */
 .folio-hero .folio-cv {
-  background: linear-gradient(135deg, #292139, #111017 90%);
-  border-color: #857396;
+  background: #111017;
+  border-color: #8c8c8c;
 }
 @media (hover: hover) {
   .folio-hero .folio-cv:hover {
