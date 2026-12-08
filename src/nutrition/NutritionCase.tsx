@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
-import { PortfolioHeader, PortfolioFooter } from '../PortfolioSections'
+import { PortfolioFooter } from '../PortfolioSections'
 import type { Language } from '../content'
 import { liveUrl, nutritionCopy, press } from './content'
 import { nutritionUrl } from './route'
@@ -112,7 +112,6 @@ export default function NutritionCase({ language }: { language: Language }) {
   return (
     <div className="page nutrition-case" id="page-top" lang={language}>
       <a className="skip-link" href="#nutrition-main">{t.skip}</a>
-      <PortfolioHeader homeUrl="./" language={language} />
       <main id="nutrition-main" tabIndex={-1}>
         <div className="nutrition-toolbar">
           <a className="nutrition-back" href="./#work"><span aria-hidden="true">←</span> {t.back}</a>
