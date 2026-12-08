@@ -370,7 +370,9 @@ export default function SelectedWork({ language }: { language: Language }) {
                   } : undefined}
                   >
                   <ProjectVisual project={item} />
-                  {item.caseHref
+                  {item.comingSoon
+                    ? <span className="work-case-cta work-coming-soon">Coming soon</span>
+                    : item.caseHref
                     ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${caseAction}: ${projectTitle(item)}`}>{caseAction}</a>
                     : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`}>{caseAction}</button>}
                 </div>
@@ -386,7 +388,9 @@ export default function SelectedWork({ language }: { language: Language }) {
               </svg>
             </div>
             </div>
-            {mobileAction && (selectedProjects[active].caseHref
+            {mobileAction && (selectedProjects[active].comingSoon
+              ? <span className="work-open work-coming-soon">Coming soon</span>
+              : selectedProjects[active].caseHref
               ? <a className="work-open" href={projectHref(selectedProjects[active])}>{caseAction} ↗</a>
               : <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>)}
           </div>
