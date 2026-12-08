@@ -40,6 +40,7 @@ export const selectedProjects = [
     category: "Mobile Payments",
     description: "A new payment experience for an Android app marketplace with 20M+ MAU. I designed the carrier billing flow from research and benchmarking to launch, simplifying how users pay for apps and in-app purchases with their mobile number",
     image: rustore,
+    caseHref: "?project=rustore",
     glow: "#68a5ff",
   },
 ]

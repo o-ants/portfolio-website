@@ -1,0 +1,50 @@
+.ru-case { min-height: 100vh; background: #050505; color: #fff; font: 16px/1.5 "Suisse Int'l", sans-serif; }
+.ru-case main { width: min(1280px, calc(100% - 48px)); margin: auto; padding: 48px 0 96px; display: grid; gap: clamp(64px, 8vw, 108px); }
+.ru-case :is(h1,h2,h3,p,dl,dd,figure,ul) { margin: 0; }
+.ru-case h1, .ru-case h2 { font-family: "New York", Georgia, serif; font-weight: 400; line-height: 1.08; }
+.ru-case h1 { font-size: clamp(48px, 7vw, 88px); }
+.ru-case h2 { font-size: clamp(32px, 4vw, 52px); }
+.ru-case h3 { font-size: 20px; font-weight: 500; }
+.ru-case p, .ru-case dd, .ru-case figcaption span { color: #b0b0b0; }
+.ru-case p { max-width: 76ch; }
+.ru-intro, .ru-chapter { display: grid; gap: 32px; }
+.ru-chapter header { display: grid; gap: 16px; }
+.ru-case .ru-label { color: #7cc4fa; font-size: 16px; }
+.ru-tags, .ru-dock { display: flex; flex-wrap: wrap; gap: 12px; }
+.ru-dock { justify-content: center; }
+.ru-tags { padding: 0; list-style: none; }
+.ru-tags li, .ru-pill { border: 1px solid #262626; background: #121212; border-radius: 999px; padding: 8px 16px; }
+.ru-pill { width: fit-content; color: inherit; text-decoration: none; }
+.ru-pill:hover, .ru-pill:focus-visible { border-color: #7cc4fa; }
+.ru-meta, .ru-metrics, .ru-pair { display: grid; gap: 24px; }
+.ru-meta { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.ru-meta div { border-top: 1px solid #262626; padding-top: 12px; }
+.ru-metrics { grid-template-columns: repeat(3, 1fr); }
+.ru-metrics strong { display: block; color: #7cc4fa; font-size: clamp(32px, 6vw, 56px); font-weight: 500; }
+.ru-case .ru-caption { margin-top: 16px; }
+.ru-pair, .ru-benchmark { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ru-panel { padding: 24px; background: #121212; border: 1px solid #262626; border-radius: 24px; }
+.ru-chapter h3 + p { margin-top: 12px; }
+.ru-callout { border-left: 4px solid #7cc4fa; padding-left: 20px; }
+.ru-benchmark, .ru-flow { display: grid; gap: 24px; align-items: center; }
+.ru-benchmark h3 { color: #7cc4fa; margin-bottom: 16px; }
+.ru-benchmark dl > div { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 12px; margin-bottom: 12px; }
+.ru-flow { grid-template-columns: 2fr 1fr 1fr; }
+.ru-flow > div { display: grid; gap: 16px; }
+.ru-flow strong { padding: 20px; border-radius: 16px; color: #050505; background: #7cc4fa; }
+.ru-excluded { border: 1px dashed #fbbf24; border-radius: 12px; padding: 12px; }
+.ru-screens { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.ru-hero-screens { background: #7cc4fa; border-radius: 24px; padding: 32px 16px; }
+.ru-screens figure { width: min(220px, 100%); }
+.ru-screens img { width: 100%; height: auto; display: block; border-radius: 24px; }
+.ru-screens figcaption { display: grid; gap: 8px; margin-top: 12px; }
+.ru-comparison .ru-screens { background: none; padding: 24px 0 0; gap: 16px; }
+.ru-comparison ul, .ru-flow ul, .ru-benchmark ul { padding-left: 20px; }
+.ru-comparison li + li, .ru-flow li + li, .ru-benchmark li + li { margin-top: 8px; }
+.ru-comparison h3 { display: inline-block; border-radius: 24px; background: #fbbf24; color: #050505; padding: 8px 16px; margin-bottom: 16px; }
+.ru-comparison .ru-shipped { background: #32d583; }
+.ru-case > .folio-footer { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+@media (max-width: 760px) {
+  .ru-pair, .ru-flow, .ru-benchmark, .ru-metrics { grid-template-columns: 1fr; }
+  .ru-case main { width: calc(100% - 32px); }
+}

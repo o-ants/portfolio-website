@@ -7,11 +7,13 @@ import OtherProjects from './OtherProjects'
 import { PortfolioHeader,PortfolioHero,PortfolioAbout,WorkExperience,PortfolioFooter } from './PortfolioSections'
 import './style.css'
 import './portfolio-layout.css'
+const RuStoreCase = lazy(() => import('./rustore/RuStoreCase'))
 const ProjectSnapshot = lazy(() => import('./snapshots/ProjectSnapshot'))
 const DesktopCase = lazy(() => import('./nutrition/DesktopCase'))
 const NutritionCase = lazy(() => import('./nutrition/NutritionCase'))
 
 export default function App(){
+  if (new URLSearchParams(window.location.search).get('project') === 'rustore') return <Suspense fallback={null}><RuStoreCase /></Suspense>
   const language = getNutritionLanguage(window.location.search)
   if (language === 'en') return <Suspense fallback={null}><DesktopCase /></Suspense>
   if (language === 'ru') return <Suspense fallback={null}><NutritionCase language={language} /></Suspense>

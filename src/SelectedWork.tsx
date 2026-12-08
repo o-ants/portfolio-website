@@ -21,7 +21,8 @@ function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProject
 export default function SelectedWork({ language }: { language: Language }) {
   const text = copy[language]
   const caseAction = language === 'ru' ? 'Смотреть кейс' : 'View Case Study'
-  const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref && language === 'ru' ? nutritionTitles.ru : item.title
+  const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref === '?project=rustore' ? item.caseHref : nutritionUrl(language)
+  const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
   const [active, setActive] = useState(0)
   const [mobileAction, setMobileAction] = useState(false)
   const [detail, setDetail] = useState<number | null>(null)
@@ -364,13 +365,13 @@ export default function SelectedWork({ language }: { language: Language }) {
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
                   onClick={item.caseHref ? event => {
                     if (!(event.target as Element).closest('a') && !event.metaKey && !event.ctrlKey && performance.now() - swipeEnd.current >= 350) {
-                      window.location.assign(nutritionUrl(language))
+                      window.location.assign(projectHref(item))
                     }
                   } : undefined}
                   >
                   <ProjectVisual project={item} />
                   {item.caseHref
-                    ? <a className="work-case-cta" href={nutritionUrl(language)} aria-label={`${caseAction}: ${projectTitle(item)}`}>{caseAction}</a>
+                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${caseAction}: ${projectTitle(item)}`}>{caseAction}</a>
                     : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`}>{caseAction}</button>}
                 </div>
               ))}
@@ -386,7 +387,7 @@ export default function SelectedWork({ language }: { language: Language }) {
             </div>
             </div>
             {mobileAction && (selectedProjects[active].caseHref
-              ? <a className="work-open" href={nutritionUrl(language)}>{caseAction} ↗</a>
+              ? <a className="work-open" href={projectHref(selectedProjects[active])}>{caseAction} ↗</a>
               : <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>)}
           </div>
         </div>
@@ -403,7 +404,7 @@ export default function SelectedWork({ language }: { language: Language }) {
               <div><small>{project.category}</small><h2 id="work-case-title">{projectTitle(project)}</h2></div>
               <p lang="en">{project.description}</p>
             </div>
-            {project.caseHref && <a className="work-preview-case-link" href={nutritionUrl(language)}>{caseAction} ↗</a>}
+            {project.caseHref && <a className="work-preview-case-link" href={projectHref(project)}>{caseAction} ↗</a>}
             <div className="work-case-visual"><ProjectVisual project={project} alt={`${text.preview}: ${projectTitle(project)}`} /></div>
           </div>}
         </div>
