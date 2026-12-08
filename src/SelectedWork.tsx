@@ -21,7 +21,7 @@ function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProject
 export default function SelectedWork({ language }: { language: Language }) {
   const text = copy[language]
   const caseAction = language === 'ru' ? 'Смотреть кейс' : 'View Case Study'
-  const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref === '?project=rustore' ? item.caseHref : nutritionUrl(language)
+  const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref?.startsWith('?project=') ? item.caseHref : nutritionUrl(language)
   const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
   const [active, setActive] = useState(0)
   const [mobileAction, setMobileAction] = useState(false)

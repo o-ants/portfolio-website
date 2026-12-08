@@ -33,6 +33,7 @@ export const selectedProjects = [
     category: "Recipe Discovery",
     description: "Designed the first gamified discovery mechanic for Food.ru, a major recipe media platform within X5 Group's retail ecosystem. Solved user decision fatigue through a quick-spin \"Random Recipe\" experience, boosting daily timespent by +174% across 100k+ mobile users.",
     image: random_recipe,
+    caseHref: "?project=random-recipe",
     glow: "#f5e5ad",
   },
   {
