@@ -15,7 +15,9 @@
 .ru-tags { padding: 0; list-style: none; }
 .ru-tags li, .ru-pill { border: 1px solid #262626; background: #121212; border-radius: 999px; padding: 8px 16px; }
 .ru-pill { width: fit-content; color: inherit; text-decoration: none; }
-.ru-pill:hover, .ru-pill:focus-visible { border-color: #7cc4fa; }
+.ru-pill { transition: background .22s, border-color .22s, box-shadow .22s, color .22s; }
+.ru-pill:focus-visible { outline: 2px solid #ddcaff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .ru-pill { transition: none; } }
 .ru-meta, .ru-metrics, .ru-pair { display: grid; gap: 24px; }
 .ru-meta { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
 .ru-meta div { border-top: 1px solid #262626; padding-top: 12px; }
