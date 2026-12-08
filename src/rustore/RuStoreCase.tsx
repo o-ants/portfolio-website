@@ -1,3 +1,4 @@
+import { CaseNavigation } from '../CaseNavigation'
 import type { ReactNode } from 'react'
 import { PortfolioFooter } from '../PortfolioSections'
 import { copy } from './content'
@@ -31,7 +32,7 @@ export default function RuStoreCase() {
         <a className="ru-pill" href={`${base}#work`}>← Back to Projects</a>
         <p className="ru-label">{hero[1]}</p>
         <ul className="ru-tags">{hero.slice(2, 7).map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <h1>{hero[7]}</h1><p>{hero[8]}.</p>
+        <h1>{hero[7]}</h1><p className="ru-lead">{hero[8]}</p>
         <dl className="ru-meta">{[9, 11, 13, 15, 17].map(n => <div key={n}><dt>{hero[n]}</dt><dd>{hero[n + 1]}</dd></div>)}</dl>
         <Screens hero screens={[[2, 'Payment method selection'], [4, 'Phone number and carrier'], [7, 'Successful payment']]} />
       </header>
@@ -72,7 +73,7 @@ export default function RuStoreCase() {
       </Chapter>
       <Chapter index={6}><p>{recovery[2]}</p><Screens screens={[10, 11, 12].map((n, i) => screen(n, recovery, 3 + i * 2))} /></Chapter>
       <Chapter index={7}><p>{result[2]}</p><div className="ru-callout"><h3>{result[3]}</h3><p>{result[4]}</p></div></Chapter>
-      <nav className="ru-dock" aria-label="Case navigation"><a className="ru-pill" href={`${base}#work`}>← All projects</a><a className="ru-pill" href={base}>Home</a><a className="ru-pill" href={`${base}?project=recipes-made-simple`}>Random Recipe →</a></nav>
+      <CaseNavigation previousLabel={result[5]} nextLabel={result[7]} homeIcon={result[9]} />
     </main>
     <PortfolioFooter />
   </div>

@@ -27,7 +27,7 @@ export const copy = [
     "Checkout conversion",
     "12%",
     "Carrier billing adoption",
-    "Provisional figures for portfolio illustration · Post-launch analytics pending confirmation."
+    "Provisional figures for portfolio illustration · Post-launch analytics pending confirmation"
   ],
   [
     "case/01",

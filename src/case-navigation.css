@@ -1,0 +1,17 @@
+.case-navigation { display: flex; justify-content: center; align-items: stretch; gap: 12px; }
+.case-navigation a {
+  display: inline-flex; align-items: center; justify-content: center; flex-direction: column;
+  min-height: 88px; min-width: 188px; padding: 12px 24px;
+  border: 1px solid #ffffff24; border-radius: 999px;
+  background: #141414; color: #fff; font-size: 20px; line-height: 28px;
+  text-decoration: none;
+}
+.case-navigation a:is(:hover, :focus-visible) { text-decoration: none; border-color: currentColor; }
+.case-navigation a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.case-navigation a > span { color: #a0a0a0; font-size: 12px; line-height: 20px; }
+.case-navigation .case-navigation-home { font-size: 28px; min-width: 88px; padding: 0; }
+@media (max-width: 760px) {
+  .case-navigation { gap: 8px; }
+  .case-navigation a { font-size: 16px; line-height: 24px; min-width: 0; min-height: 64px; padding: 8px 12px; text-align: center; }
+  .case-navigation .case-navigation-home { min-width: 56px; }
+}

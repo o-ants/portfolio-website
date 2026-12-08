@@ -1,3 +1,4 @@
+import { CaseNavigation } from '../CaseNavigation'
 import { useEffect, type ReactNode } from 'react'
 import { PortfolioFooter } from '../PortfolioSections'
 import { liveUrl, press } from './content'
@@ -245,11 +246,7 @@ export default function DesktopCase() {
           </div>
         </Section>
 
-        <nav className="na-dock" aria-label="Case navigation">
-          <a href="./?project=x5-blogger#work"><span>{copy[721084]}</span>{copy[721085]}</a>
-          <a className="na-dock-home" href="./" aria-label="Home">{copy[721090]}</a>
-          <a href="./?project=random-recipe#work"><span>{copy[721087]}</span>{copy[721088]}</a>
-        </nav>
+        <CaseNavigation previousLabel={copy[721084]} nextLabel={copy[721087]} homeIcon={copy[721090]} />
       </main>
       <PortfolioFooter />
     </div>
