@@ -66,7 +66,7 @@ export function PortfolioHero() {
    <h1 id="hero-title">I bring clarity to complex products <br className="folio-hero-break" /><em className="folio-hero-highlight">through thoughtful design</em></h1>
    <p className="folio-intro">Product designer with 5+ years of experience designing B2C and B2B products across e-commerce, fintech, and enterprise software.</p>
    <div className="folio-actions">
-    <button className="folio-cv" type="button" disabled title="CV will be available soon">Download CV</button>
+    <a className="folio-cv" href={`${import.meta.env.BASE_URL}Olga_Antsinova_CV.pdf`} download="Olga_Antsinova_CV.pdf" style={{cursor:"pointer",textDecoration:"none"}}>Download CV</a>
     <div className="folio-social">
      <a href="https://t.me/olgamaio" aria-label="Telegram"><img src={telegram} alt="" height="44" width="44" /></a>
      <a href="https://www.linkedin.com/in/mayorovaolga/" aria-label="LinkedIn"><img src={linkedin} alt="" height="44" width="44" /></a>
