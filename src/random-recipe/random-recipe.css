@@ -23,8 +23,6 @@
 .rr-page p, .rr-page dt { color: var(--rr-secondary); }
 .rr-page :is(h1,h2,.rr-display) {
   font: 400 54px/1.2 'New York', Georgia, serif;
-  font-optical-sizing: none;
-  font-variation-settings: 'wght' 400, 'opsz' 256;
   letter-spacing: 0;
 }
 .rr-page .rr-hero h1 { line-height: 62px; }
@@ -159,3 +157,12 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 .rr-menu-chevron { width: 9px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
 .rr-menu [aria-expanded="true"] .rr-menu-chevron { transform: translateY(2px) rotate(225deg); }
 @media (max-width:680px) { .rr-page .rr-hero h1 { line-height: 1.16; } }
+
+/* Optical sizes calibrated against the V3-En glyphs at 54 px and 40 px. */
+.rr-page :is(h1, h2, .rr-display) {
+  font-optical-sizing: none;
+  font-variation-settings: 'wght' 400, 'opsz' 44;
+}
+.rr-page .rr-footer .folio-footer h2 {
+  font-variation-settings: 'wght' 400, 'opsz' 30;
+}
