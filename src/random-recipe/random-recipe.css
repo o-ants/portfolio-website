@@ -76,6 +76,19 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 #project-scope .rr-problems, #project-scope .rr-facts { margin-bottom: 8px; }
 .rr-iteration { display: grid; gap: 24px; }
 @media (min-width: 901px) {
+  /* Figma resolves these text rows to whole pixels on the desktop grid. */
+  .rr-hero-copy > p, .rr-metrics dt, .rr-chapter p,
+  .rr-text-group h3, .rr-callout h3, .rr-model header h4,
+  .rr-next :is(h3, h4), .rr-performance :is(caption, th, td) { line-height: round(1.42em, 1px); }
+  .rr-page .rr-kicker, .rr-tags li, .rr-meta dt, .rr-results .rr-source { line-height: 23px; }
+  .rr-meta dd { line-height: 28px; }
+  .rr-metrics dd { line-height: 60px; }
+  .rr-cover { aspect-ratio: 1280 / 552; object-fit: cover; }
+  .rr-page .rr-results h2 { line-height: 65px; }
+  .rr-performance .rr-bar { height: 12px; margin-top: 10px; }
+  .rr-page .rr-label { line-height: 23px; }
+  .rr-page .rr-chapter h2 { line-height: 65px; }
+  .rr-page .rr-models .rr-display { line-height: 58px; }
   :is(#gamification-strategy, #impact) .rr-columns { grid-template-columns: minmax(0, 609fr) minmax(0, 543fr); }
   :is(#gamification-strategy, #impact) h2 { white-space: pre-line; }
 }
@@ -85,11 +98,13 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 .rr-problems .rr-text-group { align-content: start; padding: 24px clamp(24px,5vw,85px); gap: 16px; border-radius: 16px; background: var(--rr-surface); }
 .rr-page .rr-callout { padding: 24px 40px; margin-inline: var(--rr-inset); background: var(--rr-surface); border: 1px solid var(--rr-yellow); border-radius: 16px; }
 .rr-callout p { margin-top: 16px; }
-.rr-principles { padding-block: 40px; border: 1px solid #262626; border-radius: 24px; }
+.rr-principles { padding-block: 40px; box-shadow: inset 0 0 0 1px #262626; border-radius: 24px; }
 .rr-principles ol { margin-top: 24px; }
 .rr-principles img { display: block; width: 100%; margin-bottom: 16px; border-radius: 16px; }
-.rr-principles h4 { font-size: 24px; margin: 8px 0; }
-.rr-principles p { font-size: 18px; }
+.rr-principles h3 { line-height: 1.25; }
+.rr-principles .rr-label { display: block; }
+.rr-principles h4 { font-size: 24px; line-height: 32px; margin: 12px 0; }
+.rr-principles p { font-size: 20px; line-height: 28px; }
 .rr-models { gap: 48px; margin-top: 64px; }
 .rr-model { gap: 24px; }
 .rr-model header { gap: 16px; }
