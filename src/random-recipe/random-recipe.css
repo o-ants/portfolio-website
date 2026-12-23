@@ -71,7 +71,14 @@
 #project-overview { gap: 56px; }
 .rr-fact { padding-bottom: 24px; }
 html:has(.rr-page) { scroll-padding-top: 40px; }
-#project-scope { gap: 40px; }
+#project-scope { gap: 32px; }
+#project-scope .rr-facts { gap: 40px; }
+#project-scope .rr-problems, #project-scope .rr-facts { margin-bottom: 8px; }
+.rr-iteration { display: grid; gap: 24px; }
+@media (min-width: 901px) {
+  :is(#gamification-strategy, #impact) .rr-columns { grid-template-columns: minmax(0, 609fr) minmax(0, 543fr); }
+  :is(#gamification-strategy, #impact) h2 { white-space: pre-line; }
+}
 #project-scope .rr-introduction::before { content: ''; height: 1px; background: #262626; margin-bottom: 24px; }
 .rr-problems, .rr-releases { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
 .rr-page .rr-problems { padding: 0; gap: 48px; }
@@ -93,7 +100,8 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 .rr-board span { display: flex; flex-direction: column; white-space: pre-line; }
 .rr-releases figure, .rr-insight, .rr-performance { background: var(--rr-surface); border: 1px solid #262626; border-radius: 24px; }
 .rr-releases figure { padding: 24px; }
-.rr-releases h3 { margin-top: 24px; font-size: 24px; }
+.rr-releases figcaption { display: grid; gap: 24px; }
+.rr-releases h3 { font-size: 24px; line-height: 32px; }
 .rr-releases img { display: block; margin: 24px auto 0; max-width: 100%; height: auto; }
 .rr-performance, .rr-insight { padding: 32px 40px; }
 .rr-performance table { width: 100%; border-collapse: collapse; table-layout: fixed; }

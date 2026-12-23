@@ -66,7 +66,7 @@ export default function RandomRecipeCase() {
           <Fact title="Design task">Explore different interaction mechanics and design a simple, engaging way to discover new recipes.</Fact></div>
         <Callout title="Product hypothesis">If we make recipe discovery easier and introduce an element of surprise, users may explore more recipes and spend more time interacting with the product.</Callout>
       </Chapter>
-      <Chapter index={2} title="Turning discovery into a playful experience" lead={<p>Instead of creating a separate game, I introduced an element of surprise into recipe discovery, making it easier and more engaging to explore new dishes.</p>}>
+      <Chapter index={2} title={'Turning discovery into\na playful experience'} lead={<p>Instead of creating a separate game, I introduced an element of surprise into recipe discovery, making it easier and more engaging to explore new dishes.</p>}>
         <div className="rr-principles rr-inset"><h3>Design principles</h3><ol>
           <li><img src={assets + 'surprise.webp'} alt="" loading="lazy" /><span className="rr-label">01</span><h4>Surprise</h4><p>A new recipe with every interaction.</p></li>
           <li><img src={assets + 'low-effort.webp'} alt="" loading="lazy" /><span className="rr-label">02</span><h4>Low effort</h4><p>One action to discover the next dish.</p></li>
@@ -74,8 +74,10 @@ export default function RandomRecipeCase() {
         </ol></div>
       </Chapter>
       <Chapter index={3} title="Finding the right interaction model" lead={<p>I explored different ways to make recipe discovery simple and engaging, from button-based navigation to swipe-based interactions.</p>}>
-        <div className="rr-inset"><TextGroup title="Iteration 01 / Building the Initial Experience"><p>The initial concept introduced random recipe discovery within a familiar recipe card. Users could discover a new dish, return to a previous suggestion, explore recipes within a category, or open the full recipe.</p></TextGroup></div>
-        <RecipeIllustration name="anatomy" label="Anatomy of the recipe card" />
+        <div className="rr-iteration">
+          <div className="rr-inset"><TextGroup title="Iteration 01 / Building the Initial Experience"><p>The initial concept introduced random recipe discovery within a familiar recipe card. Users could discover a new dish, return to a previous suggestion, explore recipes within a category, or open the full recipe.</p></TextGroup></div>
+          <RecipeIllustration name="anatomy" label="Anatomy of the recipe card" />
+        </div>
         <div className="rr-inset"><TextGroup title="Design constraints"><p>The initial concept allowed users to discover more recipes within a selected category. Due to backend limitations, this interaction was removed, and category labels became informational only.</p></TextGroup></div>
         <div className="rr-inset"><TextGroup title="Iteration 02 / Exploring swipe-based interactions"><p>The product team later wanted to explore new interaction patterns to engage younger audiences, who were considered more likely to shop for groceries online.</p></TextGroup></div>
         <Callout title="Iteration Hypothesis">Familiar swipe-based interactions could make recipe discovery more appealing to younger users and encourage further exploration.</Callout>
@@ -92,7 +94,7 @@ export default function RandomRecipeCase() {
         <div className="rr-releases"><figure><figcaption><span className="rr-label">Android · Released</span><h3>Button-based navigation</h3></figcaption><img src={assets + 'android.webp'} alt="Android recipe discovery screen" width="220" height="456" loading="lazy" /></figure>
           <figure><figcaption><span className="rr-label">iOS · Released</span><h3>Horizontal card swipes</h3></figcaption><img src={assets + 'ios.webp'} alt="iOS recipe discovery screen" width="220" height="456" loading="lazy" /></figure></div>
       </Chapter>
-      <Chapter index={5} title="Measuring the impact of playful discovery" lead={<p>According to the mobile team’s annual results, Random Recipe reached approximately 100,000 users. Daily time spent among feature users was 174% higher than the app average.</p>}>
+      <Chapter index={5} title={'Measuring the impact\nof playful discovery'} lead={<p>According to the mobile team’s annual results, Random Recipe reached approximately 100,000 users. Daily time spent among feature users was 174% higher than the app average.</p>}>
         <div className="rr-performance"><table><caption>Platform performance</caption><thead><tr><th scope="col"><span className="rr-sr">Stage</span></th><th scope="col">iOS · Swipes<br />37% of feature users</th><th scope="col">Android · Buttons<br />63% of feature users</th></tr></thead>
           <tbody>{performanceRows.map(([name, ios, android]) => <tr key={name}><th scope="row">{name}</th>{[ios, android].map(rate => <td key={rate}>{rate}<span className="rr-bar"><i style={{ width: rate }} /></span></td>)}</tr>)}</tbody>
         </table><p className="rr-source">Source: Food.ru mobile team’s annual results presentation.</p></div>
