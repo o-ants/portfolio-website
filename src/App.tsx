@@ -11,7 +11,7 @@ const RandomRecipeCase = lazy(() => import('./random-recipe/RandomRecipeCase'))
 const RuStoreCase = lazy(() => import('./rustore/RuStoreCase'))
 const RombFinanceCase = lazy(() => import('./romb-finance/RombFinanceCase'))
 const ProjectSnapshot = lazy(() => import('./snapshots/ProjectSnapshot'))
-const DesktopCase = lazy(() => import('./nutrition/DesktopCase'))
+const NutritionV3Case = lazy(() => import('./nutrition/v3/NutritionV3Case'))
 const NutritionCase = lazy(() => import('./nutrition/NutritionCase'))
 
 function CasePage({ children, language = 'en' }: { children: ReactNode; language?: 'en' | 'ru' }) {
@@ -29,7 +29,7 @@ export default function App(){
   if (projectParam === 'rustore') return <Suspense fallback={null}><RuStoreCase /></Suspense>
   if (projectParam === 'romb-finance') return <Suspense fallback={null}><RombFinanceCase /></Suspense>
   const language = getNutritionLanguage(window.location.search)
-  if (language === 'en') return <CasePage><DesktopCase /></CasePage>
+  if (language === 'en') return <Suspense fallback={null}><NutritionV3Case /></Suspense>
   if (language === 'ru') return <CasePage language={language}><NutritionCase language={language} /></CasePage>
   const project = getSnapshotId(window.location.search)
   if (project) return <CasePage><ProjectSnapshot id={project} /></CasePage>
