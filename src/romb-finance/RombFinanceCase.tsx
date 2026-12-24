@@ -202,8 +202,8 @@ export default function RombFinanceCase() {
           <ul>{[6, 8, 10].map(i => <li key={outcome[i]}><h4>{outcome[i]}</h4><p>{outcome[i + 1]}</p></li>)}</ul>
         </section>
       </Chapter>
-      <CaseNavigation previousLabel="‹ BACK" nextLabel="NEXT ›" />
+      <CaseNavigation caseId="romb-finance" previousLabel="‹ BACK" nextLabel="NEXT ›" />
     </article>
-    <div className="rf-inset rf-footer"><PortfolioFooter omitTerminalPeriod /></div>
+    <div className="rf-inset rf-footer"><PortfolioFooter /></div>
   </main>
 }

@@ -94,9 +94,11 @@
   /* Each composition keeps its measured Figma insets. Content can grow past the minimum height. */
   .nv-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: var(--nv-height); }
   .nv-slot { grid-area: 1 / 1; align-self: start; justify-self: start; width: var(--nv-width); margin-inline-start: var(--nv-x); margin-block-start: var(--nv-y); min-width: 0; }
-  .nv-case .nv-slot:is(.nv-text, figure) { margin-inline-start: var(--nv-x); margin-block-start: var(--nv-y); }
+  .nv-case .nv-slot:is(.nv-text, dl, figure) { margin-inline-start: var(--nv-x); margin-block-start: var(--nv-y); }
   .nv-divider { height: var(--nv-height); }
   .nv-block + .nv-block { margin-top: var(--nv-block-gap); }
+  #press { clip-path: inset(0 min(0px, calc((1280px - 100vw) / 2)) 0 0); }
+  #press .nv-press-rule { width: 712px; }
   .nv-fluid-text { display: none; }
   .nv-case .nv-tag-text { white-space: nowrap; }
   .nv-meal-viewport { grid-column: 3; }

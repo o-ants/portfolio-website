@@ -137,7 +137,7 @@
 .rf-participants .rf-panel p { margin-top: 12px; font-size: 18px; line-height: 25px; }
 .rf-scenario .rf-copy, .rf-testing-findings .rf-grid { margin-top: 16px; }
 .rf-scenario .rf-copy, .rf-refinements .rf-copy { max-width: 1160px; }
-.rf-page .rf-task { margin-top: 24px; padding: 22px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 66px; }
+.rf-page .rf-task { margin-top: 24px; padding: 22px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 66px; padding-inline-end: 57px; }
 .rf-task li { position: relative; display: grid; align-content: end; justify-items: center; gap: 8px; min-height: 63px; font-size: 19px; line-height: 27px; }
 .rf-task li > img { display: block; width: 28px; height: 28px; object-fit: scale-down; }
 .rf-task li:not(:last-child)::after { content: ''; position: absolute; right: -43px; top: 24px; width: 20px; height: 14px; background: url('./task-arrow.svg') center / contain no-repeat; }

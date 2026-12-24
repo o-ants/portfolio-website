@@ -94,7 +94,7 @@
 .ru-status { display: flex; align-items: center; gap: 12px; color: var(--ru-secondary); font-size: 16px; line-height: 23px; font-weight: 500; }
 .ru-status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
 .ru-released { color: #32d583; }
-.ru-approach .ru-group { margin: 24px 0; gap: 8px; min-height: 95px; }
+.ru-approach .ru-group { margin: 24px 0; gap: 8px; min-height: 95px; align-content: start; }
 .ru-approach .ru-group h3 { line-height: 43px; }
 .ru-approach .ru-group p { font-size: 16px; line-height: 22px; }
 .ru-approach .ru-screens figcaption { margin-top: 8px; }

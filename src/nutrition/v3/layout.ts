@@ -473,7 +473,7 @@ export const blocks: Block[] = [
           ] },
           { box: [648, 0.0, 600, 118], kind: "group", children: [
             { box: [0, 0.0, 600, 34], kind: "text", text: "Design decision", tag: "h4", font: [24, 34, 500], color: "#b8e6c8" },
-            { box: [0, 50.0, 600, 68], kind: "text", text: "We agreed to return the button to its original position and added the change to the development backlog", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
+            { box: [0, 50.0, 600, 68], kind: "text", text: "We agreed to return the button to its original position and added the change to the development backlog", desktopText: "We agreed to return the button to its original position\nand added the change to the development backlog", desktopTracking: "-.012em", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
           ] }
         ] }
       ] },
@@ -663,11 +663,11 @@ export const blocks: Block[] = [
               { box: [0, 69.0, 712, 160], kind: "group", children: [
                 { box: [0, 0.0, 712, 51], kind: "group", children: [
                   { box: [0, 0.0, 179, 34], kind: "text", text: "X5 Media Hub ↗", tag: "a", font: [24, 34, 400], color: "#b8e6c8", link: "press-0" },
-                  { box: [0, 50.0, 712, 1], kind: "group", bg: "#262626", divider: true }
+                  { box: [0, 50.0, 712, 1], kind: "group", bg: "#262626", divider: true, pressRule: true }
                 ] },
                 { box: [0, 63.0, 712, 51], kind: "group", children: [
                   { box: [0, 0.0, 117, 34], kind: "text", text: "Lenta.ru ↗", tag: "a", font: [24, 34, 400], color: "#b8e6c8", link: "press-1" },
-                  { box: [0, 50.0, 712, 1], kind: "group", bg: "#262626", divider: true }
+                  { box: [0, 50.0, 712, 1], kind: "group", bg: "#262626", divider: true, pressRule: true }
                 ] },
                 { box: [0, 126.0, 115, 34], kind: "text", text: "AdIndex ↗", tag: "a", font: [24, 34, 400], color: "#b8e6c8", link: "press-2" }
               ] }

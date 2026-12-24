@@ -45,7 +45,7 @@ function TextLayer({ layer, style }: { layer: Extract<Node, { kind: 'text' }>; s
     return <a className={className} style={typography} href={hrefs[layer.link ?? '']} target="_blank" rel="noopener">{layer.text}</a>
   }
   return <Tag id={layer.heading} className={className} style={typography}>{layer.desktopText
-    ? <><span className="nv-desktop-text">{layer.desktopText}</span><span className="nv-fluid-text">{layer.text}</span></>
+    ? <><span className="nv-desktop-text" style={{ letterSpacing: layer.desktopTracking }}>{layer.desktopText}</span><span className="nv-fluid-text">{layer.text}</span></>
     : layer.text}</Tag>
 }
 
@@ -70,7 +70,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
     </figure>
     case 'group': {
       const Tag = layer.tag ?? 'div'
-      const className = layer.divider ? 'nv-slot nv-divider' : 'nv-slot nv-layout' + (layer.bg ? ' nv-surface' : '')
+      const className = layer.divider ? 'nv-slot nv-divider' + (layer.pressRule ? ' nv-press-rule' : '') : 'nv-slot nv-layout' + (layer.bg ? ' nv-surface' : '')
       return <Tag className={className} style={{
         ...placement, background: layer.bg, borderRadius: layer.radius,
         boxShadow: layer.stroke ? 'inset 0 0 0 1px ' + layer.stroke : undefined,
@@ -101,8 +101,8 @@ export default function NutritionV3Case() {
     <article className="nv-article">
       <ChapterMenu items={chapters} menuId="nv-contents" />
       {blocks.map(block => <CaseBlock block={block} key={block.id} />)}
-      <CaseNavigation previousLabel="‹ BACK" nextLabel="NEXT ›" />
+      <CaseNavigation caseId="nutrition-assistant" previousLabel="‹ BACK" nextLabel="NEXT ›" />
     </article>
-    <div className="nv-footer"><PortfolioFooter omitTerminalPeriod /></div>
+    <div className="nv-footer"><PortfolioFooter /></div>
   </main>
 }

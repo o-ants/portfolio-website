@@ -246,7 +246,7 @@ export default function DesktopCase() {
           </div>
         </Section>
 
-        <CaseNavigation previousLabel={copy[721084]} nextLabel={copy[721087]} homeIcon={copy[721090]} />
+        <CaseNavigation caseId="nutrition-assistant" previousLabel={copy[721084]} nextLabel={copy[721087]} homeIcon={copy[721090]} />
       </main>
       <PortfolioFooter />
     </div>

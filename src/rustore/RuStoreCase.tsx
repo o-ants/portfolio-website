@@ -118,8 +118,8 @@ export default function RuStoreCase() {
           <ul>{[5, 7].map(i => <li key={outcome[i]}><h4>{outcome[i]}</h4><p>{outcome[i + 1]}</p></li>)}</ul>
         </div>
       </Chapter>
-      <CaseNavigation previousLabel="‹ BACK" nextLabel="NEXT ›" />
+      <CaseNavigation caseId="rustore" previousLabel="‹ BACK" nextLabel="NEXT ›" />
     </article>
-    <div className="ru-inset ru-footer"><PortfolioFooter omitTerminalPeriod /></div>
+    <div className="ru-inset ru-footer"><PortfolioFooter /></div>
   </main>
 }

@@ -106,7 +106,7 @@ export default function RandomRecipeCase() {
           <li><h4>Evaluate the impact on grocery shopping</h4><p>Explore whether random recipe discovery leads to grocery purchases within X5’s retail ecosystem.</p></li>
           <li><h4>Understand long-term engagement</h4><p>Measure repeat usage and explore how different audience segments interact with the feature.</p></li></ul></div>
       </Chapter>
-      <CaseNavigation previousLabel="‹ BACK" nextLabel="NEXT ›" previous={{ title: 'RuStore', project: 'rustore' }} next={{ title: 'X5 Blogger', project: 'x5-blogger' }} />
+      <CaseNavigation caseId="random-recipe" previousLabel="‹ BACK" nextLabel="NEXT ›" />
     </article>
     <div className="rr-inset rr-footer"><PortfolioFooter omitTerminalPeriod /></div>
   </main>
