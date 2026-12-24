@@ -78,7 +78,7 @@
 .ru-diagram img { display: block; width: 100%; min-width: 800px; height: auto; }
 .ru-screens { display: flex; justify-content: safe center; align-items: flex-start; gap: 24px; overflow-x: auto; }
 .ru-screens.ru-panel { padding: 32px; }
-.ru-screens figure { flex: 0 0 220px; text-align: left; }
+.ru-screens figure { flex: 0 0 220px; text-align: center; }
 .ru-screens img { width: 100%; height: auto; display: block; }
 .ru-screens figcaption { display: grid; gap: 12px; margin-top: 12px; font-size: 16px; line-height: 23px; font-weight: 500; }
 .ru-screens figcaption p { font-weight: 400; }
@@ -105,7 +105,7 @@
 .ru-learnings li { display: grid; gap: 16px; position: relative; padding-left: 24px; }
 .ru-learnings li::before { content: ''; position: absolute; width: 8px; height: 8px; background: var(--ru-accent); transform: rotate(45deg); left: 2px; top: 8px; }
 .ru-learnings h4 { font-weight: 600; }
-.ru-case .case-navigation { margin-top: 100px; min-height: 89px; }
+.ru-case .case-navigation { margin-top: 100px; margin-bottom: 1px; }
 .ru-footer { padding-top: 100px; }
 .ru-footer .folio-footer { padding: 0; margin: 0; }
 .ru-footer .folio-footer h2 { font-size: 40px; line-height: 43px; font-variation-settings: 'wght' 400, 'opsz' 30; }

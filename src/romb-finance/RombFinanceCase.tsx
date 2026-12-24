@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
@@ -46,12 +46,15 @@ function JourneyStep({ title, description, file, height }: { title: string; desc
 }
 
 function ThemeComparison({ device, width }: { device: 'desktop' | 'mobile'; width: number }) {
+  const [split, setSplit] = useState(50)
   return <figure className="rf-theme">
-    <div className="rf-theme-screen">
+    <div className="rf-theme-screen" style={{ '--rf-split': split + '%' } as CSSProperties}>
       <Visual name={device + '-light.webp'} width={width} height={670.64} alt={device + ' exchange screen in light mode'} />
-      <div className="rf-theme-dark"><Visual name={device + '-dark.webp'} width={width / 2} height={670.64} alt={device + ' exchange screen in dark mode'} /></div>
-      <div className="rf-theme-divider" aria-hidden="true"><span>‹ ›</span></div>
-
+      <div className="rf-theme-dark"><Visual name={device + '-dark.webp'} width={width} height={670.64} alt={device + ' exchange screen in dark mode'} /></div>
+      <div className="rf-theme-divider" aria-hidden="true" />
+      <span className="rf-theme-handle" aria-hidden="true">‹ ›</span>
+      <input type="range" min="0" max="100" value={split} onChange={event => setSplit(event.currentTarget.valueAsNumber)}
+        aria-label={'Compare light and dark mode on ' + device} aria-valuetext={split + '% light, ' + (100 - split) + '% dark'} />
     </div>
     <figcaption><span>Light</span><span>Dark</span></figcaption>
   </figure>
