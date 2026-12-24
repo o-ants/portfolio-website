@@ -25,7 +25,7 @@ function CasePage({ children, language = 'en' }: { children: ReactNode; language
 export default function App(){
   const projectParam = new URLSearchParams(window.location.search).get('project')
   if (projectParam === 'random-recipe') return <Suspense fallback={null}><RandomRecipeCase /></Suspense>
-  if (projectParam === 'rustore') return <CasePage><RuStoreCase /></CasePage>
+  if (projectParam === 'rustore') return <Suspense fallback={null}><RuStoreCase /></Suspense>
   const language = getNutritionLanguage(window.location.search)
   if (language === 'en') return <CasePage><DesktopCase /></CasePage>
   if (language === 'ru') return <CasePage language={language}><NutritionCase language={language} /></CasePage>

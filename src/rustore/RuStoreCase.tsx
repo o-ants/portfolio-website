@@ -1,80 +1,125 @@
-import { CaseNavigation } from '../CaseNavigation'
 import type { ReactNode } from 'react'
+import { CaseNavigation } from '../CaseNavigation'
 import { PortfolioFooter } from '../PortfolioSections'
-import { copy } from './content'
+import { ChapterMenu } from '../random-recipe/ChapterMenu'
+import { hero, overview, scope, benchmark, flow, experience, comparison, recovery, outcome } from './content'
 import './rustore.css'
 
-const base = import.meta.env.BASE_URL
+const assets = import.meta.env.BASE_URL + 'rustore/'
+const chapters = ([
+  ['project-overview', overview], ['project-scope', scope], ['benchmark', benchmark], ['payment-flow', flow],
+  ['user-experience', experience], ['scope-comparison', comparison], ['error-recovery', recovery], ['outcome', outcome],
+] as const).map(([id, copy]) => ({ id, label: copy[0] }))
 
-function Chapter({ index, children }: { index: number; children: ReactNode }) {
-  const [chapter, title] = copy[index]
-  return <section className="ru-chapter" aria-labelledby={chapter}>
-    <header><span className="ru-label">{chapter}</span><h2 id={chapter}>{title}</h2></header>
+function Chapter({ index, title, lead, children }: { index: number; title: string; lead?: ReactNode; children: ReactNode }) {
+  const { id, label } = chapters[index]
+  return <section className="ru-chapter" id={id} tabIndex={-1} aria-labelledby={id + '-title'}>
+    <header className="ru-inset ru-heading">
+      <span className="ru-label">{label}</span>
+      <div className={lead ? 'ru-columns' : undefined}><h2 id={id + '-title'}>{title}</h2>{lead && <div className="ru-lead">{lead}</div>}</div>
+    </header>
     {children}
   </section>
 }
 
-function Screens({ screens, hero = false }: { screens: [number, string, string?][]; hero?: boolean }) {
-  return <div className={hero ? 'ru-screens ru-hero-screens' : 'ru-screens ru-panel'}>
-    {screens.map(([number, title, caption]) => <figure key={number}>
-      <img src={`${base}rustore/${number}.png`} width="440" height="912" alt={title} loading={hero ? 'eager' : 'lazy'} decoding="async" />
-      {caption && <figcaption><strong>{title}</strong><span>{caption}</span></figcaption>}
+function TextGroup({ title, children }: { title: string; children: ReactNode }) {
+  return <div className="ru-group"><h3>{title}</h3>{children}</div>
+}
+
+type ScreenData = { number: number; title: string; description?: string }
+
+function Screens({ screens, panel = false }: { screens: ScreenData[]; panel?: boolean }) {
+  return <div className={panel ? 'ru-screens ru-panel' : 'ru-screens'}>
+    {screens.map(({ number, title, description }) => <figure key={number}>
+      <img src={assets + number + '.png'} width="220" height="456" alt={title} loading="lazy" decoding="async" />
+      <figcaption>{title}{description && <p>{description}</p>}</figcaption>
     </figure>)}
   </div>
 }
 
+function screenSeries(copy: string[], offset: number, first: number, count: number) {
+  return Array.from({ length: count }, (_, index) => ({
+    number: first + index,
+    title: copy[offset + index * 2],
+    description: copy[offset + index * 2 + 1],
+  }))
+}
+
+function Diagram({ name, height, description }: { name: string; height: number; description: string }) {
+  return <figure className="ru-diagram">
+    <img src={assets + name + '.svg'} width="1280" height={height} alt={description} loading="lazy" />
+  </figure>
+}
+
 export default function RuStoreCase() {
-  const [hero, metrics, context, research, core, trade, recovery, result] = copy
-  const screen = (number: number, labels: string[], offset: number): [number, string, string] => [number, labels[offset], labels[offset + 1]]
-  return <div className="ru-case">
-    <main>
-      <header className="ru-intro">
-        <a className="ru-pill" href={`${base}#work`}>← Back to Projects</a>
-        <p className="ru-label">{hero[1]}</p>
-        <ul className="ru-tags">{hero.slice(2, 7).map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <h1>{hero[7]}</h1><p className="ru-lead">{hero[8]}</p>
-        <dl className="ru-meta">{[9, 11, 13, 15, 17].map(n => <div key={n}><dt>{hero[n]}</dt><dd>{hero[n + 1]}</dd></div>)}</dl>
-        <Screens hero screens={[[2, 'Payment method selection'], [4, 'Phone number and carrier'], [7, 'Successful payment']]} />
+  const comparisons = [
+    { status: comparison[3], title: comparison[4], description: comparison[5], screens: [{ number: 8, title: comparison[6] }, { number: 9, title: comparison[7] }] },
+    { status: comparison[8], title: comparison[9], description: comparison[10], screens: [{ number: 4, title: comparison[11] }, { number: 7, title: comparison[12] }], released: true },
+  ]
+
+  return <main className="ru-case" id="main">
+    <article className="ru-article">
+      <ChapterMenu items={chapters} menuId="ru-contents" />
+      <header className="ru-hero">
+        <div className="ru-inset ru-hero-copy">
+          <a className="ru-back" href={import.meta.env.BASE_URL + '#work'}><span aria-hidden="true">←</span> Back to Projects</a>
+          <p className="ru-label">{hero[0]}</p>
+          <ul className="ru-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <h1>{hero[5]}</h1>
+          <p>{hero[6]}</p>
+          <dl className="ru-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
+        </div>
+        <img className="ru-cover" src={assets + 'hero.webp'} alt="RuStore checkout screens showing payment method selection, carrier selection and successful payment" width="1280" height="520" fetchPriority="high" />
       </header>
-      <section aria-label="Provisional metrics">
-        <div className="ru-metrics">{[0, 2, 4].map(n => <div className="ru-panel" key={n}><strong>{metrics[n]}</strong><span>{metrics[n + 1]}</span></div>)}</div>
-        <p className="ru-caption">{metrics[6]}</p>
-      </section>
-      <Chapter index={2}>
-        {[2, 4, 6].map(n => <div key={n} className={n === 6 ? 'ru-callout' : ''}><h3>{context[n]}</h3><p>{context[n + 1]}</p></div>)}
+
+      <Chapter index={0} title={overview[1]}>
+        <dl className="ru-inset ru-facts">{[2, 4, 6, 8].map(i => <div className="ru-fact" key={overview[i]}><dt>{overview[i]}</dt><dd><p>{overview[i + 1]}</p></dd></div>)}</dl>
       </Chapter>
-      <Chapter index={3}>
-        <p>{research[2]}</p>
-        <div className="ru-panel ru-benchmark">
-          <div><h3>{research[3]}</h3><dl>{[4, 6, 8, 10].map(n => <div key={n}><dt>{research[n]}</dt><dd>{research[n + 1]}</dd></div>)}</dl></div>
-          <div><h3>{research[13]}</h3><ul>{[15, 17, 19, 21].map(n => <li key={n}>{research[n]}</li>)}</ul></div>
+      <Chapter index={1} title={scope[1]}>
+        <div className="ru-inset ru-problems">
+          {[2, 4].map(i => <TextGroup title={scope[i]} key={scope[i]}><p>{scope[i + 1]}</p></TextGroup>)}
+        </div>
+        <dl className="ru-inset ru-facts">
+          <div className="ru-fact"><dt>{scope[6]}</dt><dd className="ru-lead"><p>{scope[7]}</p><p>{scope[8]}</p></dd></div>
+          <div className="ru-fact"><dt>{scope[9]}</dt><dd><p>{scope[10]}</p></dd></div>
+        </dl>
+        <aside className="ru-panel ru-hypothesis"><TextGroup title={scope[11]}><p>{scope[12]}</p></TextGroup></aside>
+      </Chapter>
+      <Chapter index={2} title={'From competitor\npatterns to design\ndecisions'} lead={<p>{benchmark[2]}</p>}>
+        <Diagram name="benchmark" height={380} description="App Store, Google Play, Samsung Galaxy Store and Huawei AppGallery inform three payment patterns: familiar checkout, clear confirmation and error recovery." />
+      </Chapter>
+      <Chapter index={3} title={'A shared payment flow\nfor purchases and\nsubscriptions'} lead={<p>{flow[2]}</p>}>
+        <Diagram name="payment-flow" height={294} description="App and subscription purchases share four carrier billing steps: select payment, enter phone number, verify via SMS and process payment. The purchase is completed or the subscription is activated." />
+      </Chapter>
+      <Chapter index={4} title={experience[1]}>
+        <div className="ru-inset ru-decisions">
+          {[2, 4].map(i => <TextGroup title={experience[i]} key={experience[i]}><p>{experience[i + 1]}</p></TextGroup>)}
+        </div>
+        <Screens panel screens={screenSeries(experience, 6, 1, 4)} />
+        <div className="ru-inset ru-decision"><TextGroup title={experience[14]}><p>{experience[15]}</p></TextGroup></div>
+        <Screens panel screens={screenSeries(experience, 16, 5, 3)} />
+      </Chapter>
+      <Chapter index={5} title={'Two approaches\nto phone number\nmanagement'} lead={<p>{comparison[2]}</p>}>
+        <div className="ru-comparison">
+          {comparisons.map(({ status, title, description, screens, released }) => <section className="ru-panel ru-approach" key={status}>
+            <span className={released ? 'ru-status ru-released' : 'ru-status'}>{status}</span>
+            <TextGroup title={title}><p>{description}</p></TextGroup>
+            <Screens screens={screens} />
+          </section>)}
+        </div>
+        <div className="ru-inset"><TextGroup title={comparison[13]}><p>{comparison[14]}</p></TextGroup></div>
+      </Chapter>
+      <Chapter index={6} title={'Helping users recover\nwithout restarting'} lead={<p>{recovery[2]}</p>}>
+        <Screens panel screens={screenSeries(recovery, 3, 10, 3)} />
+      </Chapter>
+      <Chapter index={7} title={'What shipped and\nhow I’d measure it'} lead={<><p>{outcome[2]}</p><p>{outcome[3]}</p></>}>
+        <div className="ru-inset ru-learnings">
+          <h3>{outcome[4]}</h3>
+          <ul>{[5, 7].map(i => <li key={outcome[i]}><h4>{outcome[i]}</h4><p>{outcome[i + 1]}</p></li>)}</ul>
         </div>
       </Chapter>
-      <Chapter index={4}>
-        <p>{core[2]}</p>
-        <div className="ru-panel ru-flow">
-          <div>{[3, 5, 7].map(n => <div key={n} className={n === 7 ? 'ru-excluded' : undefined}><h3>{core[n]}</h3><p>{core[n + 1]}</p></div>)}</div>
-          <strong>{core[10]}</strong>
-          <ul>{core[13].split('\n').map(line => <li key={line}>{line}</li>)}</ul>
-        </div>
-        <h2>{core[14]}</h2>
-        <div className="ru-pair">{[15, 17].map(n => <div key={n}><h3>{core[n]}</h3><p>{core[n + 1]}.</p></div>)}</div>
-        <Screens screens={[1, 2, 3, 4].map((n, i) => screen(n, core, 19 + i * 2))} />
-        <div><h3>{core[27]}</h3><p>{core[28]}</p></div>
-        <Screens screens={[5, 6, 7].map((n, i) => screen(n, core, 29 + i * 2))} />
-      </Chapter>
-      <Chapter index={5}>
-        <div className="ru-pair">{[2, 4].map(n => <div key={n}><h3>{trade[n]}</h3><p>{trade[n + 1]}</p></div>)}</div>
-        <div className="ru-pair ru-comparison">
-          <div className="ru-panel"><h3 className="ru-concept">Initial Concept · Not Released</h3><ul>{['Add a number from the profile', 'Save the phone number after payment', 'Reuse saved numbers', 'Manage alternative phone numbers'].map(s => <li key={s}>{s}</li>)}</ul><Screens hero screens={[[8, 'User profile'], [9, 'Saved payment methods']]} /></div>
-          <div className="ru-panel"><h3 className="ru-shipped">Final Release · Shipped</h3><ul>{['Enter a phone number during checkout', 'Verify via SMS and complete payment', 'Re-enter the number for subsequent purchases'].map(s => <li key={s}>{s}</li>)}</ul><Screens hero screens={[[4, 'Phone number entry'], [7, 'Successful payment']]} /></div>
-        </div>
-        <div className="ru-callout"><h3>Product trade-off</h3><p>The release delivered an alternative way to pay. The trade-off was an extra step on every repeat purchase.</p></div>
-      </Chapter>
-      <Chapter index={6}><p>{recovery[2]}</p><Screens screens={[10, 11, 12].map((n, i) => screen(n, recovery, 3 + i * 2))} /></Chapter>
-      <Chapter index={7}><p>{result[2]}</p><div className="ru-callout"><h3>{result[3]}</h3><p>{result[4]}</p></div></Chapter>
-      <CaseNavigation previousLabel={result[5]} nextLabel={result[7]} homeIcon={result[9]} />
-    </main>
-    <PortfolioFooter />
-  </div>
+      <CaseNavigation previousLabel="‹ BACK" nextLabel="NEXT ›" />
+    </article>
+    <div className="ru-inset ru-footer"><PortfolioFooter omitTerminalPeriod /></div>
+  </main>
 }
