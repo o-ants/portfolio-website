@@ -27,6 +27,7 @@ export const selectedProjects = [
     category: "Crypto Wallet",
     description: "A Web3 platform for managing and exchanging cryptocurrencies across multiple blockchains. I led the UX/UI design of its web experience, focusing on simplifying complex crypto transactions for both beginners and experienced users",
     image: romb_finance,
+    caseHref: "?project=romb-finance",
     glow: "#8edfe9",
   },
   {

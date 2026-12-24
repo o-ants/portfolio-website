@@ -9,6 +9,7 @@ import './style.css'
 import './portfolio-layout.css'
 const RandomRecipeCase = lazy(() => import('./random-recipe/RandomRecipeCase'))
 const RuStoreCase = lazy(() => import('./rustore/RuStoreCase'))
+const RombFinanceCase = lazy(() => import('./romb-finance/RombFinanceCase'))
 const ProjectSnapshot = lazy(() => import('./snapshots/ProjectSnapshot'))
 const DesktopCase = lazy(() => import('./nutrition/DesktopCase'))
 const NutritionCase = lazy(() => import('./nutrition/NutritionCase'))
@@ -26,6 +27,7 @@ export default function App(){
   const projectParam = new URLSearchParams(window.location.search).get('project')
   if (projectParam === 'random-recipe') return <Suspense fallback={null}><RandomRecipeCase /></Suspense>
   if (projectParam === 'rustore') return <Suspense fallback={null}><RuStoreCase /></Suspense>
+  if (projectParam === 'romb-finance') return <Suspense fallback={null}><RombFinanceCase /></Suspense>
   const language = getNutritionLanguage(window.location.search)
   if (language === 'en') return <CasePage><DesktopCase /></CasePage>
   if (language === 'ru') return <CasePage language={language}><NutritionCase language={language} /></CasePage>
