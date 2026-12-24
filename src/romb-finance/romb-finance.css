@@ -39,7 +39,6 @@
   min-height: 50px; padding: 10px 24px; border: 1px solid #737374;
   border-radius: 16px; background: #ffffff12; font-size: 16px; line-height: 28px;
 }
-.rf-back span { font-size: 24px; }
 .rf-tags { display: flex; flex-wrap: wrap; gap: 12px; }
 .rf-tags li { font-size: 16px; line-height: 23px; padding: 8px; border: 1px solid var(--rf-border); border-radius: 24px; background: var(--rf-surface); }
 .rf-meta { display: grid; grid-template-columns: 163fr 53fr 135fr 233fr 192fr 144fr; gap: clamp(16px, 3.9vw, 56px); border-top: 1px solid var(--rf-border); padding-top: 24px; }

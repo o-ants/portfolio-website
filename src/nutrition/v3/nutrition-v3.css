@@ -39,7 +39,6 @@
   min-height: 50px; padding: 10px 24px; border: 1px solid #737374;
   border-radius: 16px; background: #ffffff12; font-size: 16px; line-height: 28px;
 }
-.nv-back span { font-size: 24px; }
 
 .nv-case .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--nv-inset); pointer-events: none; }
 .nv-case .rr-menu { pointer-events: auto; width: min(286px, 55%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; }
@@ -55,6 +54,7 @@
 .nv-visual img { display: block; width: 100%; height: auto; }
 .nv-visual { overflow: hidden; }
 .nv-case ul.nv-text { padding-left: 1em; }
+.nv-onboarding-panel { background: #141414; border-radius: 24px; }
 .nv-onboarding-device {
   position: relative; width: 100%; padding: 6px; background: #080808;
   border-radius: 28px; box-shadow: inset 0 0 0 1px #505050;
@@ -63,12 +63,19 @@
   display: flex; width: 100%; overflow-x: auto; border-radius: 22px;
   scrollbar-width: none; scroll-snap-type: x mandatory;
 }
+.nv-onboarding-track[data-moving] { scroll-snap-type: none; }
 .nv-onboarding-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; }
 .nv-onboarding-slide img { display: block; width: 100%; height: auto; }
 .nv-onboarding-cta { position: absolute; inset: auto 4% 3% 4%; height: 6%; border-radius: 4px; }
 .nv-onboarding-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; color: var(--nv-copy); font-size: 14px; line-height: 20px; }
-.nv-onboarding-controls button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #505050; border-radius: 50%; color: #fff; font-size: 20px; }
-.nv-onboarding-controls button:disabled { opacity: .35; cursor: default; }
+.nv-onboarding-controls button, .nv-meal-controls button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #505050; border-radius: 50%; color: #fff; font-size: 20px; }
+.nv-onboarding-controls button:disabled, .nv-meal-controls button:disabled { opacity: .35; cursor: default; }
+.nv-case .nv-demo-playback { font-size: 13px; }
+.nv-onboarding-label { display: block; margin-bottom: 16px; color: var(--nv-accent); font: 500 16px/24px Onest, Arial, sans-serif; }
+.nv-onboarding-details h3 { font: 500 32px/40px Onest, Arial, sans-serif; }
+.nv-onboarding-details p { margin-top: 8px; color: var(--nv-copy); line-height: 32px; }
+.nv-meal-device { position: relative; }
+.nv-meal-controls { display: flex; justify-content: center; margin-top: 14px; }
 .nv-meal { display: grid; grid-template-columns: minmax(0, 360fr) 62px minmax(0, 272fr) 84px minmax(0, 340fr); align-items: center; padding: 59px 90px 59px 72px; }
 .nv-meal-intro h3, .nv-meal-details h4 { font-size: 32px; font-weight: 500; line-height: 45px; }
 .nv-meal h4 { line-height: 40px; }
@@ -77,7 +84,7 @@
 .nv-meal-details p { line-height: 32px; }
 .nv-meal-label { display: block; margin-bottom: 16px; color: var(--nv-accent); font: 500 16px/24px Onest, Arial, sans-serif; }
 .nv-meal-viewport {
-  overflow: auto; overscroll-behavior: contain; scrollbar-width: none; height: 564px;
+  overflow: auto; overscroll-behavior: auto; scrollbar-width: none; height: 564px;
   border: 7px solid #080808; border-radius: 28px; box-shadow: 0 0 0 1px #505050;
 }
 .nv-meal-viewport img { display: block; width: 100%; height: auto; }
@@ -101,7 +108,9 @@
   #press .nv-press-rule { width: 712px; }
   .nv-fluid-text { display: none; }
   .nv-case .nv-tag-text { white-space: nowrap; }
-  .nv-meal-viewport { grid-column: 3; }
+  .nv-onboarding-details h3 { min-height: 80px; }
+  .nv-meal-device { grid-column: 3; }
+  .nv-meal-controls { position: absolute; inset: 100% 0 auto; }
   .nv-meal-details { grid-column: 5; }
 }
 @media (max-width: 1399px) {
@@ -119,7 +128,8 @@
   .nv-onboarding { width: min(220px, 100%); margin-inline: auto; }
   .nv-case .nv-caption { text-align: center; }
   .nv-meal { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
-  .nv-meal-viewport { width: min(272px, 100%); max-height: 70vh; margin-inline: auto; }
+  .nv-meal-device { width: min(272px, 100%); margin-inline: auto; }
+  .nv-meal-viewport { max-height: 70vh; }
   .nv-meal p { font-size: 18px; line-height: 1.42; }
   .nv-footer .folio-contact { flex-wrap: wrap; gap: 16px; }
 }

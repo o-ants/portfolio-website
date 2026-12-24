@@ -170,22 +170,13 @@ export const blocks: Block[] = [
         ] }
       ] },
       { box: [0, 383.0, 1280, 268], kind: "image", src: "core-journey.svg", label: "Core user journey: onboarding, questionnaire, meal plan, recipe details, and grocery cart. The full plan can also be ordered directly from the meal plan." },
-      { box: [0, 699.0, 1280, 542], kind: "group", bg: "#141414", radius: 24, children: [
-        { box: [530, 42.0, 220, 456], kind: "onboarding" },
-        { box: [72, 192.54, 330, 242], kind: "group", children: [
-          { box: [0, 0.0, 330, 90], kind: "text", text: "Introducing the experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-          { box: [0, 106.0, 330, 136], kind: "text", text: "Communicating the product’s value before asking users to complete a detailed questionnaire", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
-        ] },
-        { box: [868, 192.86, 340, 256], kind: "group", children: [
-          { box: [0, 0, 340, 192], kind: "group", children: [
-            { box: [0, 0, 340, 24], kind: "text", text: "01/ 05", tag: "p", font: [16, 24, 500], color: "#b8e6c8" },
-            { box: [0, 40, 340, 152], kind: "group", children: [
-              { box: [0, 0, 340, 80], kind: "text", text: "A small time investment", tag: "h3", font: [32, 40, 500], color: "#ffffff" },
-              { box: [0, 88, 340, 64], kind: "text", text: "A 5-minute questionnaire to save hours of meal planning", tag: "p", font: [24, 32, 400], color: "#b0b0b0" }
-            ] }
-          ] }
+      { box: [0, 699.0, 1280, 542], kind: "onboarding",
+        deviceBox: [530, 42, 220, 456], detailsBox: [868, 192.86, 340, 256],
+        intro: { box: [72, 192.54, 330, 242], kind: "group", children: [
+          { box: [0, 0, 330, 90], kind: "text", text: "Introducing the experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
+          { box: [0, 106, 330, 136], kind: "text", text: "Communicating the product’s value before asking users to complete a detailed questionnaire", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
-      ] }
+      }
     ] },
     { box: [0, 1353.0, 1280, 6793], kind: "group", children: [
       { box: [0, 0.0, 1280, 2972], kind: "group", children: [

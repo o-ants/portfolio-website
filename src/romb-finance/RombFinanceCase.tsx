@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
+import { CaseBackLink } from '../CaseBackLink'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
 import { hero, overview, scope, research, exploration, exchange, testing, final, outcome } from './content'
@@ -66,7 +67,7 @@ export default function RombFinanceCase() {
       <ChapterMenu items={chapters} menuId="rf-contents" />
       <header className="rf-hero">
         <div className="rf-inset rf-hero-copy">
-          <a className="rf-back" href={import.meta.env.BASE_URL + '#work'}><span aria-hidden="true">←</span> Back to Projects</a>
+          <CaseBackLink className="rf-back" />
           <p className="rf-label">{hero[0]}</p>
           <ul className="rf-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>

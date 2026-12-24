@@ -1,5 +1,6 @@
 import { useEffect, type CSSProperties } from 'react'
 import { CaseNavigation } from '../../CaseNavigation'
+import { CaseBackLink } from '../../CaseBackLink'
 import { PortfolioFooter } from '../../PortfolioSections'
 import { ChapterMenu } from '../../random-recipe/ChapterMenu'
 import { liveUrl, press } from '../content'
@@ -55,7 +56,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
   switch (layer.kind) {
     case 'text': return <TextLayer layer={layer} style={placement} />
     case 'back': return <div className="nv-slot" style={placement}>
-      <a className="nv-back" href={import.meta.env.BASE_URL + '#work'}><span aria-hidden="true">←</span> Back to Projects</a>
+      <CaseBackLink className="nv-back" />
     </div>
     case 'image': {
       const isDiagram = layer.src.endsWith('.svg')
@@ -66,7 +67,11 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
           alt={layer.label} loading={layer.src === 'hero.webp' ? 'eager' : 'lazy'} decoding="async" />
       </div>
     }
-    case 'onboarding': return <div className="nv-slot nv-onboarding" style={placement}><Onboarding /></div>
+    case 'onboarding': return <div className="nv-slot nv-layout nv-surface nv-onboarding-panel" style={placement}>
+      <Onboarding deviceStyle={slot(layer.deviceBox, width)} detailsStyle={slot(layer.detailsBox, width)}>
+        <LayoutLayer layer={layer.intro} parentWidth={width} />
+      </Onboarding>
+    </div>
     case 'meal': return <figure className="nv-slot nv-meal" style={{ ...placement, background: layer.bg, borderRadius: layer.radius }} aria-label={layer.label}>
       <figcaption className="nv-meal-intro"><h3>From meal plan to grocery cart</h3><p>A clear information hierarchy guides users from understanding their nutritional needs to exploring meals and shopping for ingredients</p></figcaption>
       <MealPlan explanations={explanations.map(([label, heading, body]) => <div key={label}>

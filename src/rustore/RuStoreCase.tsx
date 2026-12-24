@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
+import { CaseBackLink } from '../CaseBackLink'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
 import { hero, overview, scope, benchmark, flow, experience, comparison, recovery, outcome } from './content'
@@ -62,7 +63,7 @@ export default function RuStoreCase() {
       <ChapterMenu items={chapters} menuId="ru-contents" />
       <header className="ru-hero">
         <div className="ru-inset ru-hero-copy">
-          <a className="ru-back" href={import.meta.env.BASE_URL + '#work'}><span aria-hidden="true">←</span> Back to Projects</a>
+          <CaseBackLink className="ru-back" />
           <p className="ru-label">{hero[0]}</p>
           <ul className="ru-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>

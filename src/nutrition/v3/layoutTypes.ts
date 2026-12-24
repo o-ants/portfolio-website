@@ -7,6 +7,7 @@ export type Node = {
   | { kind: 'group'; tag?: 'div' | 'dl'; children?: Node[]; bg?: string; stroke?: string; radius?: number; divider?: boolean; pressRule?: boolean }
   | { kind: 'image'; src: string; label: string }
   | { kind: 'meal'; label: string; bg: string; radius: number }
-  | { kind: 'onboarding' | 'back' }
+  | { kind: 'onboarding'; deviceBox: Box; detailsBox: Box; intro: Node }
+  | { kind: 'back' }
 )
 export type Block = { id: string; kind: 'hero' | 'results' | 'chapter'; gap: number; height: number; nodes: Node[] }
