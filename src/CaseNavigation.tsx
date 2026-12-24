@@ -4,9 +4,9 @@ import './case-navigation.css'
 // Portfolio order, limited to published case pages.
 const cases = [
   { id: 'nutrition-assistant', title: 'Nutrition Assistant', href: nutritionUrl() },
-  { id: 'romb-finance', title: 'Romb Finance', href: '?project=romb-finance' },
-  { id: 'random-recipe', title: 'Random Recipe', href: '?project=random-recipe' },
   { id: 'rustore', title: 'RuStore', href: '?project=rustore' },
+  { id: 'random-recipe', title: 'Random Recipe', href: '?project=random-recipe' },
+  { id: 'romb-finance', title: 'Romb Finance', href: '?project=romb-finance' },
 ] as const
 
 export function CaseNavigation({ caseId, previousLabel, nextLabel, homeIcon = '⌂' }: {

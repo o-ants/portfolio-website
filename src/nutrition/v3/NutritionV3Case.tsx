@@ -57,10 +57,15 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
     case 'back': return <div className="nv-slot" style={placement}>
       <a className="nv-back" href={import.meta.env.BASE_URL + '#work'}><span aria-hidden="true">←</span> Back to Projects</a>
     </div>
-    case 'image': return <div className={'nv-slot nv-visual' + (layer.src.endsWith('.svg') ? ' nv-diagram' : '')} style={placement}>
-      <img src={assetRoot + layer.src} width={Math.round(width)} height={Math.round(layer.box[3])}
-        alt={layer.label} loading={layer.src === 'hero.webp' ? 'eager' : 'lazy'} decoding="async" />
-    </div>
+    case 'image': {
+      const isDiagram = layer.src.endsWith('.svg')
+      // The mobile layout used the 1.5× export width as its display cap.
+      const mobileWidth = isDiagram ? undefined : { '--nv-mobile-image-width': Math.round(width * 1.5) + 'px' } as CSSProperties
+      return <div className={'nv-slot nv-visual' + (isDiagram ? ' nv-diagram' : '')} style={{ ...placement, ...mobileWidth }}>
+        <img src={assetRoot + layer.src} width={Math.round(width)} height={Math.round(layer.box[3])}
+          alt={layer.label} loading={layer.src === 'hero.webp' ? 'eager' : 'lazy'} decoding="async" />
+      </div>
+    }
     case 'onboarding': return <div className="nv-slot nv-onboarding" style={placement}><Onboarding /></div>
     case 'meal': return <figure className="nv-slot nv-meal" style={{ ...placement, background: layer.bg, borderRadius: layer.radius }} aria-label={layer.label}>
       <figcaption className="nv-meal-intro"><h3>From meal plan to grocery cart</h3><p>A clear information hierarchy guides users from understanding their nutritional needs to exploring meals and shopping for ingredients</p></figcaption>

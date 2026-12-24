@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
+import mealPlanImage from './meal-plan.webp'
 
 export const assetRoot = import.meta.env.BASE_URL + 'nutrition-v3/'
 
@@ -50,7 +51,7 @@ export function MealPlan({ explanations }: { explanations: ReactNode[] }) {
         const progress = viewport.scrollTop / Math.max(1, viewport.scrollHeight - viewport.clientHeight)
         setActive(progress >= .75 ? 2 : progress >= .16 ? 1 : 0)
       }}>
-      <img src={assetRoot + 'meal-plan.webp'} alt="Continuous meal plan, from personalized nutrition targets to ordering the full plan" width="258" height="2983" loading="lazy" />
+      <img src={mealPlanImage} alt="Continuous meal plan, from personalized nutrition targets to ordering the full plan" width="750" height="8506" loading="lazy" />
     </div>
     <div className="nv-meal-details" aria-live="polite">{explanations[active]}</div>
   </>

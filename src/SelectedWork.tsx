@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useId, type CSSProperties, type TouchEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
@@ -14,8 +14,7 @@ const detailEasing = 'cubic-bezier(.38,0,.25,1)'
 const smoothStep = (value: number) => value * value * (3 - 2 * value)
 
 function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProjects)[number]; alt?: string }) {
-  const logoId = useId().replace(/:/g, '')
-  return <span className="work-project-visual"><img className="work-cover" src={project.image} alt={alt} width={1280} height={729} draggable={false} />{project.title === 'Romb Finance' && <svg className="work-logo-correction" viewBox="0 0 1280 729" aria-hidden="true"><defs><filter id={`${logoId}-ink`} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="2 -1 0 0 0 2 -1 0 0 0 2 -1 0 0 0 0 0 0 1 0"/></filter><clipPath id={`${logoId}-clip`}><rect x="32" y="108" width="52" height="52" rx="12"/></clipPath></defs><image href={project.image} width="1280" height="729" filter={`url(#${logoId}-ink)`} clipPath={`url(#${logoId}-clip)`}/></svg>}</span>
+  return <span className="work-project-visual"><img className="work-cover" src={project.image} alt={alt} width={1280} height={728} draggable={false} /></span>
 }
 
 export default function SelectedWork({ language }: { language: Language }) {
@@ -23,8 +22,6 @@ export default function SelectedWork({ language }: { language: Language }) {
   const caseAction = language === 'ru' ? 'Смотреть кейс' : 'View Case Study'
   const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref?.startsWith('?project=') ? item.caseHref : nutritionUrl(language)
   const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
-  const [active, setActive] = useState(0)
-  const [mobileAction, setMobileAction] = useState(false)
   const [detail, setDetail] = useState<number | null>(null)
   const track = useRef<HTMLDivElement>(null)
   const scene = useRef<HTMLDivElement>(null)
@@ -56,15 +53,12 @@ export default function SelectedWork({ language }: { language: Language }) {
 
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const coarse = matchMedia('(pointer: coarse)')
     let frame = 0
     let previous = 0
     let position = 0
     let scrollProgress = 0
     let poses: number[][] = []
     let eased: number[][] = []
-    let displayed = 0
-    let action = false
     const header = document.querySelector<HTMLElement>('.folio-header')
 
     const draw = (time: number) => {
@@ -87,10 +81,6 @@ export default function SelectedWork({ language }: { language: Language }) {
       const selected = openness >= .999 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
       const reveal = smoothStep(clamp((openness - .68) / .32, 0, 1))
-      if (label !== displayed) {
-        displayed = label
-        setActive(label)
-      }
 
       const height = deck.current!.clientHeight
       const cardHeight = cards.current[0].offsetHeight
@@ -161,11 +151,6 @@ export default function SelectedWork({ language }: { language: Language }) {
         card.style.transform = `translate3d(0, ${boundedY}px, ${z}px) rotateX(${angle}deg) scale(${scaleX * finalFit}, ${scaleY * finalFit})`
         card.style.setProperty('--shade', String(Math.min(.16, Math.abs(index - (selected ?? position)) * .02)))
       })
-      const showAction = coarse.matches && selected !== null && Math.abs(poses[selected][2]) <= 2
-      if (showAction !== action) {
-        action = showAction
-        setMobileAction(action)
-      }
       previous = moving ? time : 0
       if (moving) schedule.current()
     }
@@ -254,7 +239,6 @@ export default function SelectedWork({ language }: { language: Language }) {
     returnIndex.current = index
     returnScroll.current = window.scrollY
     hover.current = focus.current = touchSelection.current = null
-    setMobileAction(false)
     phase.current = 'opening'
     document.documentElement.classList.add('work-detail-open')
     setDetail(index)
@@ -360,7 +344,7 @@ export default function SelectedWork({ language }: { language: Language }) {
                 <div key={item.title} ref={element => { if (element) cards.current[index] = element }}
                   tabIndex={-1} className="work-card" style={{ zIndex: last - index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
-                  aria-label={`${text.preview}: ${projectTitle(item)}`}
+                  aria-label={`${text.preview}: ${projectTitle(item)}${item.comingSoon ? ' · Coming soon' : ''}`}
                   onFocus={event => { if (phase.current === 'stack' && event.target.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
                   onClick={item.caseHref ? event => {
@@ -370,11 +354,9 @@ export default function SelectedWork({ language }: { language: Language }) {
                   } : undefined}
                   >
                   <ProjectVisual project={item} />
-                  {item.comingSoon
-                    ? <span className="work-case-cta work-coming-soon">Coming soon</span>
-                    : item.caseHref
-                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${caseAction}: ${projectTitle(item)}`}>{caseAction}</a>
-                    : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`}>{caseAction}</button>}
+                  {!item.comingSoon && (item.caseHref
+                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${caseAction}: ${projectTitle(item)}`} />
+                    : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`} />)}
                 </div>
               ))}
             </div>
@@ -388,11 +370,6 @@ export default function SelectedWork({ language }: { language: Language }) {
               </svg>
             </div>
             </div>
-            {mobileAction && (selectedProjects[active].comingSoon
-              ? <span className="work-open work-coming-soon">Coming soon</span>
-              : selectedProjects[active].caseHref
-              ? <a className="work-open" href={projectHref(selectedProjects[active])}>{caseAction} ↗</a>
-              : <button type="button" className="work-open" onClick={() => open(active)}>{text.preview} ↗</button>)}
           </div>
         </div>
       </div>

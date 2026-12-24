@@ -1,6 +1,6 @@
 import type { SnapshotId } from './route'
-import basket from '../assets/other-projects/basket.png'
-import recipes from '../assets/other-projects/recipes.png'
+import basket from '../assets/other-projects/snapshots/basket-full.webp'
+import recipes from '../assets/other-projects/snapshots/recipes-full.webp'
 import audio from '../assets/other-projects/snapshots/audio.webp'
 import learn from '../assets/other-projects/snapshots/learn.webp'
 import read from '../assets/other-projects/snapshots/read.webp'

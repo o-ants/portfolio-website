@@ -15,6 +15,22 @@ export const selectedProjects = [
     glow: "#c2f8c6",
   },
   {
+    title: "RuStore",
+    category: "Mobile Payments",
+    description: "A new payment experience for an Android app marketplace with 20M+ MAU. I designed the carrier billing flow from research and benchmarking to launch, simplifying how users pay for apps and in-app purchases with their mobile number",
+    image: rustore,
+    caseHref: "?project=rustore",
+    glow: "#68a5ff",
+  },
+  {
+    title: "Random Recipe",
+    category: "Recipe Discovery",
+    description: "Designed the first gamified discovery mechanic for Food.ru, a major recipe media platform within X5 Group's retail ecosystem. Solved user decision fatigue through a quick-spin \"Random Recipe\" experience, boosting daily timespent by +174% across 100k+ mobile users.",
+    image: random_recipe,
+    caseHref: "?project=random-recipe",
+    glow: "#f5e5ad",
+  },
+  {
     title: "X5 Blogger",
     comingSoon: true,
     category: "Creator Platform",
@@ -30,21 +46,4 @@ export const selectedProjects = [
     caseHref: "?project=romb-finance",
     glow: "#8edfe9",
   },
-  {
-    title: "Random Recipe",
-    category: "Recipe Discovery",
-    description: "Designed the first gamified discovery mechanic for Food.ru, a major recipe media platform within X5 Group's retail ecosystem. Solved user decision fatigue through a quick-spin \"Random Recipe\" experience, boosting daily timespent by +174% across 100k+ mobile users.",
-    image: random_recipe,
-    caseHref: "?project=random-recipe",
-    glow: "#f5e5ad",
-  },
-  {
-    title: "RuStore",
-    category: "Mobile Payments",
-    description: "A new payment experience for an Android app marketplace with 20M+ MAU. I designed the carrier billing flow from research and benchmarking to launch, simplifying how users pay for apps and in-app purchases with their mobile number",
-    image: rustore,
-    caseHref: "?project=rustore",
-    glow: "#68a5ff",
-  },
 ]
-

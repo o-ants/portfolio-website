@@ -113,7 +113,7 @@
   .nv-case .nv-serif { font-size: clamp(30px, 5vw, 50px); line-height: 1.16; }
   .nv-desktop-text { display: none; }
   .nv-divider { height: 1px; }
-  .nv-visual img { width: auto; max-width: 100%; margin-inline: auto; }
+  .nv-visual img { width: var(--nv-mobile-image-width, auto); max-width: 100%; margin-inline: auto; }
   .nv-diagram { overflow-x: auto; }
   .nv-diagram img { min-width: 700px; }
   .nv-onboarding { width: min(220px, 100%); margin-inline: auto; }
