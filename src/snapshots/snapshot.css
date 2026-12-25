@@ -31,6 +31,12 @@
   color: #ebebeb;
 }
 
+.snapshot-live-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .snapshot-navigation a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

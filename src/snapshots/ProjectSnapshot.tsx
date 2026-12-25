@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { RelatedProjects } from '../OtherProjects'
+import { ProjectArrow, RelatedProjects } from '../OtherProjects'
 import { snapshots } from './content'
 import type { SnapshotId } from './route'
 import './snapshot.css'
@@ -65,7 +65,7 @@ export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
         <header className="snapshot-header">
           <div className="snapshot-navigation">
             <a href={`${import.meta.env.BASE_URL}#other`}>← Back to Projects</a>
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live project ↗</a>}
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="snapshot-live-project"><span>Live project</span><ProjectArrow /></a>}
           </div>
           <ul className="snapshot-tags" aria-label="Project tags">
             {project.tags.map(([label, width]) => <li key={label} style={{ width }}>{label}</li>)}
