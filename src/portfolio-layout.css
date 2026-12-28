@@ -560,7 +560,7 @@
   :is(.folio-header nav a, .folio-hero .folio-cv, .folio-social a,
     .portfolio-home .folio-view-all, .work-open,
     .work-detail-nav button, .snapshot-web button, .snapshot-navigation a,
-    .na-back, .nutrition-back, .nutrition-live, .ru-intro > .ru-pill, .case-navigation a):hover,
+    .case-back-link, .na-back, .nutrition-back, .nutrition-live, .ru-intro > .ru-pill, .case-navigation a):hover,
   .folio-header nav a[aria-current="location"]:hover,
   .folio-job button .folio-chevron:hover,
   .folio-small-card:hover .folio-card-arrow > span {
