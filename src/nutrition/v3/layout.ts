@@ -171,7 +171,7 @@ export const blocks: Block[] = [
       ] },
       { box: [0, 383.0, 1280, 268], kind: "image", src: "core-journey.svg", label: "Core user journey: onboarding, questionnaire, meal plan, recipe details, and grocery cart. The full plan can also be ordered directly from the meal plan." },
       { box: [0, 699.0, 1280, 564], kind: "onboarding",
-        deviceBox: [530, 32, 220, 456], detailsBox: [868, 203.86, 340, 256],
+        deviceBox: [530, 32, 220, 456], detailsBox: [868, 163.54, 340, 296],
         intro: { box: [72, 203.54, 330, 242], kind: "group", children: [
           { box: [0, 0, 330, 90], kind: "text", text: "Introducing the experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
           { box: [0, 106, 330, 136], kind: "text", text: "Communicating the product’s value before asking users to complete a detailed questionnaire", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
