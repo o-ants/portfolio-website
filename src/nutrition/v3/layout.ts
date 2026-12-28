@@ -584,8 +584,8 @@ export const blocks: Block[] = [
       ] }
     ] }
   ] },
-  { id: "learnings", kind: "chapter", gap: 112.0, height: 954.0, nodes: [
-    { box: [0, 0.0, 1280, 954], kind: "group", children: [
+  { id: "learnings", kind: "chapter", gap: 112.0, height: 884.0, nodes: [
+    { box: [0, 0.0, 1280, 884], kind: "group", children: [
       { box: [0, 0.0, 1280, 1], kind: "group", children: [
         { box: [40, 0.0, 1200, 1], kind: "group", bg: "#262626", divider: true }
       ] },
@@ -599,29 +599,28 @@ export const blocks: Block[] = [
           ] }
         ] }
       ] },
-      { box: [0, 209.0, 1280, 129], kind: "group", children: [
-        { box: [40, 0.0, 1200, 129], kind: "group", children: [
-          { box: [0, 0.0, 1200, 45], kind: "text", text: "Simplifying complexity without losing value", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-          { box: [0, 61.0, 1200, 68], kind: "text", text: "I learned to distinguish information users need immediately from details they can access on demand, especially when working with complex nutritional content.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
+      { box: [0, 209.0, 1280, 114], kind: "group", children: [
+        { box: [40, 0.0, 1200, 114], kind: "group", children: [
+          { box: [0, 0.0, 1200, 34], kind: "text", text: "1. Simplifying complexity without losing value", tag: "h3", font: [24, 34, 500], color: "#ffffff" },
+          { box: [0, 46.0, 1200, 68], kind: "text", text: "I learned to distinguish information users need immediately from details they can access on demand, especially when working with complex nutritional content.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
       ] },
-      { box: [0, 386.0, 1280, 129], kind: "group", children: [
-        { box: [40, 0.0, 1200, 129], kind: "group", children: [
-          { box: [0, 0.0, 1200, 45], kind: "text", text: "Prioritizing the core experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-          { box: [0, 61.0, 1200, 68], kind: "text", text: "Exploring alternative ordering flows taught me to balance user flexibility with implementation constraints and prioritize the most valuable experience for launch.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
+      { box: [0, 347.0, 1280, 114], kind: "group", children: [
+        { box: [40, 0.0, 1200, 114], kind: "group", children: [
+          { box: [0, 0.0, 1200, 34], kind: "text", text: "2. Prioritizing the core experience", tag: "h3", font: [24, 34, 500], color: "#ffffff" },
+          { box: [0, 46.0, 1200, 68], kind: "text", text: "Exploring alternative ordering flows taught me to balance user flexibility with implementation constraints and prioritize the most valuable experience for launch.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
       ] },
-      { box: [0, 563.0, 1280, 129], kind: "group", children: [
-        { box: [40, 0.0, 1200, 129], kind: "group", children: [
-          { box: [0, 0.0, 1200, 45], kind: "text", text: "Product value depends on the entire ecosystem", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-          { box: [0, 61.0, 1200, 68], kind: "text", text: "A personalized meal plan is only as useful as the user’s ability to act on it. Product availability and grocery shopping are essential parts of the overall experience.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
+      { box: [0, 485.0, 1280, 114], kind: "group", children: [
+        { box: [40, 0.0, 1200, 114], kind: "group", children: [
+          { box: [0, 0.0, 1200, 34], kind: "text", text: "3. Product value depends on the entire ecosystem", tag: "h3", font: [24, 34, 500], color: "#ffffff" },
+          { box: [0, 46.0, 1200, 68], kind: "text", text: "A personalized meal plan is only as useful as the user’s ability to act on it. Product availability and grocery shopping are essential parts of the overall experience.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
       ] },
-      { box: [0, 740.0, 1280, 214], kind: "group", children: [
-        { box: [40, 0.0, 1200, 214], kind: "group", children: [
-          { box: [0, 0.0, 1200, 1], kind: "group", bg: "#262626", divider: true },
-          { box: [0, 17.0, 1200, 45], kind: "text", text: "Next Steps", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-          { box: [0, 78.0, 1200, 136], kind: "text", text: "•  Enable users to customize their meal plans\n•  Connect recommendations with real-time product availability\n•  Track activation, repeat usage, plan-to-cart conversion, and purchase conversion to evaluate user and business value", tag: "ul", font: [24, 34, 400], color: "#b0b0b0" }
+      { box: [0, 647.0, 1280, 237], kind: "group", children: [
+        { box: [40, 0.0, 1200, 237], kind: "group", children: [
+          { box: [0, 0.0, 1200, 45], kind: "text", text: "Next Steps", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
+          { box: [0, 69.0, 924, 168], kind: "text", text: "•  Enable users to customize their meal plans\n•  Connect recommendations with real-time product availability\n•  Track activation, repeat usage, plan-to-cart conversion, and purchase conversion to evaluate user and business value", tag: "ul", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
       ] }
     ] }

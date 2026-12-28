@@ -54,6 +54,18 @@
 .nv-visual img { display: block; width: 100%; height: auto; }
 .nv-visual { overflow: hidden; }
 .nv-case ul.nv-text { padding-left: 1em; }
+.nv-case #learnings ul.nv-text { display: grid; gap: 16px; list-style: none; padding: 0; }
+.nv-case #learnings li { position: relative; padding-inline-start: 24px; }
+.nv-case #learnings li::before {
+  content: '';
+  position: absolute;
+  inset: 7px auto auto 1px;
+  width: 10px;
+  height: 10px;
+  background: #83dccc;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
 .nv-onboarding-panel { background: #141414; border-radius: 24px; }
 .nv-onboarding-device {
   position: relative; width: 100%; padding: 6px; background: #080808;
