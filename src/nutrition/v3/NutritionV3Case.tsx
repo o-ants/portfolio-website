@@ -64,7 +64,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
       const mobileWidth = isDiagram ? undefined : { '--nv-mobile-image-width': Math.round(width * 1.5) + 'px' } as CSSProperties
       return <div className={'nv-slot nv-visual' + (isDiagram ? ' nv-diagram' : '')} style={{ ...placement, ...mobileWidth }}>
         <img src={assetRoot + layer.src} width={Math.round(width)} height={Math.round(layer.box[3])}
-          alt={layer.label} loading={layer.src === 'hero.webp' ? 'eager' : 'lazy'} decoding="async" />
+          alt={layer.label} loading={layer.src === 'hero-figma.webp' ? 'eager' : 'lazy'} decoding="async" />
       </div>
     }
     case 'onboarding': return <div className="nv-slot nv-layout nv-surface nv-onboarding-panel" style={placement}>

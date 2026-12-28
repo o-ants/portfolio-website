@@ -55,7 +55,7 @@ export const blocks: Block[] = [
           ] }
         ] }
       ] },
-      { box: [0, 598, 1280, 553.14], kind: "image", src: "hero.webp", label: "Three Nutrition Assistant screens showing onboarding, a personalized meal plan, and a recipe" }
+      { box: [0, 598, 1280, 553.14], kind: "image", src: "hero-figma.webp", label: "Three Nutrition Assistant screens showing onboarding, a personalized meal plan, and a recipe" }
     ] }
   ] },
   { id: "key-results", kind: "results", gap: 48.0, height: 229.0, nodes: [
