@@ -75,7 +75,7 @@
   display: flex; width: 100%; overflow-x: auto; border-radius: 22px;
   scrollbar-width: none; scroll-snap-type: x mandatory;
 }
-.nv-onboarding-track[data-moving] { scroll-snap-type: none; }
+.nv-onboarding-track:is([data-moving], [data-paused]) { scroll-snap-type: none; }
 .nv-onboarding-slide {
   position: relative; flex: 0 0 100%; aspect-ratio: 208 / 444;
   overflow: hidden; scroll-snap-align: start; background: #fff;

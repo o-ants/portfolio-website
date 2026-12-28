@@ -43,8 +43,9 @@ function useDemoPlayback({
   const [ready, setReady] = useState(axis === 'x')
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [playback, setPlayback] = useState<'auto' | 'manual' | 'paused' | 'finished'>('auto')
+  const [playback, setPlayback] = useState<'auto' | 'manual' | 'paused'>('auto')
   const visited = useRef(false)
+  const betweenCycles = useRef(false)
   const [moving, setMoving] = useState(false)
 
   const cancelMotion = useCallback(() => {
@@ -140,15 +141,14 @@ function useDemoPlayback({
     const node = viewport.current
     if (!node) return
     const positions = stops(node)
-    if (active < positions.length - 1) {
-      go(active + 1, true)
-    } else {
-      setPlayback('finished')
-    }
+    betweenCycles.current = active === positions.length - 1
+    if (betweenCycles.current) go(0, true, true)
+    else go(active + 1, true)
   })
 
   const resetForNextVisit = useEffectEvent(() => {
     if (playback === 'paused' || reducedMotion) return
+    betweenCycles.current = false
     go(0, false, true)
     setPlayback('auto')
   })
@@ -165,7 +165,7 @@ function useDemoPlayback({
   const playing = playback === 'auto' && !reducedMotion
   useEffect(() => {
     if (!playing || !visible || !pageVisible || !ready || moving) return
-    if (active === 0) {
+    if (active === 0 && !betweenCycles.current) {
       advance()
       return
     }
@@ -179,12 +179,14 @@ function useDemoPlayback({
   }
 
   function toggle() {
+    const node = viewport.current
     if (playback === 'auto') {
+      node?.setAttribute('data-paused', '')
       setPlayback('paused')
       cancelMotion()
       return
     }
-    const node = viewport.current
+    node?.removeAttribute('data-paused')
     if (node && active === stops(node).length - 1) go(0, false, true)
     setPlayback('auto')
   }
