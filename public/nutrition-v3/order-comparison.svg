@@ -1,5 +1,6 @@
-<svg width="1280" height="378" viewBox="0 0 1280 378" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1280" height="378" rx="16" fill="#0C0C0C"/>
+<svg width="1280" height="394" viewBox="0 0 1280 394" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1280" height="394" rx="16" fill="#0C0C0C"/>
+<g transform="translate(0 8)">
 <rect x="24.5" y="24.5" width="1231" height="329" rx="15.5" fill="#151515"/>
 <rect x="24.5" y="24.5" width="1231" height="329" rx="15.5" stroke="#303030"/>
 <g clip-path="url(#clip0_868_26837)">
@@ -46,6 +47,5 @@
 <rect width="567" height="172" fill="white" transform="translate(656 107)"/>
 </clipPath>
 </defs>
+</g>
 </svg>
-
-

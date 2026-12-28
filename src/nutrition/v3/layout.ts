@@ -58,19 +58,19 @@ export const blocks: Block[] = [
       { box: [0, 598, 1280, 553.14], kind: "image", src: "hero.webp", label: "Three Nutrition Assistant screens showing onboarding, a personalized meal plan, and a recipe" }
     ] }
   ] },
-  { id: "key-results", kind: "results", gap: 48.0, height: 237.0, nodes: [
-    { box: [0, 0.0, 1280, 237], kind: "group", children: [
+  { id: "key-results", kind: "results", gap: 48.0, height: 229.0, nodes: [
+    { box: [0, 0.0, 1280, 229], kind: "group", children: [
       { box: [0, 0.0, 1280, 65], kind: "group", children: [
         { box: [40, 0.0, 1200, 65], kind: "text", text: "Key results", tag: "h2", font: [54, 65, 400], color: "#ffffff", serif: true }
       ] },
-      { box: [0, 89.0, 1280, 148], kind: "group", tag: "dl", children: [
-        { box: [0, 0.0, 628, 148], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, tag: "div", children: [
-          { box: [24, 97.0, 580, 34], kind: "text", text: "Users", tag: "dt", font: [24, 34, 400], color: "#b0b0b0", center: true },
-          { box: [24, 17.0, 580, 60], kind: "text", text: "28K", tag: "dd", font: [56, 60, 400], color: "#ffffff", center: true }
+      { box: [0, 89.0, 1280, 140], kind: "group", tag: "dl", children: [
+        { box: [0, 0.0, 628, 140], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, tag: "div", children: [
+          { box: [24, 89.0, 580, 34], kind: "text", text: "Users", tag: "dt", font: [24, 34, 400], color: "#b0b0b0", center: true },
+          { box: [24, 17.0, 580, 52], kind: "text", text: "28K", tag: "dd", font: [48, 52, 500], color: "#b8e6c8", center: true }
         ] },
-        { box: [652, 0.0, 628, 148], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, tag: "div", children: [
-          { box: [25, 97.0, 580, 34], kind: "text", text: "Questionnaires completed", tag: "dt", font: [24, 34, 400], color: "#b0b0b0", center: true },
-          { box: [25, 17.0, 580, 60], kind: "text", text: "17K", tag: "dd", font: [56, 60, 400], color: "#ffffff", center: true }
+        { box: [652, 0.0, 628, 140], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, tag: "div", children: [
+          { box: [25, 89.0, 580, 34], kind: "text", text: "Questionnaires completed", tag: "dt", font: [24, 34, 400], color: "#b0b0b0", center: true },
+          { box: [25, 17.0, 580, 52], kind: "text", text: "17K", tag: "dd", font: [48, 52, 500], color: "#b8e6c8", center: true }
         ] }
       ] }
     ] }
@@ -153,8 +153,8 @@ export const blocks: Block[] = [
       ] }
     ] }
   ] },
-  { id: "product-design", kind: "chapter", gap: 112.0, height: 8146.0, nodes: [
-    { box: [0, 0.0, 1280, 1241], kind: "group", children: [
+  { id: "product-design", kind: "chapter", gap: 112.0, height: 8246.0, nodes: [
+    { box: [0, 0.0, 1280, 1263], kind: "group", children: [
       { box: [0, 0.0, 1280, 335], kind: "group", children: [
         { box: [0, 0.0, 1280, 23], kind: "group", children: [
           { box: [40, 0.0, 1200, 23], kind: "text", text: "03 / Product design", tag: "p", font: [16, 23, 500], color: "#b8e6c8" }
@@ -170,16 +170,16 @@ export const blocks: Block[] = [
         ] }
       ] },
       { box: [0, 383.0, 1280, 268], kind: "image", src: "core-journey.svg", label: "Core user journey: onboarding, questionnaire, meal plan, recipe details, and grocery cart. The full plan can also be ordered directly from the meal plan." },
-      { box: [0, 699.0, 1280, 542], kind: "onboarding",
-        deviceBox: [530, 42, 220, 456], detailsBox: [868, 192.86, 340, 256],
-        intro: { box: [72, 192.54, 330, 242], kind: "group", children: [
+      { box: [0, 699.0, 1280, 564], kind: "onboarding",
+        deviceBox: [530, 32, 220, 456], detailsBox: [868, 203.86, 340, 256],
+        intro: { box: [72, 203.54, 330, 242], kind: "group", children: [
           { box: [0, 0, 330, 90], kind: "text", text: "Introducing the experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
           { box: [0, 106, 330, 136], kind: "text", text: "Communicating the product’s value before asking users to complete a detailed questionnaire", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
         ] }
       }
     ] },
-    { box: [0, 1353.0, 1280, 6793], kind: "group", children: [
-      { box: [0, 0.0, 1280, 2972], kind: "group", children: [
+    { box: [0, 1375.0, 1280, 6871], kind: "group", children: [
+      { box: [0, 0.0, 1280, 2994], kind: "group", children: [
         { box: [0, 0.0, 1280, 170], kind: "group", children: [
           { box: [40, 0.0, 1200, 170], kind: "group", children: [
             { box: [0, 0.0, 560, 130], kind: "text", text: "Designing the core experience", tag: "h3", font: [54, 65, 400], color: "#ffffff", serif: true, desktopText: "Designing the core\nexperience" },
@@ -188,7 +188,7 @@ export const blocks: Block[] = [
             ] }
           ] }
         ] },
-        { box: [0, 218.0, 1280, 2754], kind: "group", children: [
+        { box: [0, 218.0, 1280, 2776], kind: "group", children: [
           { box: [0, 0.0, 1280, 946], kind: "group", children: [
             { box: [0, 0.0, 1280, 255], kind: "group", children: [
               { box: [40, 0.0, 1200, 45], kind: "text", text: "Personalization without unnecessary complexity", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
@@ -225,30 +225,30 @@ export const blocks: Block[] = [
             ] },
             { box: [0, 253.0, 1280, 682], kind: "meal", label: "Scrollable meal plan", bg: "#141414", radius: 24 }
           ] },
-          { box: [0, 1961.0, 1280, 793], kind: "group", children: [
+          { box: [0, 1961.0, 1280, 815], kind: "group", children: [
             { box: [0, 0.0, 1280, 171], kind: "group", children: [
               { box: [40, 0.0, 1200, 45], kind: "text", text: "Making personalization transparent", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
               { box: [40, 69.0, 1200, 102], kind: "text", text: "To make personalized recommendations more transparent, I designed contextual explanations of calorie calculations and physical activity levels. Expandable sections made complex nutritional information accessible without overwhelming the main meal plan", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
             ] },
-            { box: [0, 203.0, 1280, 590], kind: "group", bg: "#141414", radius: 24, children: [
-              { box: [83, 18.0, 208, 456], kind: "image", src: "formula-initial.webp", label: "Initial bottom sheet" },
-              { box: [62, 486.0, 250, 31], kind: "text", text: "Initial bottom sheet", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
-              { box: [62, 520.0, 250, 46], kind: "text", text: "The two formula sections are collapsed", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
-              { box: [383, 18.0, 208, 456], kind: "image", src: "formula-expanded.webp", label: "Expanded formula" },
-              { box: [362, 486.0, 250, 31], kind: "text", text: "Expanded formula", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
-              { box: [362, 520.0, 250, 46], kind: "text", text: "Opening an accordion expands the sheet", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
-              { box: [683, 18.0, 208, 456], kind: "image", src: "formula-details.webp", label: "Calculation details" },
-              { box: [662, 486.0, 250, 31], kind: "text", text: "Calculation details", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
-              { box: [662, 520.0, 250, 46], kind: "text", text: "Definitions and a worked calorie example", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
-              { box: [983, 24.0, 208, 456], kind: "image", src: "physical-activity.webp", label: "Physical activity" },
-              { box: [962, 486.0, 250, 31], kind: "text", text: "Physical activity", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
-              { box: [962, 520.0, 250, 46], kind: "text", text: "Expanded level, examples and multiplier", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true }
+            { box: [0, 203.0, 1280, 612], kind: "group", bg: "#141414", radius: 24, children: [
+              { box: [83, 32.0, 208, 456], kind: "image", src: "formula-initial.webp", label: "Initial bottom sheet" },
+              { box: [62, 500.0, 250, 31], kind: "text", text: "Initial bottom sheet", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
+              { box: [62, 534.0, 250, 46], kind: "text", text: "The two formula sections are collapsed", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
+              { box: [383, 32.0, 208, 456], kind: "image", src: "formula-expanded.webp", label: "Expanded formula" },
+              { box: [362, 500.0, 250, 31], kind: "text", text: "Expanded formula", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
+              { box: [362, 534.0, 250, 46], kind: "text", text: "Opening an accordion expands the sheet", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
+              { box: [683, 32.0, 208, 456], kind: "image", src: "formula-details.webp", label: "Calculation details" },
+              { box: [662, 500.0, 250, 31], kind: "text", text: "Calculation details", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
+              { box: [662, 534.0, 250, 46], kind: "text", text: "Definitions and a worked calorie example", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true },
+              { box: [983, 38.0, 208, 456], kind: "image", src: "physical-activity.webp", label: "Physical activity" },
+              { box: [962, 500.0, 250, 31], kind: "text", text: "Physical activity", tag: "p", font: [22, 31, 500], color: "#ffffff", caption: true, center: true },
+              { box: [962, 534.0, 250, 46], kind: "text", text: "Expanded level, examples and multiplier", tag: "p", font: [16, 23, 400], color: "#b0b0b0", caption: true, center: true }
             ] }
           ] }
         ] }
       ] },
-      { box: [0, 3084.0, 1280, 3709], kind: "group", children: [
-        { box: [0, 0.0, 1280, 3709], kind: "group", children: [
+      { box: [0, 3106.0, 1280, 3765], kind: "group", children: [
+        { box: [0, 0.0, 1280, 3765], kind: "group", children: [
           { box: [0, 0.0, 1280, 228], kind: "group", children: [
             { box: [0, 0.0, 1280, 1], kind: "group", bg: "#262626", divider: true },
             { box: [0, 33.0, 1280, 195], kind: "group", children: [
@@ -258,13 +258,13 @@ export const blocks: Block[] = [
               ] }
             ] }
           ] },
-          { box: [0, 276.0, 1280, 3433], kind: "group", children: [
-            { box: [0, 0.0, 1280, 1211], kind: "group", children: [
-              { box: [0, 0.0, 1280, 640], kind: "group", children: [
-                { box: [0, 0.0, 1280, 464], kind: "group", children: [
-                  { box: [0, 0.0, 1280, 464], kind: "group", bg: "#141414", radius: 24, children: [
-                    { box: [24, 20.0, 650, 24], kind: "text", text: "Explored concepts · choosing an order period", tag: "p", font: [16, 24, 500], color: "#b0b0b0" },
-                    { box: [24, 60.0, 1232, 384], kind: "group", children: [
+          { box: [0, 276.0, 1280, 3489], kind: "group", children: [
+            { box: [0, 0.0, 1280, 1235], kind: "group", children: [
+              { box: [0, 0.0, 1280, 664], kind: "group", children: [
+                { box: [0, 0.0, 1280, 488], kind: "group", children: [
+                  { box: [0, 0.0, 1280, 488], kind: "group", bg: "#141414", radius: 24, children: [
+                    { box: [24, 32.0, 650, 24], kind: "text", text: "Explored concepts · choosing an order period", tag: "p", font: [16, 24, 500], color: "#b0b0b0" },
+                    { box: [24, 72.0, 1232, 384], kind: "group", children: [
                       { box: [0, 0.0, 290, 384], kind: "group", children: [
                         { box: [0, 0.0, 290, 28], kind: "text", text: "Separate purchase buttons", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
                         { box: [0, 40.0, 290, 284], kind: "image", src: "order-separate.webp", label: "Bottom-aligned original component" },
@@ -288,7 +288,7 @@ export const blocks: Block[] = [
                     ] }
                   ] }
                 ] },
-                { box: [0, 488.0, 1280, 152], kind: "group", children: [
+                { box: [0, 512.0, 1280, 152], kind: "group", children: [
                   { box: [40, 0.0, 552, 152], kind: "group", children: [
                     { box: [0, 0.0, 552, 34], kind: "text", text: "Trade-off", tag: "h4", font: [24, 34, 500], color: "#b8e6c8" },
                     { box: [0, 50.0, 552, 102], kind: "text", text: "Ordering groceries for multiple days would give users more flexibility but require additional development", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
@@ -299,7 +299,7 @@ export const blocks: Block[] = [
                   ] }
                 ] }
               ] },
-              { box: [0, 672.0, 1280, 539], kind: "group", bg: "#141414", radius: 24, children: [
+              { box: [0, 696.0, 1280, 539], kind: "group", bg: "#141414", radius: 24, children: [
                 { box: [32, 171.0, 400, 197], kind: "group", children: [
                   { box: [0, 0.0, 400, 45], kind: "text", text: "Final ordering experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
                   { box: [0, 61.0, 400, 136], kind: "text", text: "Users could order groceries for an entire day or add ingredients for an individual dish directly to their existing shopping cart", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
@@ -316,7 +316,7 @@ export const blocks: Block[] = [
                 ] }
               ] }
             ] },
-            { box: [0, 1259.0, 1280, 726], kind: "group", children: [
+            { box: [0, 1283.0, 1280, 742], kind: "group", children: [
               { box: [0, 0.0, 1280, 153], kind: "group", children: [
                 { box: [40, 0.0, 1200, 45], kind: "text", text: "Exploring individual recipes", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
                 { box: [40, 69.0, 1200, 84], kind: "group", children: [
@@ -324,9 +324,9 @@ export const blocks: Block[] = [
                   { box: [0, 50.0, 1200, 34], kind: "text", text: "I separated ingredients and cooking instructions into two tabs to keep the recipe page easy to navigate", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
                 ] }
               ] },
-              { box: [0, 185.0, 1280, 541], kind: "group", children: [
-                { box: [0, 0.0, 1280, 541], kind: "group", bg: "#141414", stroke: "#262626", radius: 24, children: [
-                  { box: [24, 25.0, 1232, 491], kind: "group", children: [
+              { box: [0, 185.0, 1280, 557], kind: "group", children: [
+                { box: [0, 0.0, 1280, 557], kind: "group", bg: "#141414", stroke: "#262626", radius: 24, children: [
+                  { box: [24, 33.0, 1232, 491], kind: "group", children: [
                     { box: [238, 0.0, 756, 491], kind: "group", children: [
                       { box: [0, 0.0, 220, 491], kind: "group", children: [
                         { box: [0, 0.0, 220, 456], kind: "image", src: "recipe-overview.webp", label: "7-day meal plan overview & day switcher" },
@@ -345,7 +345,7 @@ export const blocks: Block[] = [
                 ] }
               ] }
             ] },
-            { box: [0, 2033.0, 1280, 1400], kind: "group", children: [
+            { box: [0, 2073.0, 1280, 1416], kind: "group", children: [
               { box: [0, 0.0, 1280, 187], kind: "group", children: [
                 { box: [40, 0.0, 1200, 45], kind: "text", text: "Turning expert knowledge into an interactive experience", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
                 { box: [40, 69.0, 1200, 118], kind: "group", children: [
@@ -353,8 +353,8 @@ export const blocks: Block[] = [
                   { box: [0, 50.0, 1200, 68], kind: "text", text: "I organized expert content into interactive guides, using color coding to distinguish calorie ranges and expandable sections to make detailed recommendations easier to explore on mobile.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
                 ] }
               ] },
-              { box: [0, 219.0, 1280, 542], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, children: [
-                { box: [33, 25.0, 1214, 492], kind: "group", children: [
+              { box: [0, 219.0, 1280, 558], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, children: [
+                { box: [33, 33.0, 1214, 492], kind: "group", children: [
                   { box: [0, 216.0, 260, 60], kind: "text", text: "One visual structure, \nfour personalized guides", tag: "p", font: [22, 30, 400], color: "#ffffff" },
                   { box: [274, 0.0, 940, 492], kind: "group", children: [
                     { box: [0, 0.0, 220, 492], kind: "group", children: [
@@ -376,7 +376,7 @@ export const blocks: Block[] = [
                   ] }
                 ] }
               ] },
-              { box: [0, 793.0, 1280, 607], kind: "group", children: [
+              { box: [0, 809.0, 1280, 607], kind: "group", children: [
                 { box: [0, 0.0, 624, 607], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, children: [
                   { box: [56.5, 33.0, 511, 541], kind: "group", children: [
                     { box: [0.0, 0.0, 335, 61], kind: "group", children: [
@@ -402,8 +402,8 @@ export const blocks: Block[] = [
       ] }
     ] }
   ] },
-  { id: "usability-testing", kind: "chapter", gap: 112.0, height: 2324.0, nodes: [
-    { box: [0, 0.0, 1280, 2324], kind: "group", children: [
+  { id: "usability-testing", kind: "chapter", gap: 112.0, height: 2356.0, nodes: [
+    { box: [0, 0.0, 1280, 2356], kind: "group", children: [
       { box: [0, 0.0, 1280, 1], kind: "group", children: [
         { box: [40, 0.0, 1200, 1], kind: "group", bg: "#262626", divider: true }
       ] },
@@ -446,8 +446,8 @@ export const blocks: Block[] = [
           ] }
         ] }
       ] },
-      { box: [0, 908.0, 1280, 799], kind: "group", children: [
-        { box: [0, 0.0, 1280, 623], kind: "group", children: [
+      { box: [0, 908.0, 1280, 815], kind: "group", children: [
+        { box: [0, 0.0, 1280, 639], kind: "group", children: [
           { box: [0, 0.0, 1280, 221], kind: "group", children: [
             { box: [40, 0.0, 560, 45], kind: "text", text: "Visibility vs. purchase intent", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
             { box: [40, 69.0, 1200, 152], kind: "group", children: [
@@ -455,9 +455,9 @@ export const blocks: Block[] = [
               { box: [0, 84.0, 1200, 68], kind: "text", text: "I questioned whether visibility was the main problem. Users needed to review their meals before deciding whether to order groceries.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
             ] }
           ] },
-          { box: [0, 245.0, 1280, 378], kind: "image", src: "order-comparison.svg", label: "Order button placement in the original design and in the stakeholder proposal." }
+          { box: [0, 245.0, 1280, 394], kind: "image", src: "order-comparison.svg", label: "Order button placement in the original design and in the stakeholder proposal." }
         ] },
-        { box: [0, 647.0, 1280, 152], kind: "group", children: [
+        { box: [0, 663.0, 1280, 152], kind: "group", children: [
           { box: [40, 0.0, 552, 152], kind: "group", children: [
             { box: [0, 0.0, 552, 34], kind: "text", text: "Research findings", tag: "h4", font: [24, 34, 500], color: "#b8e6c8" },
             { box: [0, 50.0, 552, 102], kind: "text", text: "Users felt confused and sometimes frustrated when asked to place an order before reviewing their meals", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
@@ -468,17 +468,17 @@ export const blocks: Block[] = [
           ] }
         ] }
       ] },
-      { box: [0, 1755.0, 1280, 569], kind: "group", children: [
-        { box: [0, 0.0, 1280, 427], kind: "group", children: [
+      { box: [0, 1771.0, 1280, 585], kind: "group", children: [
+        { box: [0, 0.0, 1280, 443], kind: "group", children: [
           { box: [0, 0.0, 1280, 171], kind: "group", children: [
             { box: [40, 0.0, 560, 45], kind: "text", text: "What I would explore next", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
             { box: [40, 69.0, 1200, 102], kind: "group", children: [
               { box: [0, 0.0, 1200, 102], kind: "text", text: "The research revealed a usability issue but left the original business question unanswered. I would analyze the purchase funnel to understand where users drop off and what might prevent them from completing a purchase", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
             ] }
           ] },
-          { box: [0, 195.0, 1280, 232], kind: "image", src: "purchase-funnel.svg", label: "Proposed funnel from meal plan to grocery cart and completed purchase." }
+          { box: [0, 195.0, 1280, 248], kind: "image", src: "purchase-funnel.svg", label: "Proposed funnel from meal plan to grocery cart and completed purchase." }
         ] },
-        { box: [0, 451.0, 1280, 118], kind: "group", children: [
+        { box: [0, 467.0, 1280, 118], kind: "group", children: [
           { box: [40, 0.0, 552, 118], kind: "group", children: [
             { box: [0, 0.0, 552, 34], kind: "text", text: "Potential barriers", tag: "h4", font: [24, 34, 500], color: "#b8e6c8" },
             { box: [0, 50.0, 552, 68], kind: "text", text: "Button visibility, meal preferences, grocery prices, and product availability", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
@@ -491,12 +491,12 @@ export const blocks: Block[] = [
       ] }
     ] }
   ] },
-  { id: "post-launch", kind: "chapter", gap: 112.0, height: 2623.0, nodes: [
-    { box: [0, 0.0, 1280, 2623], kind: "group", children: [
+  { id: "post-launch", kind: "chapter", gap: 112.0, height: 2635.0, nodes: [
+    { box: [0, 0.0, 1280, 2635], kind: "group", children: [
       { box: [0, 0.0, 1280, 1], kind: "group", children: [
         { box: [40, 0.0, 1200, 1], kind: "group", bg: "#262626", divider: true }
       ] },
-      { box: [0, 25.0, 1280, 2598], kind: "group", children: [
+      { box: [0, 25.0, 1280, 2610], kind: "group", children: [
         { box: [0, 0.0, 1280, 23], kind: "group", children: [
           { box: [40, 0.0, 1200, 23], kind: "text", text: "05 / Post-launch development", tag: "p", font: [16, 23, 500], color: "#b8e6c8" }
         ] },
@@ -520,46 +520,46 @@ export const blocks: Block[] = [
             ] }
           ] }
         ] },
-        { box: [0, 632.0, 1280, 1966], kind: "group", children: [
-          { box: [0, 0.0, 1280, 1506], kind: "group", children: [
+        { box: [0, 632.0, 1280, 1978], kind: "group", children: [
+          { box: [0, 0.0, 1280, 1518], kind: "group", children: [
             { box: [0, 0.0, 1280, 1], kind: "group", bg: "#262626", divider: true },
-            { box: [0, 41.0, 1280, 428], kind: "group", children: [
+            { box: [0, 41.0, 1280, 444], kind: "group", children: [
               { box: [0, 0.0, 1280, 166], kind: "group", children: [
                 { box: [40, 0.0, 1200, 40], kind: "text", text: "Adapting recipe cards for ready-to-eat meals", tag: "p", font: [32, 40, 400], color: "#ffffff" },
                 { box: [40, 64.0, 1200, 102], kind: "text", text: "I initially reused the existing recipe card structure, replacing cooking instructions with product composition. However, ready-to-eat meals did not require a separate preparation section. I explored a simpler layout that combined all product information in a single view.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
               ] },
-              { box: [0, 190.0, 1280, 238], kind: "group", bg: "#141414", radius: 24, children: [
-                { box: [196, 24.0, 400, 190], kind: "group", children: [
+              { box: [0, 190.0, 1280, 254], kind: "group", bg: "#141414", radius: 24, children: [
+                { box: [196, 32.0, 400, 190], kind: "group", children: [
                   { box: [0, 0.0, 400, 46], kind: "text", text: "Original recipe card\nIngredients / Preparation", tag: "p", font: [16, 23, 500], color: "#ffffff", caption: true },
                   { box: [0, 58.0, 336, 132], kind: "image", src: "recipe-original.webp", label: "Original recipe card" }
                 ] },
-                { box: [684, 24.0, 400, 190], kind: "group", children: [
+                { box: [684, 32.0, 400, 190], kind: "group", children: [
                   { box: [0, 0.0, 400, 46], kind: "text", text: "Initial ready-to-eat concept\nIngredients / Composition", tag: "p", font: [16, 23, 500], color: "#ffffff", caption: true },
                   { box: [0, 58.0, 336, 132], kind: "image", src: "ready-meal-concept.webp", label: "Initial ready-to-eat concept" }
                 ] }
               ] }
             ] },
-            { box: [0, 509.0, 1280, 786], kind: "group", children: [
+            { box: [0, 525.0, 1280, 782], kind: "group", children: [
               { box: [0, 0.0, 1280, 171], kind: "group", children: [
                 { box: [40, 0.0, 1200, 45], kind: "text", text: "Exploring how to present product composition", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
                 { box: [40, 69.0, 1200, 102], kind: "text", text: "We chose a single layout with a structured ingredient list and allergens displayed first. Although this required more work to prepare the content, we prioritized readability and easy access important product information before purchasing.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
               ] },
-              { box: [0, 195.0, 1280, 591], kind: "group", bg: "#141414", radius: 24, children: [
-                { box: [112, 24.0, 304, 28], kind: "text", text: "Option 1 — Allergens first", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
-                { box: [112, 55.0, 248, 23], kind: "text", text: "Selected", tag: "p", font: [16, 23, 500], color: "#b8e6c8" },
-                { box: [112, 87.0, 220, 460], kind: "image", src: "allergens-first.webp", label: "Option 1 — Allergens first" },
-                { box: [516, 24.0, 304, 28], kind: "text", text: "Option 2 — Allergens below", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
-                { box: [516, 87.0, 220, 460], kind: "image", src: "allergens-below.webp", label: "Option 2 — Allergens below" },
-                { box: [920, 24.0, 304, 28], kind: "text", text: "Option 3 — Manufacturer’s text", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
-                { box: [920, 87.0, 220, 460], kind: "image", src: "manufacturer-text.webp", label: "Option 3 — Manufacturer’s text" }
+              { box: [0, 195.0, 1280, 587], kind: "group", bg: "#141414", radius: 24, children: [
+                { box: [112, 32.0, 304, 28], kind: "text", text: "Option 1 — Allergens first", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
+                { box: [112, 63.0, 248, 23], kind: "text", text: "Selected", tag: "p", font: [16, 23, 500], color: "#b8e6c8" },
+                { box: [112, 95.0, 220, 460], kind: "image", src: "allergens-first.webp", label: "Option 1 — Allergens first" },
+                { box: [516, 32.0, 304, 28], kind: "text", text: "Option 2 — Allergens below", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
+                { box: [516, 95.0, 220, 460], kind: "image", src: "allergens-below.webp", label: "Option 2 — Allergens below" },
+                { box: [920, 32.0, 304, 28], kind: "text", text: "Option 3 — Manufacturer’s text", tag: "h4", font: [20, 28, 500], color: "#ffffff" },
+                { box: [920, 95.0, 220, 460], kind: "image", src: "manufacturer-text.webp", label: "Option 3 — Manufacturer’s text" }
               ] }
             ] },
-            { box: [0, 1335.0, 1280, 171], kind: "group", children: [
+            { box: [0, 1347.0, 1280, 171], kind: "group", children: [
               { box: [40, 0.0, 1200, 45], kind: "text", text: "Design decision", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
               { box: [40, 69.0, 1200, 102], kind: "text", text: "We selected a unified layout with a structured ingredient list and allergens displayed first. Although this approach required additional content processing, we prioritized readability and easy access to important product information before purchasing.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
             ] }
           ] },
-          { box: [0, 1530.0, 1280, 436], kind: "group", children: [
+          { box: [0, 1542.0, 1280, 436], kind: "group", children: [
             { box: [0, 0.0, 1280, 1], kind: "group", bg: "#262626", divider: true },
             { box: [0, 33.0, 1280, 76], kind: "group", children: [
               { box: [40, 0.0, 1200, 76], kind: "group", children: [
