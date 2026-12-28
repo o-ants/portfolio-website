@@ -7,6 +7,7 @@ import OtherProjects from './OtherProjects'
 import { PortfolioHeader,PortfolioHero,PortfolioAbout,WorkExperience,PortfolioFooter } from './PortfolioSections'
 import './style.css'
 import './portfolio-layout.css'
+import './case-responsive.css'
 const RandomRecipeCase = lazy(() => import('./random-recipe/RandomRecipeCase'))
 const RuStoreCase = lazy(() => import('./rustore/RuStoreCase'))
 const RombFinanceCase = lazy(() => import('./romb-finance/RombFinanceCase'))

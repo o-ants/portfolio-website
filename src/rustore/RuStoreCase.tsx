@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
 import { CaseBackLink } from '../CaseBackLink'
+import { CaseFlow } from '../CaseFlow'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
 import { hero, overview, scope, benchmark, flow, experience, comparison, recovery, outcome } from './content'
@@ -49,6 +50,7 @@ function screenSeries(copy: string[], offset: number, first: number, count: numb
 function Diagram({ name, height, description }: { name: string; height: number; description: string }) {
   return <figure className="ru-diagram">
     <img src={assets + name + '.svg'} width="1280" height={height} alt={description} loading="lazy" />
+    <CaseFlow name={name} />
   </figure>
 }
 
@@ -58,17 +60,17 @@ export default function RuStoreCase() {
     { status: comparison[8], title: comparison[9], description: comparison[10], screens: [{ number: 4, title: comparison[11] }, { number: 7, title: comparison[12] }], released: true },
   ]
 
-  return <main className="ru-case" id="main">
+  return <main className="ru-case case-responsive" id="main">
     <article className="ru-article">
       <ChapterMenu items={chapters} menuId="ru-contents" />
       <header className="ru-hero">
         <div className="ru-inset ru-hero-copy">
           <CaseBackLink className="ru-back" />
           <p className="ru-label">{hero[0]}</p>
-          <ul className="ru-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="ru-tags case-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>
           <p>{hero[6]}</p>
-          <dl className="ru-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
+          <dl className="ru-meta case-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
         </div>
         <img className="ru-cover" src={assets + 'hero.webp'} alt="RuStore checkout screens showing payment method selection, carrier selection and successful payment" width="1280" height="520" fetchPriority="high" />
       </header>

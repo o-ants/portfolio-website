@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
 import { CaseBackLink } from '../CaseBackLink'
+import { CaseFlow } from '../CaseFlow'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
 import { hero, overview, scope, research, exploration, exchange, testing, final, outcome } from './content'
@@ -62,17 +63,17 @@ function ThemeComparison({ device, width }: { device: 'desktop' | 'mobile'; widt
 }
 
 export default function RombFinanceCase() {
-  return <main className="rf-page" id="main">
+  return <main className="rf-page case-responsive" id="main">
     <article className="rf-article">
       <ChapterMenu items={chapters} menuId="rf-contents" />
       <header className="rf-hero">
         <div className="rf-inset rf-hero-copy">
           <CaseBackLink className="rf-back" />
           <p className="rf-label">{hero[0]}</p>
-          <ul className="rf-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="rf-tags case-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>
           <p>{hero[6]}</p>
-          <dl className="rf-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
+          <dl className="rf-meta case-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
         </div>
         <div className="rf-device-pair">
           <Visual name="hero-desktop.webp" width={840} height={540} alt="Exchange setup on desktop web" hero />
@@ -138,7 +139,7 @@ export default function RombFinanceCase() {
       </Chapter>
 
       <Chapter index={4} title={'Designing the\nexchange flow'} lead={<><p>{exchange[2]}</p><p>{exchange[3]}</p></>}>
-        <figure className="rf-diagram"><Visual name="exchange-flow.svg" width={1280} height={302} alt="Crypto-to-fiat exchange flow. Set up the exchange. If a wallet is connected, confirm in the wallet; otherwise, send funds manually. Both paths lead to processing and exchange completion." /></figure>
+        <figure className="rf-diagram"><Visual name="exchange-flow.svg" width={1280} height={302} alt="Crypto-to-fiat exchange flow. Set up the exchange. If a wallet is connected, confirm in the wallet; otherwise, send funds manually. Both paths lead to processing and exchange completion." /><CaseFlow name="exchange-flow" /></figure>
         <section className="rf-journey">
           <h3 className="rf-inset">{exchange[4]}</h3>
           <JourneyStep title={exchange[5]} description={exchange[6]} file="currency-selection.webp" height={636.73} />

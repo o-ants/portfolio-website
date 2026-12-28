@@ -31,16 +31,16 @@ function Callout({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export default function RandomRecipeCase() {
-  return <main className="rr-page" id="main">
+  return <main className="rr-page case-responsive" id="main">
     <article className="rr-article">
       <ChapterMenu />
       <header className="rr-hero">
         <div className="rr-inset rr-hero-copy">
           <CaseBackLink className="rr-back" />
           <p className="rr-kicker">Food.ru / Random Recipe</p>
-          <ul className="rr-tags">{["FoodTech","Gamification","B2C","User Engagement"].map(tag => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="rr-tags case-tags">{["FoodTech","Gamification","B2C","User Engagement"].map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>Turning recipe discovery into a game</h1><p>I designed a cross-platform recipe discovery experience for Food.ru that reached 100K+ users and increased engagement and time spent in the app</p>
-          <dl className="rr-meta"><div><dt>Role</dt><dd>Product designer</dd></div>
+          <dl className="rr-meta case-meta"><div><dt>Role</dt><dd>Product designer</dd></div>
           <div><dt>Year</dt><dd>2025</dd></div>
           <div><dt>Company</dt><dd>X5 Group</dd></div>
           <div><dt>Platform</dt><dd>Web, iOS, Android</dd></div>

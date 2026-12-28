@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import { CaseNavigation } from '../../CaseNavigation'
 import { CaseBackLink } from '../../CaseBackLink'
+import { CaseFlow } from '../../CaseFlow'
 import { PortfolioFooter } from '../../PortfolioSections'
 import { ChapterMenu } from '../../random-recipe/ChapterMenu'
 import { liveUrl, press } from '../content'
@@ -65,6 +66,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
       return <div className={'nv-slot nv-visual' + (isDiagram ? ' nv-diagram' : '')} style={{ ...placement, ...mobileWidth }}>
         <img src={assetRoot + layer.src} width={Math.round(width)} height={Math.round(layer.box[3])}
           alt={layer.label} loading={layer.src === 'hero-figma.webp' ? 'eager' : 'lazy'} decoding="async" />
+        {isDiagram && <CaseFlow name={layer.src.slice(0, -4)} />}
       </div>
     }
     case 'onboarding': return <div className="nv-slot nv-layout nv-surface nv-onboarding-panel" style={placement}>
@@ -81,7 +83,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
     case 'group': {
       const Tag = layer.tag ?? 'div'
       const className = layer.divider ? 'nv-slot nv-divider' + (layer.pressRule ? ' nv-press-rule' : '') : 'nv-slot nv-layout' + (layer.bg ? ' nv-surface' : '')
-      return <Tag className={className} style={{
+      return <Tag className={className + (layer.mobileLayout ? ' case-' + layer.mobileLayout : '')} style={{
         ...placement, background: layer.bg, borderRadius: layer.radius,
         boxShadow: layer.stroke ? 'inset 0 0 0 1px ' + layer.stroke : undefined,
       }} aria-hidden={layer.divider || undefined}>
@@ -107,7 +109,7 @@ export default function NutritionV3Case() {
     return () => { document.title = title }
   }, [])
 
-  return <main className="nv-case" id="main">
+  return <main className="nv-case case-responsive" id="main">
     <article className="nv-article">
       <ChapterMenu items={chapters} menuId="nv-contents" />
       {blocks.map(block => <CaseBlock block={block} key={block.id} />)}

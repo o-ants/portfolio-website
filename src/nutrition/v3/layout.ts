@@ -8,17 +8,17 @@ export const blocks: Block[] = [
         { box: [40, 0, 1200, 550], kind: "group", children: [
           { box: [0, 0, 1200, 50], kind: "back" },
           { box: [0, 82, 248, 23], kind: "text", text: "Perekrestok / Nutrition Assistant", tag: "p", font: [16, 23, 500], color: "#b8e6c8" },
-          { box: [0, 137, 326, 41], kind: "group", children: [
-            { box: [0, 0, 92, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 20, children: [
+          { box: [0, 137, 326, 41], kind: "group", mobileLayout: "tags", children: [
+            { box: [0, 0, 92, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
               { box: [9, 9, 74, 23], kind: "text", text: "FoodTech", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [104, 0, 94, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 20, children: [
+            { box: [104, 0, 94, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
               { box: [9, 9, 76, 23], kind: "text", text: "E-grocery", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [210, 0, 49, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 20, children: [
+            { box: [210, 0, 49, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
               { box: [9, 9, 31, 23], kind: "text", text: "B2C", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [271, 0, 55, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 20, children: [
+            { box: [271, 0, 55, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
               { box: [9, 9, 37, 23], kind: "text", text: "0 → 1", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] }
           ] },
@@ -26,7 +26,7 @@ export const blocks: Block[] = [
           { box: [0, 366, 1200, 68], kind: "text", text: "I designed Nutrition Assistant from concept through post-launch expansion so Perekrestok shoppers could plan meals and buy the ingredients in the app.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" },
           { box: [0, 466, 1200, 84], kind: "group", children: [
             { box: [0, 0, 1200, 1], kind: "group", bg: "#262626", divider: true },
-            { box: [0, 25, 1200, 59], kind: "group", tag: "dl", children: [
+            { box: [0, 25, 1200, 59], kind: "group", tag: "dl", mobileLayout: "meta", children: [
               { box: [0, 0, 163, 59], kind: "group", tag: "div", children: [
                 { box: [0, 0, 163, 23], kind: "text", text: "Role", tag: "dt", font: [16, 23, 400], color: "#b0b0b0" },
                 { box: [0, 31, 163, 28], kind: "text", text: "Product designer", tag: "dd", font: [20, 28, 400], color: "#ffffff" }
@@ -63,7 +63,7 @@ export const blocks: Block[] = [
       { box: [0, 0.0, 1280, 65], kind: "group", children: [
         { box: [40, 0.0, 1200, 65], kind: "text", text: "Key results", tag: "h2", font: [54, 65, 400], color: "#ffffff", serif: true }
       ] },
-      { box: [0, 89.0, 1280, 140], kind: "group", tag: "dl", children: [
+      { box: [0, 89.0, 1280, 140], kind: "group", tag: "dl", mobileLayout: "metrics", children: [
         { box: [0, 0.0, 628, 140], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, tag: "div", children: [
           { box: [24, 89.0, 580, 34], kind: "text", text: "Users", tag: "dt", font: [24, 34, 400], color: "#b0b0b0", center: true },
           { box: [24, 17.0, 580, 52], kind: "text", text: "28K", tag: "dd", font: [48, 52, 500], color: "#b8e6c8", center: true }
@@ -149,7 +149,7 @@ export const blocks: Block[] = [
       ] },
       { box: [0, 601.0, 1280, 179], kind: "group", bg: "#121212", stroke: "#b8e6c8", radius: 16, children: [
         { box: [41, 25.0, 430, 45], kind: "text", text: "Product hypothesis", tag: "h3", font: [32, 45, 500], color: "#ffffff" },
-        { box: [41, 86.0, 1198, 68], kind: "text", text: "If we connect personalized meal planning with grocery shopping, users can spend less time deciding what to eat and move more easily from planning to purchasing.", tag: "p", font: [24, 34, 400], color: "#ffffff" }
+        { box: [41, 86.0, 1198, 68], kind: "text", text: "If we connect personalized meal planning with grocery shopping, users can spend less time deciding what to eat and move more easily from planning to purchasing.", tag: "p", font: [24, 34, 400], color: "var(--nv-copy)" }
       ] }
     ] }
   ] },
@@ -198,7 +198,7 @@ export const blocks: Block[] = [
               ] }
             ] },
             { box: [0, 287.0, 1280, 659], kind: "group", bg: "#141414", radius: 24, children: [
-              { box: [24, 32.0, 1232, 595], kind: "group", children: [
+              { box: [24, 32.0, 1232, 595], kind: "group", mobileLayout: "pairs", children: [
                 { box: [186, 0.0, 260, 595], kind: "group", children: [
                   { box: [20, 0.0, 220, 456], kind: "image", src: "medical-screening.webp", label: "Health contraindications screening" },
                   { box: [0, 468.0, 260, 23], kind: "text", text: "Medical screening", tag: "p", font: [16, 23, 500], color: "#b0b0b0", caption: true, center: true },
@@ -327,7 +327,7 @@ export const blocks: Block[] = [
               { box: [0, 185.0, 1280, 557], kind: "group", children: [
                 { box: [0, 0.0, 1280, 557], kind: "group", bg: "#141414", stroke: "#262626", radius: 24, children: [
                   { box: [24, 33.0, 1232, 491], kind: "group", children: [
-                    { box: [238, 0.0, 756, 491], kind: "group", children: [
+                    { box: [238, 0.0, 756, 491], kind: "group", mobileLayout: "pairs", children: [
                       { box: [0, 0.0, 220, 491], kind: "group", children: [
                         { box: [0, 0.0, 220, 456], kind: "image", src: "recipe-overview.webp", label: "7-day meal plan overview & day switcher" },
                         { box: [0, 468.0, 220, 23], kind: "text", text: "Recipe overview", tag: "p", font: [16, 23, 500], color: "#b0b0b0", caption: true, center: true }
@@ -356,7 +356,7 @@ export const blocks: Block[] = [
               { box: [0, 219.0, 1280, 558], kind: "group", bg: "#121212", stroke: "#262626", radius: 24, children: [
                 { box: [33, 33.0, 1214, 492], kind: "group", children: [
                   { box: [0, 216.0, 260, 60], kind: "text", text: "One visual structure, \nfour personalized guides", tag: "p", font: [22, 30, 400], color: "#ffffff" },
-                  { box: [274, 0.0, 940, 492], kind: "group", children: [
+                  { box: [274, 0.0, 940, 492], kind: "group", mobileLayout: "pairs", children: [
                     { box: [0, 0.0, 220, 492], kind: "group", children: [
                       { box: [0, 0.0, 220, 456], kind: "image", src: "guide-1200.webp", label: "1200–1500 kcal" },
                       { box: [0, 472.0, 220, 20], kind: "text", text: "1200–1500 kcal", tag: "p", font: [12, 20, 400], color: "#f9db86", caption: true, center: true }
@@ -508,7 +508,7 @@ export const blocks: Block[] = [
             ] }
           ] },
           { box: [622, 0.0, 658, 561], kind: "group", children: [
-            { box: [0, 0.0, 658, 561], kind: "group", bg: "#131313", stroke: "#434343", radius: 24, children: [
+            { box: [0, 0.0, 658, 561], kind: "group", mobileLayout: "pairs", bg: "#131313", stroke: "#434343", radius: 24, children: [
               { box: [41, 33.0, 260, 495], kind: "group", children: [
                 { box: [0, 0.0, 260, 23], kind: "text", text: "Ready-to-eat meal", tag: "p", font: [16, 23, 500], color: "#ffffff", caption: true, center: true },
                 { box: [20, 39.0, 220, 456], kind: "image", src: "ready-meal.webp", label: "Device" }

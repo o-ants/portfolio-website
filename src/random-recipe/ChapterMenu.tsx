@@ -43,7 +43,7 @@ export function ChapterMenu({ items = chapters, menuId = 'rr-contents' }: { item
   return <div className="rr-menu-anchor"><div className="rr-menu" ref={menu}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
     <button ref={trigger} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(!open)}>
-      {items[active].label}<span aria-hidden="true" className="rr-menu-chevron" />
+      <span className="case-menu-label">{items[active].label}</span><span aria-hidden="true" className="rr-menu-chevron" />
     </button>
     <nav id={menuId} aria-label="Case chapters" hidden={!open}>
       {items.map(({ id, label }, index) => <a key={id} href={'#' + id}
