@@ -1,35 +1,37 @@
-export default function App() {
-  return (
-    <div className="page">
-      <header className="header">
-        <a className="wordmark" href="#home" aria-label="Portfolio home">Portfolio<span>®</span></a>
-        <a className="nav-link" href="#about">About me <span aria-hidden="true">↗</span></a>
-      </header>
+import { lazy, Suspense, type ReactNode } from 'react'
+import { getNutritionLanguage } from './nutrition/route'
+import { getSnapshotId } from './snapshots/route'
+import InkFlowField from './InkFlowField'
+import SelectedWork from './SelectedWork'
+import OtherProjects from './OtherProjects'
+import { PortfolioHeader,PortfolioHero,PortfolioAbout,WorkExperience,PortfolioFooter } from './PortfolioSections'
+import './style.css'
+import './portfolio-layout.css'
+import './case-responsive.css'
+const RandomRecipeCase = lazy(() => import('./random-recipe/RandomRecipeCase'))
+const RuStoreCase = lazy(() => import('./rustore/RuStoreCase'))
+const RombFinanceCase = lazy(() => import('./romb-finance/RombFinanceCase'))
+const ProjectSnapshot = lazy(() => import('./snapshots/ProjectSnapshot'))
+const NutritionV3Case = lazy(() => import('./nutrition/v3/NutritionV3Case'))
+const NutritionCase = lazy(() => import('./nutrition/NutritionCase'))
 
-      <main id="home">
-        <section className="hero" aria-labelledby="intro">
-          <p className="eyebrow"><span className="dot" /> Product designer</p>
-          <h1 id="intro">Turning complex ideas into <em>simple experiences.</em></h1>
-          <p className="intro">I design thoughtful digital products that connect people and ideas. A little curiosity, a lot of care, and a focus on what matters.</p>
-          <a className="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-        </section>
-
-        <section className="work" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><h2 id="work-title">Selected work</h2><span>01 — Coming soon</span></div>
-          <div className="placeholder">
-            <span className="asterisk" aria-hidden="true">✳</span>
-            <div><h3>Good things take shape.</h3><p>Case studies are on their way. Stay curious.</p></div>
-          </div>
-        </section>
-
-        <section className="about" id="about" aria-labelledby="about-title">
-          <p className="eyebrow">Behind the work</p>
-          <h2 id="about-title">Curious by nature.<br />Intentional by design.</h2>
-          <p>I’m a product designer interested in making everyday interactions clearer, friendlier, and more useful. This is a space for my work and the thinking behind it.</p>
-        </section>
-      </main>
-
-      <footer><span>Product design & thoughtful details.</span><a href="#home">Back to top ↑</a></footer>
+function CasePage({ children, language = 'en' }: { children: ReactNode; language?: 'en' | 'ru' }) {
+  return <>
+    <div className="page case-header-shell">
+      <PortfolioHeader homeUrl={import.meta.env.BASE_URL} language={language} />
     </div>
-  )
+    <Suspense fallback={null}>{children}</Suspense>
+  </>
 }
+
+export default function App(){
+  const projectParam = new URLSearchParams(window.location.search).get('project')
+  if (projectParam === 'random-recipe') return <Suspense fallback={null}><RandomRecipeCase /></Suspense>
+  if (projectParam === 'rustore') return <Suspense fallback={null}><RuStoreCase /></Suspense>
+  if (projectParam === 'romb-finance') return <Suspense fallback={null}><RombFinanceCase /></Suspense>
+  const language = getNutritionLanguage(window.location.search)
+  if (language === 'en') return <Suspense fallback={null}><NutritionV3Case /></Suspense>
+  if (language === 'ru') return <CasePage language={language}><NutritionCase language={language} /></CasePage>
+  const project = getSnapshotId(window.location.search)
+  if (project) return <CasePage><ProjectSnapshot id={project} /></CasePage>
+  return <><InkFlowField/><a className="skip-link" href="#main">Skip to content</a><div className="page portfolio-home" id="page-top"><PortfolioHeader/><main id="main"><PortfolioHero/><SelectedWork language="en"/><OtherProjects/><PortfolioAbout/><WorkExperience/></main><PortfolioFooter omitTerminalPeriod /></div></>}
