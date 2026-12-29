@@ -38,7 +38,7 @@ export function ProjectArrow({ size = 16 }: { size?: number }) {
 export function OtherProjectCard({ index, duplicate = false }: { index: number; duplicate?: boolean }) {
   const project = projects[index]
   return (
-    <article className="folio-small-card" aria-hidden={duplicate || undefined}>
+    <article className="folio-small-card" data-project={snapshotIds[index]} aria-hidden={duplicate || undefined}>
       <div className="folio-small-content">
         <a className="folio-card-arrow" tabIndex={duplicate ? -1 : undefined} aria-label={`View ${project.title}`} href={snapshotUrl(snapshotIds[index])}>
           <span aria-hidden="true"><ProjectArrow size={20} /></span>

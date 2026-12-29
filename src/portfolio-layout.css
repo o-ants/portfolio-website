@@ -58,6 +58,16 @@
 .folio-card-visual{position:relative;margin:10px 32px 0;height:280px;overflow:hidden}
 .folio-screen{border:1px solid #ffffff20;background:#242725;border-radius:20px;padding:10px;overflow:hidden;height:305px}
 .folio-screen img{display:block;width:100%;height:auto;border-radius:10px 10px 0 0}
+.folio-small-card[data-project="weekly-meal-planner"] .folio-screen {
+  height: 100%;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.folio-small-card[data-project="weekly-meal-planner"] .folio-screen img {
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
 .folio-card-visual.is-mobile{margin-top:10px;height:280px;overflow:visible}
 .is-mobile .folio-screen{position:absolute;left:42px;top:0;width:240px;height:280px;z-index:1}
 .is-mobile .folio-screen.is-back{left:290px;top:54px;width:220px;height:250px;z-index:0}
