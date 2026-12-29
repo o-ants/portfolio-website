@@ -214,9 +214,10 @@
 .folio-hero .folio-greeting span { margin-left: 4px; font-size: 1em; }
 .folio-hero h1 {
   --new-york-opsz: 36;
-  font-size: clamp(32px, 3.34vw, 48px);
+  font-size: clamp(36px, 3.34vw, 48px);
   line-height: 1.15;
   letter-spacing: 0;
+  text-wrap: balance;
 }
 .folio-hero h1 .folio-hero-highlight {
   font: italic 400 1em "New York", Georgia, serif;
@@ -283,7 +284,6 @@
   .folio-header { grid-template-columns: 1fr auto; margin-top: 24px; }
   .folio-header nav { grid-row: 2; grid-column: 1 / -1; justify-self: center; justify-content: center; }
   .folio-header nav a, .folio-header nav a:first-child { padding-inline: 8px; }
-  .folio-languages { grid-row: 1; grid-column: 2; }
   .folio-hero { margin-top: 56px; grid-template-columns: 1fr; gap: 32px; }
   .folio-hero .folio-greeting { font-size: 28px; font-variation-settings: "opsz" 21, "wght" 400; }
   .folio-portrait { max-width: 310px; justify-self: center; margin-top: 0; }
@@ -397,22 +397,16 @@
 .folio-menu-toggle { display: none; }
 @media (max-width: 760px) {
   .folio-header {
-    grid-template-columns: minmax(0,1fr) auto auto;
+    grid-template-columns: minmax(0,1fr) auto;
     gap: 8px;
     padding: 12px;
   }
   .folio-header > a { font-size: 14px; gap: 6px; }
-  .folio-header .folio-languages {
-    grid-row: 1;
-    grid-column: 2;
-    gap: 0;
-    font-size: 13px;
-  }
-  .folio-header .folio-languages > * { padding: 7px; }
+  .folio-header .folio-languages { display: none; }
   .folio-menu-toggle {
     display: flex;
     grid-row: 1;
-    grid-column: 3;
+    grid-column: 2;
     width: 44px;
     height: 44px;
     padding: 12px;
@@ -480,10 +474,6 @@
   padding-block: 0;
   white-space: nowrap;
 }
-@media (max-width: 760px) {
-  .folio-header .folio-languages [aria-current] { height: 36px; }
-}
-
 .portfolio-home .folio-view-all {
   display: inline-flex;
   align-items: center;
@@ -539,13 +529,8 @@
   }
 }
 @media (max-width: 760px) {
+  .folio-hero h1 { font-size: clamp(33px, 9.5vw, 42px); }
   .folio-hero-break { display: none; }
-}
-@media (min-width: 761px) {
-  .folio-hero h1 {
-    font-size: clamp(32px, 2.78vw, 40px);
-    line-height: 1.2;
-  }
 }
 
 .work-folder-ink .work-folder-title {
