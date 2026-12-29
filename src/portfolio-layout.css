@@ -49,7 +49,7 @@
   border-radius: 100px;
   background: #1c1c1c;
   color: #a0a0a0;
-  font: 400 14px/1.01 "Suisse Int'l", Arial, sans-serif;
+  font: 400 14px/1.01 Onest, Arial, sans-serif;
   white-space: nowrap;
 }
 .folio-small-content h3{font-size:22px;line-height:1.01;margin-bottom:8px;font-weight:500}
@@ -462,15 +462,45 @@
     width: fit-content;
     padding: 8px 16px;
   }
-  .folio-rail {
+  .portfolio-home .folio-rail {
     min-height: 0;
+    padding-inline: var(--page-gutter);
+    scroll-padding-inline: var(--page-gutter);
+    scroll-snap-type: x mandatory;
+    align-items: flex-start;
   }
   .folio-rail .folio-small-card {
-    height: 460px;
+    flex-basis: 100%;
+    height: auto;
+    transform: none;
   }
-  .folio-rail .folio-card-visual,
-  .folio-rail .folio-card-visual.is-mobile {
-    height: 210px;
+  .folio-rail .folio-small-card[aria-hidden="true"] { display: none; }
+  .folio-small-content { min-height: 0; }
+  .folio-card-visual,
+  .folio-card-visual.is-mobile {
+    position: relative;
+    inset: auto;
+    height: auto;
+    margin: 16px 20px 20px;
+    overflow: hidden;
+  }
+  .folio-card-visual.is-mobile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+  }
+  .folio-card-visual .folio-screen {
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: 210px;
+    border-radius: 16px;
+  }
+  .folio-card-visual.is-mobile .folio-screen.is-back {
+    width: auto;
+    height: auto;
+    margin-top: 16px;
   }
 }
 
@@ -526,8 +556,15 @@
 }
 @media (max-width: 760px) {
   .portfolio-home .folio-view-all { position: static; margin-top: 20px; font-size: 14px; }
-  .portfolio-home .folio-rail.is-grid { grid-template-columns: 1fr; gap: 20px; }
-  .folio-rail.is-grid .folio-small-card { height: 460px; }
+  .portfolio-home .folio-rail.is-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-inline: 0;
+    align-items: stretch;
+  }
+  .folio-rail.is-grid .folio-small-card { height: auto; }
+  .folio-rail.is-grid .is-mobile .folio-screen,
+  .folio-rail.is-grid .is-mobile .folio-screen.is-back { width: auto; }
 }
 
 /* Neutral outline at rest, lilac accent on hover. */
