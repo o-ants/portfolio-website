@@ -1,3 +1,18 @@
+@font-face {
+  font-family: Onest;
+  src: url('./random-recipe/onest-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Onest;
+  src: url('./assets/fonts/onest-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 @font-face{font-family:Manrope;src:url('./assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0000-024F}
 @font-face{font-family:Manrope;src:url('./assets/fonts/manrope-cyrillic.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-052F}
 @font-face{font-family:Lora;src:url('./assets/fonts/lora-latin-italic.woff2') format('woff2');font-style:italic;font-weight:400 700;font-display:swap;unicode-range:U+0000-024F}
@@ -76,7 +91,7 @@
 .work-folder .work-folder-face {bottom:0}
 .work-folder-ink {
   position:absolute;width:calc(433 / 1280 * 100%);left:5%;top:calc(283 / 882 * 100%);
-  overflow:visible;fill:#aaa;font-family:"Suisse Int'l",Arial,sans-serif;
+  overflow:visible;fill:#aaa;font-family:Onest,Arial,sans-serif;
 }
 .work-folder-ink text {
   transform-box:fill-box;transform-origin:center;
@@ -153,6 +168,7 @@ html.work-detail-open body { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-folder, .work-folder .work-folder-face, .work-deck { transform: none; translate: none; }
+  .work-folder-front { opacity: calc(1 - var(--folder-open, 0)); }
 }
 
 /* Accent-colour light follows the black card body, below its coloured tab. */

@@ -19,7 +19,7 @@ function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProject
 
 export default function SelectedWork({ language }: { language: Language }) {
   const text = copy[language]
-  const caseAction = language === 'ru' ? 'Смотреть кейс' : 'View Case Study'
+  const projectAction = language === 'ru' ? 'Смотреть проект' : 'View Project'
   const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref?.startsWith('?project=') ? item.caseHref : nutritionUrl(language)
   const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
   const [detail, setDetail] = useState<number | null>(null)
@@ -247,7 +247,7 @@ export default function SelectedWork({ language }: { language: Language }) {
   useEffect(() => {
     const requestedProject = new URLSearchParams(window.location.search).get('project')
     const projectIndex = selectedProjects.findIndex(project => project.title.toLowerCase().replaceAll(' ', '-') === requestedProject)
-    if (projectIndex < 0 || selectedProjects[projectIndex].caseHref) return
+    if (projectIndex < 0 || selectedProjects[projectIndex].caseHref || selectedProjects[projectIndex].comingSoon) return
     const frame = requestAnimationFrame(() => open(projectIndex))
     return () => cancelAnimationFrame(frame)
   }, [])
@@ -344,7 +344,7 @@ export default function SelectedWork({ language }: { language: Language }) {
                 <div key={item.title} ref={element => { if (element) cards.current[index] = element }}
                   tabIndex={-1} className="work-card" style={{ zIndex: last - index, "--project-glow": item.glow, "--project-pulse-delay": `${index * -.8}s` } as CSSProperties}
                   data-work-index={index}
-                  aria-label={`${text.preview}: ${projectTitle(item)}${item.comingSoon ? ' · Coming soon' : ''}`}
+                  aria-label={projectTitle(item)}
                   onFocus={event => { if (phase.current === 'stack' && event.target.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
                   onClick={item.caseHref ? event => {
@@ -354,9 +354,9 @@ export default function SelectedWork({ language }: { language: Language }) {
                   } : undefined}
                   >
                   <ProjectVisual project={item} />
-                  {!item.comingSoon && (item.caseHref
-                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${caseAction}: ${projectTitle(item)}`} />
-                    : <button type="button" className="work-case-cta" onClick={() => open(index)} aria-label={`${caseAction}: ${item.title}`} />)}
+                  {item.caseHref
+                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${projectAction}: ${projectTitle(item)}`}>{projectAction}</a>
+                    : <span className="work-case-status">{language === 'ru' ? 'Скоро' : 'Coming soon'}</span>}
                 </div>
               ))}
             </div>
@@ -385,7 +385,7 @@ export default function SelectedWork({ language }: { language: Language }) {
               <div><small>{project.category}</small><h2 id="work-case-title">{projectTitle(project)}</h2></div>
               <p lang="en">{project.description}</p>
             </div>
-            {project.caseHref && <a className="work-preview-case-link" href={projectHref(project)}>{caseAction} ↗</a>}
+            {project.caseHref && <a className="work-case-cta" href={projectHref(project)}>{projectAction}</a>}
             <div className="work-case-visual"><ProjectVisual project={project} alt={`${text.preview}: ${projectTitle(project)}`} /></div>
           </div>}
         </div>
