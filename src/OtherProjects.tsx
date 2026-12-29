@@ -6,7 +6,22 @@ import delivery from './assets/other-projects/delivery-front.svg'
 import banking from './assets/other-projects/banking.png'
 import deliveryBack from './assets/other-projects/delivery-back.svg'
 import recipes from './assets/other-projects/recipes.png'
-const projects=[{title:'X5 Group — Market basket analysis',tags:['FoodTech','B2C','Web'],text:'Designed a web and mobile experience turning food habits into healthy product picks with one-tap cart sync across two retail apps',image:basket},{title:'Pyaterochka — Heavy Item Delivery',tags:['E-commerce','B2C','Delivery'],text:'Designed an end-to-end in-app delivery experience for a grocery retailer, allowing customers to shop in-store and have heavy purchases delivered to their doorstep',image:delivery},{title:'Sber CIB — Banking Analytics Platform',tags:['FinTech','Web','B2B'],text:'An internal analytics platform designed to help bank analysts monitor and analyze CIB performance indicators and regulatory metrics',image:banking},{title:'X5 Group — Simple recipes',tags:['FinTech','Accessibility','Inclusive Design'],text:'An inclusive recipe website for people with disabilities, featuring easy-to-follow instructions, audio support, and adjustable difficulty levels',image:recipes}]
+import mealCover from './assets/other-projects/snapshots/meal-cover.webp'
+import eventFront from './assets/other-projects/snapshots/event-front.webp'
+import eventBack from './assets/other-projects/snapshots/event-back.webp'
+import { snapshots } from './snapshots/content'
+type ProjectCard = { title: string; tags: string[]; text: string; image: string; backImage?: string }
+
+const projects: ProjectCard[] = [{title:'X5 Group — Market basket analysis',tags:['FoodTech','B2C','Web'],text:'Designed a web and mobile experience turning food habits into healthy product picks with one-tap cart sync across two retail apps',image:basket},{title:'Pyaterochka — Heavy Item Delivery',tags:['E-commerce','B2C','Delivery'],text:'Designed an end-to-end in-app delivery experience for a grocery retailer, allowing customers to shop in-store and have heavy purchases delivered to their doorstep',image:delivery, backImage:deliveryBack},{title:'Sber CIB — Banking Analytics Platform',tags:['FinTech','Web','B2B'],text:'An internal analytics platform designed to help bank analysts monitor and analyze CIB performance indicators and regulatory metrics',image:banking},{title:'X5 Group — Simple recipes',tags:['FinTech','Accessibility','Inclusive Design'],text:'An inclusive recipe website for people with disabilities, featuring easy-to-follow instructions, audio support, and adjustable difficulty levels',image:recipes},
+  ...(['weekly-meal-planner', 'event-calendar'] as const).map(id => ({
+    title: snapshots[id].title,
+    tags: snapshots[id].tags,
+    text: snapshots[id].description,
+    image: id === 'weekly-meal-planner' ? mealCover : eventFront,
+    backImage: id === 'event-calendar' ? eventBack : undefined,
+  })),
+]
+
 export function ProjectArrow({ size = 16 }: { size?: number }) {
   return (
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 20 20" fill="none">
@@ -20,20 +35,19 @@ export function ProjectArrow({ size = 16 }: { size?: number }) {
 
 export function OtherProjectCard({ index, duplicate = false }: { index: number; duplicate?: boolean }) {
   const project = projects[index]
-  const mobile = index === 1
   return (
     <article className="folio-small-card" aria-hidden={duplicate || undefined}>
       <div className="folio-small-content">
         <a className="folio-card-arrow" tabIndex={duplicate ? -1 : undefined} aria-label={`View ${project.title}`} href={snapshotUrl(snapshotIds[index])}>
           <span aria-hidden="true"><ProjectArrow size={20} /></span>
         </a>
-        <ul>{project.tags.map(tag => <li className={/^[BD]2[BC]$/.test(tag) ? 'folio-tag-audience' : undefined} key={tag}>{tag}</li>)}</ul>
+        <ul>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <h3>{project.title}</h3>
         <p>{project.text}</p>
       </div>
-      <div className={`folio-card-visual${mobile ? ' is-mobile' : ''}`}>
+      <div className={`folio-card-visual${project.backImage ? ' is-mobile' : ''}`}>
         <div className="folio-screen"><img src={project.image} alt="" draggable="false" /></div>
-        {mobile && <div className="folio-screen is-back"><img src={deliveryBack} alt="" draggable="false" /></div>}
+        {project.backImage && <div className="folio-screen is-back"><img src={project.backImage} alt="" draggable="false" /></div>}
       </div>
     </article>
   )

@@ -3,6 +3,8 @@ export const snapshotIds = [
   'heavy-item-delivery',
   'sber-cib',
   'recipes-made-simple',
+  'weekly-meal-planner',
+  'event-calendar',
 ] as const
 
 export type SnapshotId = (typeof snapshotIds)[number]

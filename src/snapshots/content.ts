@@ -4,6 +4,11 @@ import recipes from '../assets/other-projects/snapshots/recipes-full.webp'
 import audio from '../assets/other-projects/snapshots/audio.webp'
 import learn from '../assets/other-projects/snapshots/learn.webp'
 import read from '../assets/other-projects/snapshots/read.webp'
+import meal1 from '../assets/other-projects/snapshots/meal-1.webp'
+import meal2 from '../assets/other-projects/snapshots/meal-2.webp'
+import meal3 from '../assets/other-projects/snapshots/meal-3.webp'
+import eventMobile from '../assets/other-projects/snapshots/event-mobile.webp'
+import eventDesktop from '../assets/other-projects/snapshots/event-desktop.webp'
 import ratios from '../assets/other-projects/snapshots/banking-ratios.webp'
 import integration from '../assets/other-projects/snapshots/banking-integration.webp'
 import dashboard from '../assets/other-projects/snapshots/banking-dashboard.webp'
@@ -77,6 +82,33 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
       { title: 'Audio recipe', src: audio, width: 1248, height: 4872 },
       { title: 'Learn to cook', src: learn, width: 1248, height: 2181 },
       { title: 'How to read a recipe', src: read, width: 1248, height: 5193 },
+    ],
+  },
+  'weekly-meal-planner': {
+    title: "Weekly Meal Planner — Food.ru",
+    company: "Food.ru",
+    tags: ["FoodTech","Personalization","B2C"],
+    description: "A concept for expanding Food.ru’s existing weekly menu feature into a personalized meal planning service tailored to users’ preferences, goals, and daily routines.",
+    task: "Explore new ways to attract users to Food.ru by offering a more personalized meal planning experience.",
+    contribution: "Designed the end-to-end user flow, from calorie calculation and a preference questionnaire to a personalized weekly meal plan.",
+    outcome: "Developed an interactive concept that could be integrated into Food.ru or launched as a standalone service.",
+    webPreviews: [
+      { title: 'Calorie calculator', src: meal1, width: 1440, height: 2567 },
+      { title: 'Meal preferences', src: meal2, width: 1440, height: 2986 },
+      { title: 'Weekly meal plan', src: meal3, width: 1440, height: 3924 },
+    ],
+  },
+  'event-calendar': {
+    title: "Event Calendar — Perekrestok",
+    company: "Pyaterochka",
+    tags: ["Retail","Event Discovery","B2C"],
+    description: "A mobile-friendly event calendar helping customers discover culinary workshops, tastings, and other in-store experiences.",
+    task: "Make it easy for customers to discover upcoming events and plan their store visits.",
+    contribution: "Designed the UX/UI of the event calendar, including date selection, event filters, venue navigation, and event cards.",
+    outcome: "Launched a digital event calendar for Perekrestok’s flagship supermarket at Afimall City.",
+    visuals: [
+      { title: 'Event calendar on mobile', src: eventMobile, width: 1280, height: 655 },
+      { title: 'Event calendar on desktop', src: eventDesktop, width: 1280, height: 838 },
     ],
   },
   'market-basket-analysis': {
