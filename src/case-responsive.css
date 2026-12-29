@@ -1,3 +1,9 @@
+main.case-responsive {
+  --case-frame-radius: 32px;
+  --case-screen-radius: 24px;
+  --case-detail-screen-radius: 16px;
+}
+
 main.case-responsive .case-tags > :is(li, .nv-surface) { border-radius: 16px; }
 main.nv-case.case-responsive { overflow-x: clip; }
 main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { display: none; }
@@ -192,7 +198,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
     height: auto;
     max-height: min(52svh, 390px);
     border-width: 5px;
-    border-radius: 18px;
   }
   .nv-case.case-responsive .nv-onboarding-panel { padding-bottom: 24px; }
   .nv-case.case-responsive .nv-meal-label,
@@ -295,11 +300,11 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 }
 
 @media (max-width: 720px) {
-  .rr-page.case-responsive .rr-illustration { overflow: visible; border-radius: 16px; }
-  .rr-mobile-illustration { gap: 12px; padding: 14px; background: #141414; }
+  .rr-page.case-responsive .rr-illustration { overflow: visible; }
+  .rr-mobile-illustration { gap: 12px; padding: 14px; background: #141414; border-radius: var(--case-frame-radius); }
   .rr-mobile-illustration > div {
     display: grid; align-content: start; gap: 7px; padding: 12px;
-    background: #1c1c1c; border-radius: 12px;
+    background: #1c1c1c; border-radius: var(--case-screen-radius);
   }
   .rr-mobile-illustration img { width: auto; max-width: 100%; height: auto; justify-self: center; }
   .rr-mobile-illustration p { white-space: pre-line; }

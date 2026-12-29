@@ -36,7 +36,7 @@
 .ru-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ru-border); padding-top: 24px; }
 .ru-meta dt { font-size: 16px; line-height: 23px; }
 .ru-meta dd { margin-top: 8px; font-size: 20px; line-height: 28px; }
-.ru-cover { display: block; width: 100%; aspect-ratio: 1280 / 520; height: auto; border-radius: 24px; }
+.ru-cover { display: block; width: 100%; height: auto; border-radius: var(--case-frame-radius); }
 .ru-case .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--ru-inset); pointer-events: none; }
 .ru-case .rr-menu { pointer-events: auto; width: min(286px, 55%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; }
 .ru-case .rr-menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 16px; text-align: left; font: 400 16px/24px Onest, Arial, sans-serif; }
@@ -69,9 +69,9 @@
 .ru-diagram { overflow-x: auto; border-radius: 24px; }
 .ru-diagram img { display: block; width: 100%; min-width: 800px; height: auto; }
 .ru-screens { display: flex; justify-content: safe center; align-items: flex-start; gap: 24px; overflow-x: auto; }
-.ru-screens.ru-panel { padding: 32px; }
-.ru-screens figure { flex: 0 0 220px; text-align: center; }
-.ru-screens img { width: 100%; height: auto; display: block; }
+.ru-screens.ru-panel { padding: 32px; border-radius: var(--case-frame-radius); }
+.ru-screens figure { flex: 0 0 220px; min-width: 0; text-align: center; }
+.ru-screens img { width: 100%; height: auto; display: block; border-radius: var(--case-screen-radius); }
 .ru-screens figcaption { display: grid; gap: 12px; margin-top: 12px; font-size: 16px; line-height: 23px; font-weight: 500; }
 .ru-screens figcaption p { font-weight: 400; }
 #user-experience .ru-screens { margin-top: -8px; }

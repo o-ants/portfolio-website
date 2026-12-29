@@ -38,7 +38,31 @@
 .rf-meta dt { font-size: 16px; line-height: 23px; }
 .rf-meta dd { margin-top: 8px; font-size: 20px; line-height: 28px; }
 .rf-device-pair { display: grid; grid-template-columns: minmax(0, 840fr) minmax(0, 416fr); align-items: start; gap: 24px; }
-.rf-visual { display: block; width: 100%; height: auto; object-fit: fill; border-radius: 24px; }
+.rf-visual { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--case-screen-radius); }
+.rf-hero-screen {
+  display: grid;
+  place-items: center;
+  background: #121212;
+  box-shadow: inset 0 0 0 1px #262626;
+  border-radius: var(--case-screen-radius);
+}
+.rf-hero-screen-desktop { aspect-ratio: 840 / 540; }
+.rf-hero-screen-mobile { aspect-ratio: 416 / 540; }
+.rf-screen-bezel {
+  width: min(94%, calc(100% - 16px));
+  padding: clamp(4px, .55vw, 8px);
+  border-radius: var(--case-screen-radius);
+  background: #080808;
+  box-shadow: inset 0 0 0 1px #434343;
+}
+.rf-hero-screen-mobile .rf-screen-bezel { width: calc(50% + 12px); }
+.rf-screen-bezel svg {
+  display: block;
+  width: 100%;
+  border-radius: var(--case-detail-screen-radius);
+  overflow: hidden;
+}
+.rf-journey-step > .rf-visual { border-radius: var(--case-frame-radius); }
 
 .rf-page .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--rf-inset); pointer-events: none; }
 .rf-page .rr-menu { pointer-events: auto; width: min(286px, 55%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; }
@@ -143,7 +167,7 @@
 
 #final-experience { gap: 18px; }
 #final-experience h2 { font-size: 42px; line-height: 59px; }
-.rf-theme-screen { position: relative; overflow: hidden; border-radius: 24px; }
+.rf-theme-screen { position: relative; overflow: hidden; border-radius: var(--case-frame-radius); }
 .rf-theme-dark { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--rf-split)); }
 .rf-theme-divider { position: absolute; top: 3%; bottom: 3%; left: var(--rf-split); width: 2px; background: #fff; transform: translateX(-50%); }
 .rf-theme-handle {

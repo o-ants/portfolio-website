@@ -128,20 +128,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
-  padding: 0 clamp(8px, 1.25vw, 16px);
-  border: 1px solid #8c8c8c;
-  border-radius: 12px;
-  background: #111017;
-  color: #fff;
-  font: 500 clamp(11px, 1.1vw, 16px)/1.2 Onest, sans-serif;
   text-decoration: none;
 }
 .work-case-cta {
   cursor: pointer;
   transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
 }
-.work-case-status { color: #b0b0b0; }
+.work-case-status {
+  min-height: 32px;
+  padding: 0 clamp(8px, 1.25vw, 16px);
+  border: 1px solid #8c8c8c;
+  border-radius: 12px;
+  background: #111017;
+  color: #b0b0b0;
+  font: 500 clamp(11px, 1.1vw, 16px)/1.2 Onest, sans-serif;
+}
 .work-card > :is(.work-case-cta, .work-case-status) {
   position: absolute;
   left: calc(31 / 1280 * 100%);
@@ -228,7 +229,7 @@
 .folio-hero .folio-intro { max-width: 520px; margin: 24px 0 0; font-size: 17px; line-height: 25px; color: #b0b0b0; }
 .folio-actions, .folio-hero .folio-social { display: flex; align-items: center; gap: 12px; }
 .folio-actions { margin-top: 32px; }
-.folio-hero .folio-cv, .folio-hero .folio-cv:hover {
+.folio-hero .folio-cv, .folio-hero .folio-cv:hover, .work-case-cta {
   height: 44px;
   padding: 0 18px;
   border: 1px solid #8c8c8c;
@@ -238,6 +239,16 @@
   color: #f5f3ee;
   background: #111017;
   box-shadow: none;
+}
+.work-case-cta { font-family: Onest, Arial, sans-serif; font-weight: 400; }
+@media (max-width: 600px) {
+  .work-card > .work-case-cta {
+    bottom: 2%;
+    height: 26px;
+    padding-inline: 8px;
+    font-size: 11px;
+    line-height: 16px;
+  }
 }
 .folio-hero .folio-social img, .folio-hero .folio-social a { width: 44px; height: 44px; border-radius: 50%; }
 

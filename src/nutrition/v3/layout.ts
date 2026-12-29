@@ -223,7 +223,7 @@ export const blocks: Block[] = [
                 { box: [0, 84.0, 1200, 68], kind: "text", text: "I used visual hierarchy, color coding, and progressive disclosure to organize information, helping users understand their plan before making purchasing decisions.", tag: "p", font: [24, 34, 400], color: "#b0b0b0" }
               ] }
             ] },
-            { box: [0, 253.0, 1280, 682], kind: "meal", label: "Scrollable meal plan", bg: "#141414", radius: 24 }
+            { box: [0, 253.0, 1280, 682], kind: "meal", label: "Scrollable meal plan", bg: "#141414" }
           ] },
           { box: [0, 1961.0, 1280, 815], kind: "group", children: [
             { box: [0, 0.0, 1280, 171], kind: "group", children: [

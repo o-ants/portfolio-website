@@ -28,8 +28,25 @@ function Chapter({ index, title, lead, children }: { index: number; title: strin
   </section>
 }
 
-function Visual({ name, width, height, alt, hero = false }: { name: string; width: number; height: number; alt: string; hero?: boolean }) {
-  return <img className="rf-visual" src={assets + name} width={width} height={height} alt={alt} loading={hero ? 'eager' : 'lazy'} decoding="async" style={{ aspectRatio: width + ' / ' + height }} />
+function Visual({ name, width, height, alt }: { name: string; width: number; height: number; alt: string }) {
+  return <img className="rf-visual" src={assets + name} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+}
+
+// Bounds of the visible screen within each 2× export, excluding its old backing.
+const heroScreens = {
+  desktop: { sourceWidth: 1680, viewBox: '54 36 1572 1008', label: 'Exchange setup on desktop web' },
+  mobile: { sourceWidth: 832, viewBox: '208 97 416 886', label: 'Exchange setup on mobile web' },
+}
+
+function HeroScreen({ device }: { device: keyof typeof heroScreens }) {
+  const { sourceWidth, viewBox, label } = heroScreens[device]
+  return <figure className={'rf-hero-screen rf-hero-screen-' + device}>
+    <div className="rf-screen-bezel">
+      <svg viewBox={viewBox} role="img" aria-label={label}>
+        <image href={assets + 'hero-' + device + '.webp'} width={sourceWidth} height={1080} />
+      </svg>
+    </div>
+  </figure>
 }
 
 function Fact({ title, children }: { title: string; children: ReactNode }) {
@@ -76,8 +93,8 @@ export default function RombFinanceCase() {
           <dl className="rf-meta case-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
         </div>
         <div className="rf-device-pair">
-          <Visual name="hero-desktop.webp" width={840} height={540} alt="Exchange setup on desktop web" hero />
-          <Visual name="hero-mobile.webp" width={416} height={540} alt="Exchange setup on mobile web" hero />
+          <HeroScreen device="desktop" />
+          <HeroScreen device="mobile" />
         </div>
       </header>
 

@@ -46,7 +46,7 @@
 .rr-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #262626; padding-top: 24px; }
 .rr-meta dt { font-size: 16px; }
 .rr-meta dd { margin-top: 8px; font-size: 20px; }
-.rr-cover { width: 100%; height: auto; border-radius: 24px; display: block; }
+.rr-cover { width: 100%; height: auto; border-radius: var(--case-frame-radius); display: block; }
 .rr-results { gap: 24px; }
 .rr-metrics, .rr-principles ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .rr-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 20px; padding: 16px clamp(24px,4.4vw,64px); border: 1px solid #262626; border-radius: 24px; background: var(--rr-surface); }
@@ -75,7 +75,6 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
   .rr-page .rr-kicker, .rr-tags li, .rr-meta dt, .rr-results .rr-source { line-height: 23px; }
   .rr-meta dd { line-height: 28px; }
   .rr-metrics dd { line-height: 60px; }
-  .rr-cover { aspect-ratio: 1280 / 552; object-fit: cover; }
   .rr-page .rr-results h2 { line-height: 65px; }
   .rr-performance .rr-bar { height: 12px; margin-top: 10px; }
   .rr-page .rr-label { line-height: 23px; }
@@ -102,16 +101,17 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 .rr-models { gap: 48px; margin-top: 64px; }
 .rr-model { gap: 24px; }
 .rr-model header { gap: 16px; }
-.rr-illustration { overflow-x: auto; border-radius: 24px; }
+.rr-illustration { overflow-x: auto; border-radius: var(--case-frame-radius); }
 .rr-board { position: relative; width: 100%; min-width: 680px; container-type: inline-size; overflow: hidden; }
 .rr-board > * { position: absolute; }
 .rr-board img { display: block; }
+.rr-board img[alt]:not([alt=""]) { object-fit: contain; }
 .rr-board span { display: flex; flex-direction: column; white-space: pre-line; }
 .rr-releases figure, .rr-insight, .rr-performance { background: var(--rr-surface); border: 1px solid #262626; border-radius: 24px; }
-.rr-releases figure { padding: 24px; }
+.rr-releases figure { padding: 24px; border-radius: var(--case-frame-radius); }
 .rr-releases figcaption { display: grid; gap: 24px; }
 .rr-releases h3 { font-size: 24px; line-height: 32px; }
-.rr-releases img { display: block; margin: 24px auto 0; max-width: 100%; height: auto; }
+.rr-releases img { display: block; margin: 24px auto 0; max-width: 100%; height: auto; border-radius: var(--case-screen-radius); }
 .rr-performance, .rr-insight { padding: 32px 40px; }
 .rr-performance table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .rr-performance caption { text-align: left; font-size: 32px; font-weight: 500; }
