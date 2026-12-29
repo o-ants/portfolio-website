@@ -12,11 +12,13 @@ import eventBack from './assets/other-projects/snapshots/event-back.webp'
 import { snapshots } from './snapshots/content'
 type ProjectCard = { title: string; tags: string[]; text: string; image: string; backImage?: string }
 
-const projects: ProjectCard[] = [{title:'X5 Group — Market basket analysis',tags:['FoodTech','B2C','Web'],text:'Designed a web and mobile experience turning food habits into healthy product picks with one-tap cart sync across two retail apps',image:basket},{title:'Pyaterochka — Heavy Item Delivery',tags:['E-commerce','B2C','Delivery'],text:'Designed an end-to-end in-app delivery experience for a grocery retailer, allowing customers to shop in-store and have heavy purchases delivered to their doorstep',image:delivery, backImage:deliveryBack},{title:'Sber CIB — Banking Analytics Platform',tags:['FinTech','Web','B2B'],text:'An internal analytics platform designed to help bank analysts monitor and analyze CIB performance indicators and regulatory metrics',image:banking},{title:'X5 Group — Simple recipes',tags:['FinTech','Accessibility','Inclusive Design'],text:'An inclusive recipe website for people with disabilities, featuring easy-to-follow instructions, audio support, and adjustable difficulty levels',image:recipes},
+const projects: ProjectCard[] = [{title:'X5 Group — Market basket analysis',tags:['FoodTech','B2C','Web'],text:'Designed a web and mobile experience turning food habits into healthy product picks with one-tap cart sync across two retail apps',image:basket},{title:'Pyaterochka — Heavy Item Delivery',tags:['E-commerce','B2C','Delivery'],text:'I designed an end-to-end delivery experience for customers who shop in-store and want their heavy purchases delivered home.',image:delivery, backImage:deliveryBack},{title:'Sber CIB — Banking Analytics Platform',tags:['FinTech','Web','B2B'],text:'An internal analytics platform designed to help bank analysts monitor and analyze CIB performance indicators and regulatory metrics',image:banking},{title:'X5 Group — Simple recipes',tags:['FoodTech','Accessibility','Inclusive Design'],text:'An accessible recipe website for people with disabilities, with clear instructions and audio support.',image:recipes},
   ...(['weekly-meal-planner', 'event-calendar'] as const).map(id => ({
     title: snapshots[id].title,
     tags: snapshots[id].tags,
-    text: snapshots[id].description,
+    text: id === 'weekly-meal-planner'
+      ? 'A concept for expanding Food.ru’s weekly menu into a personalized meal planner based on users’ goals, preferences, and daily routines.'
+      : snapshots[id].description,
     image: id === 'weekly-meal-planner' ? mealCover : eventFront,
     backImage: id === 'event-calendar' ? eventBack : undefined,
   })),
@@ -43,7 +45,7 @@ export function OtherProjectCard({ index, duplicate = false }: { index: number; 
         </a>
         <ul>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <h3>{project.title}</h3>
-        <p>{project.text}</p>
+        <p>{project.text.replace(/\.$/, '')}</p>
       </div>
       <div className={`folio-card-visual${project.backImage ? ' is-mobile' : ''}`}>
         <div className="folio-screen"><img src={project.image} alt="" draggable="false" /></div>
