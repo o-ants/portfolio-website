@@ -68,7 +68,7 @@ export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
             {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="snapshot-live-project"><span>Live project</span><ProjectArrow /></a>}
           </div>
           <ul className="snapshot-tags" aria-label="Project tags">
-            {project.tags.map(([label, width]) => <li key={label} style={{ width }}>{label}</li>)}
+            {project.tags.map(label => <li key={label}>{label}</li>)}
           </ul>
           <div className="snapshot-intro">
             <p className="snapshot-company">{project.company}</p>

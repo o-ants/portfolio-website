@@ -52,11 +52,11 @@
 }
 
 .snapshot-tags li {
-  height: 26px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  line-height: 1.01;
+  flex: none;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
   color: #a0a0a0;
   background: #1c1c1c;
   border: 1px solid #2e2e2e;
