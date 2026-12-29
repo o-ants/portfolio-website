@@ -529,7 +529,10 @@
   }
 }
 @media (max-width: 760px) {
-  .folio-hero h1 { font-size: clamp(33px, 9.5vw, 42px); }
+  .folio-hero h1 {
+    font-size: clamp(32px, 3.34vw, 48px);
+    text-wrap: wrap;
+  }
   .folio-hero-break { display: none; }
 }
 
