@@ -166,7 +166,7 @@
 }
 
 @media (max-width: 600px) {
-  .snapshot-related-cards { grid-template-columns: 1fr; }
+  .snapshot-related-cards { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
 }
 
 /* Shared outlined case navigation buttons. */
