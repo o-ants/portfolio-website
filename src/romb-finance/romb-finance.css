@@ -39,7 +39,7 @@
 .rf-meta dd { margin-top: 8px; font-size: 20px; line-height: 28px; }
 .rf-device-pair { display: grid; grid-template-columns: minmax(0, 840fr) minmax(0, 416fr); align-items: start; gap: 24px; }
 .rf-visual { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--case-screen-radius); }
-.rf-hero-screen {
+.rf-hero-screen, .rf-concept-preview {
   display: grid;
   place-items: center;
   background: #121212;
@@ -120,6 +120,11 @@
 .rf-research-takeaway p { margin-top: 12px; color: #fff; font-size: 32px; line-height: 45px; }
 .rf-research-takeaway .rf-label { display: block; line-height: 22px; }
 
+.rf-concept-preview {
+  aspect-ratio: 628 / 416;
+  border-radius: var(--case-frame-radius);
+}
+.rf-concept-highlight { box-shadow: inset 0 0 0 1px var(--rf-accent); }
 .rf-concepts figcaption { display: grid; gap: 10px; padding-top: 10px; }
 .rf-concepts h3 { font-size: 22px; line-height: 30px; }
 .rf-concepts p { font-size: 17px; line-height: 23px; }

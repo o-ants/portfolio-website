@@ -38,15 +38,26 @@ const heroScreens = {
   mobile: { sourceWidth: 832, viewBox: '208 97 416 886', label: 'Exchange setup on mobile web' },
 }
 
+function ScreenBezel({ name, sourceWidth, sourceHeight, viewBox, label }: {
+  name: string; sourceWidth: number; sourceHeight: number; viewBox: string; label: string
+}) {
+  return <div className="rf-screen-bezel">
+    <svg viewBox={viewBox} role="img" aria-label={label}>
+      <image href={assets + name} width={sourceWidth} height={sourceHeight} />
+    </svg>
+  </div>
+}
+
 function HeroScreen({ device }: { device: keyof typeof heroScreens }) {
-  const { sourceWidth, viewBox, label } = heroScreens[device]
   return <figure className={'rf-hero-screen rf-hero-screen-' + device}>
-    <div className="rf-screen-bezel">
-      <svg viewBox={viewBox} role="img" aria-label={label}>
-        <image href={assets + 'hero-' + device + '.webp'} width={sourceWidth} height={1080} />
-      </svg>
-    </div>
+    <ScreenBezel name={'hero-' + device + '.webp'} sourceHeight={1080} {...heroScreens[device]} />
   </figure>
+}
+
+function ConceptScreen({ name, label, highlighted = false }: { name: string; label: string; highlighted?: boolean }) {
+  return <div className={'rf-concept-preview' + (highlighted ? ' rf-concept-highlight' : '')}>
+    <ScreenBezel name={name} sourceWidth={1256} sourceHeight={832} viewBox="54 54 1148 732" label={label} />
+  </div>
 }
 
 function Fact({ title, children }: { title: string; children: ReactNode }) {
@@ -141,10 +152,10 @@ export default function RombFinanceCase() {
 
       <Chapter index={3} title={'Exploring alternative\nexchange flows'} lead={<p>{exploration[2]}</p>}>
         <div className="rf-grid rf-grid-two rf-concepts">
-          <figure><Visual name="concept-steps.webp" width={628} height={416} alt="Original step-by-step exchange interface" />
+          <figure><ConceptScreen name="concept-steps.webp" label="Original step-by-step exchange interface" highlighted />
             <figcaption><h3>{exploration[3]}</h3><p>{exploration[4]}</p><span className="rf-label">{exploration[5]}</span></figcaption>
           </figure>
-          <figure><Visual name="concept-compact.webp" width={628} height={416} alt="Original compact exchange interface" />
+          <figure><ConceptScreen name="concept-compact.webp" label="Original compact exchange interface" />
             <figcaption><h3>{exploration[6]}</h3><p>{exploration[7]}</p></figcaption>
           </figure>
         </div>
