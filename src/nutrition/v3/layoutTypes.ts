@@ -8,6 +8,5 @@ export type Node = {
   | { kind: 'image'; src: string; label: string }
   | { kind: 'meal'; label: string; bg: string }
   | { kind: 'onboarding'; deviceBox: Box; detailsBox: Box; intro: Node }
-  | { kind: 'back' }
 )
 export type Block = { id: string; kind: 'hero' | 'results' | 'chapter'; gap: number; height: number; nodes: Node[] }

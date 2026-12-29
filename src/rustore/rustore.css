@@ -1,4 +1,6 @@
 .ru-case {
+  --case-nav-inset: var(--ru-inset);
+  --case-nav-accent: var(--ru-accent);
   --ru-accent: #7cc4fa;
   --ru-surface: #121212;
   --ru-border: #262626;
@@ -26,30 +28,15 @@
 .ru-hero, .ru-hero-copy, .ru-heading, .ru-lead, .ru-chapter, .ru-group, .ru-facts { display: grid; }
 .ru-hero { gap: 48px; }
 .ru-hero-copy { gap: 32px; }
-.ru-back {
-  display: inline-flex; align-items: center; gap: 12px; justify-self: start;
-  min-height: 50px; padding: 10px 24px; line-height: 28px; border: 1px solid #737374;
-  border-radius: 16px; background: #ffffff12; font-size: 16px;
-}
 .ru-tags { display: flex; flex-wrap: wrap; gap: 12px; }
 .ru-tags li { font-size: 16px; line-height: 23px; padding: 8px; border: 1px solid var(--ru-border); border-radius: 24px; background: var(--ru-surface); }
 .ru-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ru-border); padding-top: 24px; }
 .ru-meta dt { font-size: 16px; line-height: 23px; }
 .ru-meta dd { margin-top: 8px; font-size: 20px; line-height: 28px; }
 .ru-cover { display: block; width: 100%; height: auto; border-radius: var(--case-frame-radius); }
-.ru-case .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--ru-inset); pointer-events: none; }
-.ru-case .rr-menu { pointer-events: auto; width: min(286px, 55%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; }
-.ru-case .rr-menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 16px; text-align: left; font: 400 16px/24px Onest, Arial, sans-serif; }
-.ru-case .rr-menu nav { display: grid; gap: 4px; padding: 0 12px 12px; font-size: 16px; line-height: 24px; }
-.ru-case .rr-menu nav[hidden] { display: none; }
-.ru-case .rr-menu a { padding: 6px; border-radius: 4px; }
-.ru-case .rr-menu a:hover { background: #242424; }
-.ru-case .rr-menu a[aria-current] { color: var(--ru-accent); }
-.ru-case .rr-menu-chevron { width: 9px; height: 9px; flex-shrink: 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
-.ru-case [aria-expanded="true"] .rr-menu-chevron { transform: translateY(2px) rotate(225deg); }
 .ru-case :is(a, button):focus-visible { outline: 2px solid var(--ru-accent); outline-offset: 3px; }
 
-.ru-chapter { margin-top: 112px; gap: 32px; scroll-margin-top: 80px; }
+.ru-chapter { margin-top: 112px; gap: 32px; }
 .ru-chapter:focus { outline: none; }
 .ru-heading, .ru-group, .ru-facts { gap: 24px; }
 .ru-columns { display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 592fr); gap: 48px; align-items: start; }
@@ -120,6 +107,5 @@
   .ru-chapter { margin-top: 72px; }
   .ru-columns, .ru-problems, .ru-fact, .ru-decisions, .ru-comparison { grid-template-columns: 1fr; gap: 24px; }
   .ru-meta { display: grid; grid-template-columns: 1fr 1fr; }
-  .ru-back, .ru-case .rr-menu button { font-size: 13px; padding: 8px; }
   .ru-footer .folio-contact { flex-wrap: wrap; gap: 16px; }
 }

@@ -1,6 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
-import { CaseBackLink } from '../CaseBackLink'
 import { CaseFlow } from '../CaseFlow'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
@@ -79,13 +78,30 @@ function JourneyStep({ title, description, file, height }: { title: string; desc
 function ThemeComparison({ device, width }: { device: 'desktop' | 'mobile'; width: number }) {
   const [split, setSplit] = useState(50)
   return <figure className="rf-theme">
-    <div className="rf-theme-screen" style={{ '--rf-split': split + '%' } as CSSProperties}>
+    <div className={`rf-theme-screen rf-theme-screen--${device}`} style={{ '--rf-split': split + '%' } as CSSProperties}>
       <Visual name={device + '-light.webp'} width={width} height={670.64} alt={device + ' exchange screen in light mode'} />
+      {device === 'mobile' && (
+        <svg className="rf-theme-light-chrome" viewBox="171 143 490 1055" aria-hidden="true">
+          {/* Reposition the original browser controls without shifting the app below. */}
+          <rect x="638" y="143" width="23" height="104" fill="#fff" />
+          <rect x="500" y="147" width="161" height="30" fill="#fff" />
+          <svg x="519" y="147" width="138" height="30" viewBox="500 147 138 30">
+            <image href={assets + 'mobile-light.webp'} width="832" height="1342" />
+          </svg>
+          <rect x="548" y="188" width="113" height="59" fill="#fff" />
+          <svg x="567" y="188" width="93" height="59" viewBox="548 188 93 59">
+            <image href={assets + 'mobile-light.webp'} width="832" height="1342" />
+          </svg>
+          <rect x="639" y="247" width="22" height="3" fill="#e6e7ea" />
+        </svg>
+      )}
       <div className="rf-theme-dark"><Visual name={device + '-dark.webp'} width={width} height={670.64} alt={device + ' exchange screen in dark mode'} /></div>
-      <div className="rf-theme-divider" aria-hidden="true" />
-      <span className="rf-theme-handle" aria-hidden="true">‹ ›</span>
-      <input type="range" min="0" max="100" value={split} onChange={event => setSplit(event.currentTarget.valueAsNumber)}
-        aria-label={'Compare light and dark mode on ' + device} aria-valuetext={split + '% light, ' + (100 - split) + '% dark'} />
+      <div className="rf-theme-controls">
+        <div className="rf-theme-divider" aria-hidden="true" />
+        <span className="rf-theme-handle" aria-hidden="true">‹ ›</span>
+        <input type="range" min="0" max="100" value={split} onChange={event => setSplit(event.currentTarget.valueAsNumber)}
+          aria-label={'Compare light and dark mode on ' + device} aria-valuetext={split + '% light, ' + (100 - split) + '% dark'} />
+      </div>
     </div>
     <figcaption><span>Light</span><span>Dark</span></figcaption>
   </figure>
@@ -97,7 +113,6 @@ export default function RombFinanceCase() {
       <ChapterMenu items={chapters} menuId="rf-contents" />
       <header className="rf-hero">
         <div className="rf-inset rf-hero-copy">
-          <CaseBackLink className="rf-back" />
           <p className="rf-label">{hero[0]}</p>
           <ul className="rf-tags case-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>

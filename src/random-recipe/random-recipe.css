@@ -1,4 +1,6 @@
 .rr-page {
+  --case-nav-inset: var(--rr-inset);
+  --case-nav-accent: var(--rr-yellow);
   --rr-yellow: #ffed90;
   --rr-surface: #121212;
   --rr-secondary: #b0b0b0;
@@ -30,40 +32,6 @@
 .rr-facts, .rr-chapter, .rr-next, .rr-next li { display: grid; }
 .rr-hero-copy { gap: 32px; }
 .rr-hero { display: grid; gap: 48px; }
-.rr-back, .rr-menu button { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; }
-.rr-back { justify-self: start; min-height: 50px; border: 1px solid #737374; border-radius: 16px; padding: 10px 24px; background: #ffffff12; }
-.rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--rr-inset); pointer-events: none; }
-.rr-page.case-responsive .rr-menu-anchor--paired {
-  position: sticky;
-  top: 48px;
-  height: 50px;
-  margin-bottom: 32px;
-  padding-inline: var(--rr-inset);
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-.rr-menu-anchor--paired > .rr-back { pointer-events: auto; }
-.rr-page.case-responsive .rr-menu-anchor--paired .rr-menu { border-radius: 999px; }
-.rr-page.case-responsive .rr-menu-anchor--paired .rr-menu:has(> button[aria-expanded="true"]) { border-radius: 24px; }
-@media (min-width: 721px) {
-  .rr-menu-anchor--paired .rr-menu > button { min-height: 48px; }
-}
-@media (max-width: 720px) {
-  .rr-page.case-responsive .rr-menu-anchor--paired { height: 32px; }
-  .rr-page.case-responsive .rr-menu-anchor--paired .rr-menu > button { border-radius: 999px; }
-  .rr-page.case-responsive .rr-menu-anchor--paired .rr-menu nav { border-radius: 24px; }
-}
-@media (max-width: 680px) {
-  .rr-page.case-responsive .rr-menu-anchor--paired { top: 24px; margin-bottom: 22px; }
-}
-.rr-menu { pointer-events: auto; width: min(286px, 54%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; color: #fafafa; }
-.rr-menu button { width: 100%; padding: 11px 16px; justify-content: space-between; text-align: left; }
-.rr-menu nav { display: grid; gap: 4px; padding: 0 12px 12px; font-size: 16px; }
-.rr-menu nav[hidden] { display: none; }
-.rr-menu a { padding: 6px; border-radius: 4px; }
-.rr-menu a:hover { background: #242424; }
-.rr-menu a[aria-current] { color: var(--rr-yellow); }
 .rr-page a:focus-visible, .rr-page button:focus-visible, .rr-illustration:focus-visible { outline: 2px solid var(--rr-yellow); outline-offset: 3px; }
 .rr-tags { display: flex; flex-wrap: wrap; gap: 12px; }
 .rr-tags li { font-size: 16px; padding: 8px; border-radius: 24px; border: 1px solid #262626; background: var(--rr-surface); }
@@ -76,7 +44,7 @@
 .rr-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 20px; padding: 16px clamp(24px,4.4vw,64px); border: 1px solid #262626; border-radius: 24px; background: var(--rr-surface); }
 .rr-metrics dd { color: var(--rr-yellow); font-size: 48px; line-height: 1.08; white-space: nowrap; }
 .rr-page .rr-source { font-size: 16px; }
-.rr-chapter { gap: 48px; margin-top: 112px; scroll-margin-top: 24px; }
+.rr-chapter { gap: 48px; margin-top: 112px; }
 .rr-chapter:focus { outline: none; }
 .rr-introduction { display: grid; gap: 24px; }
 .rr-columns { display: grid; grid-template-columns: 1.07fr 1fr; gap: 48px; }
@@ -86,10 +54,6 @@
 .rr-fact { display: grid; grid-template-columns: minmax(160px,256px) 1fr; gap: 48px; }
 #project-overview { gap: 56px; }
 .rr-fact { padding-bottom: 24px; }
-html:has(.rr-page) { scroll-padding-top: 80px; }
-@media (max-width: 680px) {
-  html:has(.rr-page) { scroll-padding-top: 48px; }
-}
 #project-scope { gap: 32px; }
 #project-scope .rr-facts { gap: 40px; }
 #project-scope .rr-problems, #project-scope .rr-facts { margin-bottom: 8px; }
@@ -174,9 +138,6 @@ html:has(.rr-page) { scroll-padding-top: 80px; }
 }
 @media (max-width: 680px) {
   .rr-page { padding-top: 24px; --rr-inset: 0px; font-size: 18px; }
-  .rr-menu { width: min(210px,55%); }
-  .rr-menu button, .rr-back { font-size: 13px; padding: 10px; min-height: 42px; }
-  .rr-back { gap: 6px; }
   .rr-page :is(h1,h2,.rr-display) { font-size: 36px; }
   .rr-page h3, .rr-model h4 { font-size: 25px; }
   .rr-hero-copy { gap: 22px; }
@@ -202,8 +163,6 @@ html:has(.rr-page) { scroll-padding-top: 80px; }
   html:has(.rr-page) { scroll-behavior: auto; }
 }
 
-.rr-menu-chevron { width: 9px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
-.rr-menu [aria-expanded="true"] .rr-menu-chevron { transform: translateY(2px) rotate(225deg); }
 @media (max-width:680px) { .rr-page .rr-hero h1 { line-height: 1.16; } }
 
 /* Optical sizes calibrated against the V3-En glyphs at 54 px and 40 px. */

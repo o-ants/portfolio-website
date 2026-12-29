@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
-import { CaseBackLink } from '../CaseBackLink'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from './ChapterMenu'
 import { chapters } from './content'
@@ -33,7 +32,7 @@ function Callout({ title, children }: { title: string; children: ReactNode }) {
 export default function RandomRecipeCase() {
   return <main className="rr-page case-responsive" id="main">
     <article className="rr-article">
-      <ChapterMenu leading={<CaseBackLink className="rr-back" />} />
+      <ChapterMenu />
       <header className="rr-hero">
         <div className="rr-inset rr-hero-copy">
           <p className="rr-kicker">Food.ru / Random Recipe</p>

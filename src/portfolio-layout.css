@@ -104,10 +104,10 @@
 .folio-header nav a,.folio-header nav a:first-child{padding:8px 16px;border:1px solid transparent;border-radius:24px;background:transparent;line-height:22px;transition:background .2s,border-color .2s,color .2s}
 .folio-header nav a[aria-current="location"]{background:rgb(254 240 168 / 10%);border-color:#737374}
 .folio-cv{opacity:1;cursor:default}
-.folio-cv,.folio-social a,.folio-view-all,.rr-page .rr-back,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.folio-cv,.folio-social a,.folio-view-all,.case-chapter-bar .case-back-link,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
 .folio-card-arrow{transition:background .2s,border-color .2s,color .2s,translate .2s}
 .folio-small-card{transition:border-color .2s,box-shadow .2s}
-.folio-header a:focus-visible,.folio-cv:focus-visible,.folio-social a:focus-visible,.folio-view-all:focus-visible,.rr-page .rr-back:focus-visible,.folio-contact button:focus-visible,.folio-job button:focus-visible,.work-open:focus-visible,.work-detail-nav button:focus-visible{outline:2px solid #ddcaff;outline-offset:4px}
+.folio-header a:focus-visible,.folio-cv:focus-visible,.folio-social a:focus-visible,.folio-view-all:focus-visible,.case-chapter-bar .case-back-link:focus-visible,.folio-contact button:focus-visible,.folio-job button:focus-visible,.work-open:focus-visible,.work-detail-nav button:focus-visible{outline:2px solid #ddcaff;outline-offset:4px}
 @media(hover:hover){
  .folio-header nav a:hover{background:#ffffff14;border-color:#737374}
  .folio-header>a:hover,.folio-contact button:hover,.folio-view-all:hover{color:#ddcaff}
@@ -117,7 +117,7 @@
  .folio-small-card:hover{border-color:#ffffff60;box-shadow:0 0 20px #ffffff08}
 }
 @media(max-width:760px){.folio-header nav{gap:4px}.folio-header nav a,.folio-header nav a:first-child{padding:8px 10px}}
-@media(prefers-reduced-motion:reduce){.folio-header nav a,.folio-cv,.folio-social a,.folio-view-all,.rr-page .rr-back,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button,.folio-card-arrow,.folio-small-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.folio-header nav a,.folio-cv,.folio-social a,.folio-view-all,.case-chapter-bar .case-back-link,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button,.folio-card-arrow,.folio-small-card{transition:none}}
 
 /* Light glass hover: bright rim, broad specular light, and inset depth. */
 .folio-header nav a,.folio-cv,.folio-view-all,.work-open,.work-detail-nav button{background-position:50% 50%;transition:background .22s,border-color .22s,box-shadow .22s,color .22s}
@@ -547,7 +547,7 @@
   font-size: 16px;
   line-height: 22px;
 }
-.portfolio-home .folio-view-all, .rr-page.case-responsive .rr-back {
+.portfolio-home .folio-view-all, .case-chapter-bar :is(.case-back-link, .case-chapter-trigger) {
   border: 1px solid #8c8c8c;
   border-radius: 999px;
   background: #111017;
@@ -640,7 +640,7 @@
     .work-detail-nav button, .snapshot-web button, .snapshot-navigation a,
     .case-back-link, .na-back, .nutrition-back, .nutrition-live, .ru-intro > .ru-pill, .case-navigation a):hover,
   .folio-header nav a[aria-current="location"]:hover,
-  .rr-page.case-responsive .rr-back:hover,
+  .case-chapter-bar :is(.case-back-link, .case-chapter-trigger):hover,
   .folio-job button .folio-chevron:hover,
   .folio-small-card:hover .folio-card-arrow > span {
     color: #f5f0ff;

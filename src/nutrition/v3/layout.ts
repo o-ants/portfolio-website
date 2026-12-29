@@ -6,7 +6,6 @@ export const blocks: Block[] = [
     { box: [0, 0, 1280, 1151.14], kind: "group", children: [
       { box: [0, 0, 1280, 550], kind: "group", children: [
         { box: [40, 0, 1200, 550], kind: "group", children: [
-          { box: [0, 0, 1200, 50], kind: "back" },
           { box: [0, 82, 248, 23], kind: "text", text: "Perekrestok / Nutrition Assistant", tag: "p", font: [16, 23, 500], color: "#b8e6c8" },
           { box: [0, 137, 387, 41], kind: "group", mobileLayout: "tags", children: [
             { box: [0, 0, 106, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [

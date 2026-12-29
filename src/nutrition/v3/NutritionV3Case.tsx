@@ -1,6 +1,5 @@
 import { useEffect, type CSSProperties } from 'react'
 import { CaseNavigation } from '../../CaseNavigation'
-import { CaseBackLink } from '../../CaseBackLink'
 import { CaseFlow } from '../../CaseFlow'
 import { PortfolioFooter } from '../../PortfolioSections'
 import { ChapterMenu } from '../../random-recipe/ChapterMenu'
@@ -56,9 +55,6 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
   const width = layer.box[2]
   switch (layer.kind) {
     case 'text': return <TextLayer layer={layer} style={placement} />
-    case 'back': return <div className="nv-slot" style={placement}>
-      <CaseBackLink className="nv-back" />
-    </div>
     case 'image': {
       const isDiagram = layer.src.endsWith('.svg')
       // The mobile layout used the 1.5× export width as its display cap.

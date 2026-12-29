@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
-import { CaseBackLink } from '../CaseBackLink'
 import { CaseFlow } from '../CaseFlow'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
@@ -65,7 +64,6 @@ export default function RuStoreCase() {
       <ChapterMenu items={chapters} menuId="ru-contents" />
       <header className="ru-hero">
         <div className="ru-inset ru-hero-copy">
-          <CaseBackLink className="ru-back" />
           <p className="ru-label">{hero[0]}</p>
           <ul className="ru-tags case-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>
