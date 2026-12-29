@@ -469,7 +469,7 @@
     padding-inline: var(--page-gutter);
     scroll-padding-inline: var(--page-gutter);
     scroll-snap-type: x mandatory;
-    align-items: stretch;
+    align-items: flex-start;
   }
   .folio-rail .folio-small-card {
     flex-basis: 100%;
@@ -500,7 +500,7 @@
     aspect-ratio: 100 / 47;
     height: auto;
     max-height: 280px;
-    margin: auto 20px 0;
+    margin: 0 20px;
     overflow: visible;
   }
   .folio-card-visual .folio-screen {
@@ -582,8 +582,6 @@
     grid-template-columns: 1fr;
     gap: 20px;
     padding-inline: 0;
-    grid-auto-rows: 1fr;
-    align-items: stretch;
   }
   .folio-rail.is-grid .folio-small-card { height: auto; }
 }

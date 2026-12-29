@@ -175,10 +175,11 @@
   .snapshot-related .folio-card-visual,
   .snapshot-related .folio-card-visual.is-mobile { height: auto; }
   .snapshot-related .folio-card-arrow > span { right: 20px; top: 24px; width: 28px; height: 28px; }
+  .snapshot-related-cards { align-items: start; }
 }
 
 @media (max-width: 600px) {
-  .snapshot-related-cards { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
+  .snapshot-related-cards { grid-template-columns: 1fr; }
 }
 
 /* Shared outlined case navigation buttons. */
