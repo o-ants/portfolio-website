@@ -1,10 +1,110 @@
+main.case-responsive {
+  --case-frame-radius: 32px;
+  --case-nav-top: 48px;
+  --case-nav-height: 50px;
+  --case-screen-radius: 24px;
+  --case-detail-screen-radius: 16px;
+}
+
 main.case-responsive .case-tags > :is(li, .nv-surface) { border-radius: 16px; }
+main.case-responsive .case-tags > li { padding-inline: 16px; }
+@media (721px <= width < 1400px) {
+  main.nv-case.case-responsive .case-tags > .nv-surface { padding-inline: 16px; }
+}
 main.nv-case.case-responsive { overflow-x: clip; }
 main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { display: none; }
 
+.case-chapter-bar {
+  position: sticky;
+  top: var(--case-nav-top);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  height: var(--case-nav-height);
+  margin-bottom: 32px;
+  padding-inline: var(--case-nav-inset, 0px);
+  pointer-events: none;
+  font: 400 16px/24px Onest, Arial, sans-serif;
+}
+.case-chapter-bar > * { pointer-events: auto; }
+.case-chapter-bar .case-back-link,
+.case-chapter-trigger {
+  display: inline-flex;
+  align-items: center;
+  height: var(--case-nav-height);
+  gap: 12px;
+  padding-inline: 24px;
+  white-space: nowrap;
+}
+.case-chapter-menu { position: relative; width: min(286px, 55%); min-width: 0; }
+.case-chapter-trigger {
+  width: 100%;
+  justify-content: space-between;
+  padding-inline: 16px;
+  font: inherit;
+  text-align: left;
+}
+.case-chapter-trigger .case-menu-label { overflow: hidden; text-overflow: ellipsis; }
+.case-chapter-chevron {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.case-chapter-trigger[aria-expanded="true"] .case-chapter-chevron { transform: translateY(2px) rotate(225deg); }
+.case-chapter-menu nav {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-height: min(65vh, calc(100dvh - var(--case-nav-top) - var(--case-nav-height) - 16px));
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #373737;
+  border-radius: 24px;
+  color: #fafafa;
+  background: #111;
+}
+.case-chapter-menu nav[hidden] { display: none; }
+.case-chapter-menu nav a { padding: 6px 8px; border-radius: 8px; }
+.case-chapter-menu nav a:hover { background: #242424; }
+.case-chapter-menu nav a[aria-current] { color: var(--case-nav-accent); }
+main.case-responsive :is(.rr-chapter, .ru-chapter, .rf-chapter, .nv-block) {
+  scroll-margin-top: calc(var(--case-nav-top) + var(--case-nav-height) + 6px);
+}
+html:has(.case-chapter-bar) { scroll-padding-top: 0; }
+
+.nv-case .case-chapter-bar { margin-bottom: 16px; }
+@media (min-width: 1400px) {
+  /* The desktop hero already reserves the toolbar row in its Figma grid. */
+  .nv-case .case-chapter-bar { margin-bottom: calc(-1 * var(--case-nav-height)); }
+}
+
+@media (max-width: 720px) {
+  main.case-responsive { --case-nav-height: 32px; }
+  .case-chapter-bar { font-size: 12px; line-height: 1; }
+  .case-chapter-bar .case-back-link,
+  .case-chapter-trigger { gap: 6px; padding-inline: 8px; }
+  .case-chapter-bar .case-back-link svg { width: 16px; height: 16px; }
+  .case-chapter-menu { width: min(200px, 60%); }
+  .case-chapter-menu nav { width: min(230px, calc(100vw - 40px)); font-size: 13px; line-height: 1.35; }
+}
+@media (max-width: 680px) {
+  main.case-responsive { --case-nav-top: 24px; }
+  .case-chapter-bar { margin-bottom: 22px; }
+}
+@media (681px <= width <= 720px) {
+  main.rf-page.case-responsive { --case-nav-top: 24px; }
+}
+
 @media (max-width: 720px) {
   main.case-responsive {
-    --case-back-space: 138px;
     font-size: 16px;
     line-height: 1.45;
   }
@@ -34,83 +134,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
   }
   main.case-responsive .folio-contact { row-gap: 12px; }
   main.case-responsive .folio-footer > small { overflow-wrap: anywhere; }
-  main.case-responsive .case-back-link {
-    display: inline-flex;
-    width: max-content;
-    min-height: 32px;
-    height: 32px;
-    padding: 0 8px;
-    gap: 6px;
-    border-radius: 12px;
-    align-items: center;
-    font-size: 12px;
-    line-height: 1;
-    white-space: nowrap;
-  }
-  main.case-responsive .case-back-link svg { width: 16px; height: 16px; }
-
-  main.case-responsive .rr-menu-anchor {
-    position: relative;
-    top: auto;
-    padding-right: 0;
-  }
-  main.case-responsive .rr-menu {
-    position: relative;
-    width: min(200px, calc(100% - var(--case-back-space)));
-    background: transparent;
-    border: 0;
-  }
-  main.case-responsive .rr-menu > button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: 32px;
-    min-height: 32px;
-    padding: 0 8px;
-    gap: 6px;
-    background: #111;
-    border: 1px solid #373737;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1;
-  }
-  main.case-responsive .case-menu-label { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  main.case-responsive .rr-menu > button .rr-menu-chevron {
-    display: grid;
-    place-items: center;
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
-    border: 0;
-    transform: none;
-  }
-  .case-responsive .rr-menu-chevron::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border: solid currentColor;
-    border-width: 0 1.5px 1.5px 0;
-    transform: translateY(-2px) rotate(45deg);
-  }
-  .case-responsive [aria-expanded="true"] .rr-menu-chevron::before {
-    transform: translateY(2px) rotate(225deg);
-  }
-  main.case-responsive .rr-menu nav {
-    position: absolute;
-    top: 36px;
-    right: 0;
-    width: min(230px, calc(100vw - 40px));
-    max-height: 65vh;
-    overflow-y: auto;
-    background: #111;
-    border: 1px solid #373737;
-    border-radius: 12px;
-    padding: 6px;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-
   main.case-responsive .case-tags {
     display: flex;
     flex-wrap: wrap;
@@ -121,7 +144,7 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-    padding: 3px 8px;
+    padding: 3px 12px;
     line-height: 16px;
     font-size: 12px;
   }
@@ -163,7 +186,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
   .nv-case.case-responsive .nv-text:is(h4, h5, h6) { font-size: min(18px, var(--nv-size)); line-height: 1.3; }
   .nv-case.case-responsive h1.nv-serif { font-size: min(32px, 8.3vw); line-height: 1.16; }
   .nv-case.case-responsive .nv-tag-text { font-size: 12px; line-height: 16px; }
-  .nv-case.case-responsive .case-tags > .nv-surface { padding: 3px 8px; }
   .nv-case.case-responsive .case-meta dt { font-size: 12px; }
   .nv-case.case-responsive .case-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 86%; margin-inline: auto; gap: 7px; }
   .nv-case.case-responsive .case-metrics > .nv-surface { gap: 3px; padding: 10px 7px; border-radius: 20px; }
@@ -192,7 +214,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
     height: auto;
     max-height: min(52svh, 390px);
     border-width: 5px;
-    border-radius: 18px;
   }
   .nv-case.case-responsive .nv-onboarding-panel { padding-bottom: 24px; }
   .nv-case.case-responsive .nv-meal-label,
@@ -243,8 +264,7 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 }
 
 @media (max-width: 370px) {
-  main.case-responsive { --case-back-space: 44px; }
-  main.case-responsive .case-back-link { width: 32px; padding: 0; justify-content: center; }
+  main.case-responsive .case-chapter-bar .case-back-link { width: 32px; padding: 0; justify-content: center; }
   main.case-responsive .case-back-label { display: none; }
 }
 
@@ -295,11 +315,11 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 }
 
 @media (max-width: 720px) {
-  .rr-page.case-responsive .rr-illustration { overflow: visible; border-radius: 16px; }
-  .rr-mobile-illustration { gap: 12px; padding: 14px; background: #141414; }
+  .rr-page.case-responsive .rr-illustration { overflow: visible; }
+  .rr-mobile-illustration { gap: 12px; padding: 14px; background: #141414; border-radius: var(--case-frame-radius); }
   .rr-mobile-illustration > div {
     display: grid; align-content: start; gap: 7px; padding: 12px;
-    background: #1c1c1c; border-radius: 12px;
+    background: #1c1c1c; border-radius: var(--case-screen-radius);
   }
   .rr-mobile-illustration img { width: auto; max-width: 100%; height: auto; justify-self: center; }
   .rr-mobile-illustration p { white-space: pre-line; }

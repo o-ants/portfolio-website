@@ -10,7 +10,7 @@
   margin-inline: auto;
   padding-block: 80px 36px;
   color: var(--na-text);
-  font: 400 20px/28px "Suisse Int'l", Arial, sans-serif;
+  font: 400 20px/28px Onest, Arial, sans-serif;
   background: #050505;
 }
 .na-main { display: grid; gap: 96px; }

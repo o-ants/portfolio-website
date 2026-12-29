@@ -5,7 +5,7 @@
   --nutrition-surface: #131313;
   --nutrition-rule: #ffffff28;
   color: var(--nutrition-text);
-  font-family: "Suisse Int'l", Arial, sans-serif;
+  font-family: Onest, Arial, sans-serif;
 }
 
 .nutrition-case :is(h1, h2, .nutrition-decision h3, .nutrition-insight, .nutrition-scores dt) {

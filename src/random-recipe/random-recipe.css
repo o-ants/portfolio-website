@@ -1,11 +1,6 @@
-@font-face {
-  font-family: Onest;
-  src: url('./onest-latin.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .rr-page {
+  --case-nav-inset: var(--rr-inset);
+  --case-nav-accent: var(--rr-yellow);
   --rr-yellow: #ffed90;
   --rr-surface: #121212;
   --rr-secondary: #b0b0b0;
@@ -37,29 +32,19 @@
 .rr-facts, .rr-chapter, .rr-next, .rr-next li { display: grid; }
 .rr-hero-copy { gap: 32px; }
 .rr-hero { display: grid; gap: 48px; }
-.rr-back, .rr-menu button { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; }
-.rr-back { justify-self: start; min-height: 50px; border: 1px solid #737374; border-radius: 16px; padding: 10px 24px; background: #ffffff12; }
-.rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--rr-inset); pointer-events: none; }
-.rr-menu { pointer-events: auto; width: min(286px, 54%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; color: #fafafa; }
-.rr-menu button { width: 100%; padding: 11px 16px; justify-content: space-between; text-align: left; }
-.rr-menu nav { display: grid; gap: 4px; padding: 0 12px 12px; font-size: 16px; }
-.rr-menu nav[hidden] { display: none; }
-.rr-menu a { padding: 6px; border-radius: 4px; }
-.rr-menu a:hover { background: #242424; }
-.rr-menu a[aria-current] { color: var(--rr-yellow); }
 .rr-page a:focus-visible, .rr-page button:focus-visible, .rr-illustration:focus-visible { outline: 2px solid var(--rr-yellow); outline-offset: 3px; }
 .rr-tags { display: flex; flex-wrap: wrap; gap: 12px; }
 .rr-tags li { font-size: 16px; padding: 8px; border-radius: 24px; border: 1px solid #262626; background: var(--rr-surface); }
 .rr-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #262626; padding-top: 24px; }
 .rr-meta dt { font-size: 16px; }
 .rr-meta dd { margin-top: 8px; font-size: 20px; }
-.rr-cover { width: 100%; height: auto; border-radius: 24px; display: block; }
+.rr-cover { width: 100%; height: auto; border-radius: var(--case-frame-radius); display: block; }
 .rr-results { gap: 24px; }
 .rr-metrics, .rr-principles ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .rr-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 20px; padding: 16px clamp(24px,4.4vw,64px); border: 1px solid #262626; border-radius: 24px; background: var(--rr-surface); }
 .rr-metrics dd { color: var(--rr-yellow); font-size: 48px; line-height: 1.08; white-space: nowrap; }
 .rr-page .rr-source { font-size: 16px; }
-.rr-chapter { gap: 48px; margin-top: 112px; scroll-margin-top: 24px; }
+.rr-chapter { gap: 48px; margin-top: 112px; }
 .rr-chapter:focus { outline: none; }
 .rr-introduction { display: grid; gap: 24px; }
 .rr-columns { display: grid; grid-template-columns: 1.07fr 1fr; gap: 48px; }
@@ -69,7 +54,6 @@
 .rr-fact { display: grid; grid-template-columns: minmax(160px,256px) 1fr; gap: 48px; }
 #project-overview { gap: 56px; }
 .rr-fact { padding-bottom: 24px; }
-html:has(.rr-page) { scroll-padding-top: 40px; }
 #project-scope { gap: 32px; }
 #project-scope .rr-facts { gap: 40px; }
 #project-scope .rr-problems, #project-scope .rr-facts { margin-bottom: 8px; }
@@ -82,7 +66,6 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
   .rr-page .rr-kicker, .rr-tags li, .rr-meta dt, .rr-results .rr-source { line-height: 23px; }
   .rr-meta dd { line-height: 28px; }
   .rr-metrics dd { line-height: 60px; }
-  .rr-cover { aspect-ratio: 1280 / 552; object-fit: cover; }
   .rr-page .rr-results h2 { line-height: 65px; }
   .rr-performance .rr-bar { height: 12px; margin-top: 10px; }
   .rr-page .rr-label { line-height: 23px; }
@@ -109,16 +92,17 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 .rr-models { gap: 48px; margin-top: 64px; }
 .rr-model { gap: 24px; }
 .rr-model header { gap: 16px; }
-.rr-illustration { overflow-x: auto; border-radius: 24px; }
+.rr-illustration { overflow-x: auto; border-radius: var(--case-frame-radius); }
 .rr-board { position: relative; width: 100%; min-width: 680px; container-type: inline-size; overflow: hidden; }
 .rr-board > * { position: absolute; }
 .rr-board img { display: block; }
+.rr-board img[alt]:not([alt=""]) { object-fit: contain; }
 .rr-board span { display: flex; flex-direction: column; white-space: pre-line; }
 .rr-releases figure, .rr-insight, .rr-performance { background: var(--rr-surface); border: 1px solid #262626; border-radius: 24px; }
-.rr-releases figure { padding: 24px; }
+.rr-releases figure { padding: 24px; border-radius: var(--case-frame-radius); }
 .rr-releases figcaption { display: grid; gap: 24px; }
 .rr-releases h3 { font-size: 24px; line-height: 32px; }
-.rr-releases img { display: block; margin: 24px auto 0; max-width: 100%; height: auto; }
+.rr-releases img { display: block; margin: 24px auto 0; max-width: 100%; height: auto; border-radius: var(--case-screen-radius); }
 .rr-performance, .rr-insight { padding: 32px 40px; }
 .rr-performance table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .rr-performance caption { text-align: left; font-size: 32px; font-weight: 500; }
@@ -154,9 +138,6 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
 }
 @media (max-width: 680px) {
   .rr-page { padding-top: 24px; --rr-inset: 0px; font-size: 18px; }
-  .rr-menu { width: min(210px,55%); }
-  .rr-menu button, .rr-back { font-size: 13px; padding: 10px; min-height: 42px; }
-  .rr-back { gap: 6px; }
   .rr-page :is(h1,h2,.rr-display) { font-size: 36px; }
   .rr-page h3, .rr-model h4 { font-size: 25px; }
   .rr-hero-copy { gap: 22px; }
@@ -182,8 +163,6 @@ html:has(.rr-page) { scroll-padding-top: 40px; }
   html:has(.rr-page) { scroll-behavior: auto; }
 }
 
-.rr-menu-chevron { width: 9px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
-.rr-menu [aria-expanded="true"] .rr-menu-chevron { transform: translateY(2px) rotate(225deg); }
 @media (max-width:680px) { .rr-page .rr-hero h1 { line-height: 1.16; } }
 
 /* Optical sizes calibrated against the V3-En glyphs at 54 px and 40 px. */

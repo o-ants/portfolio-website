@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
-import { CaseBackLink } from '../CaseBackLink'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from './ChapterMenu'
 import { chapters } from './content'
@@ -36,7 +35,6 @@ export default function RandomRecipeCase() {
       <ChapterMenu />
       <header className="rr-hero">
         <div className="rr-inset rr-hero-copy">
-          <CaseBackLink className="rr-back" />
           <p className="rr-kicker">Food.ru / Random Recipe</p>
           <ul className="rr-tags case-tags">{["FoodTech","Gamification","B2C","User Engagement"].map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>Turning recipe discovery into a game</h1><p>I designed a cross-platform recipe discovery experience for Food.ru that reached 100K+ users and increased engagement and time spent in the app</p>

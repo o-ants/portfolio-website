@@ -1,6 +1,5 @@
 import { useEffect, type CSSProperties } from 'react'
 import { CaseNavigation } from '../../CaseNavigation'
-import { CaseBackLink } from '../../CaseBackLink'
 import { CaseFlow } from '../../CaseFlow'
 import { PortfolioFooter } from '../../PortfolioSections'
 import { ChapterMenu } from '../../random-recipe/ChapterMenu'
@@ -56,14 +55,12 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
   const width = layer.box[2]
   switch (layer.kind) {
     case 'text': return <TextLayer layer={layer} style={placement} />
-    case 'back': return <div className="nv-slot" style={placement}>
-      <CaseBackLink className="nv-back" />
-    </div>
     case 'image': {
       const isDiagram = layer.src.endsWith('.svg')
       // The mobile layout used the 1.5× export width as its display cap.
       const mobileWidth = isDiagram ? undefined : { '--nv-mobile-image-width': Math.round(width * 1.5) + 'px' } as CSSProperties
-      return <div className={'nv-slot nv-visual' + (isDiagram ? ' nv-diagram' : '')} style={{ ...placement, ...mobileWidth }}>
+      const isDevice = !isDiagram && width <= 280 && layer.box[3] >= 440
+      return <div className={'nv-slot nv-visual' + (isDiagram ? ' nv-diagram' : '') + (isDevice ? ' nv-visual-device' : '')} style={{ ...placement, ...mobileWidth }}>
         <img src={assetRoot + layer.src} width={Math.round(width)} height={Math.round(layer.box[3])}
           alt={layer.label} loading={layer.src === 'hero-figma.webp' ? 'eager' : 'lazy'} decoding="async" />
         {isDiagram && <CaseFlow name={layer.src.slice(0, -4)} />}
@@ -74,7 +71,7 @@ function LayoutLayer({ layer, parentWidth }: { layer: Node; parentWidth: number 
         <LayoutLayer layer={layer.intro} parentWidth={width} />
       </Onboarding>
     </div>
-    case 'meal': return <figure className="nv-slot nv-meal" style={{ ...placement, background: layer.bg, borderRadius: layer.radius }} aria-label={layer.label}>
+    case 'meal': return <figure className="nv-slot nv-meal" style={{ ...placement, background: layer.bg }} aria-label={layer.label}>
       <figcaption className="nv-meal-intro"><h3>From meal plan to grocery cart</h3><p>A clear information hierarchy guides users from understanding their nutritional needs to exploring meals and shopping for ingredients</p></figcaption>
       <MealPlan explanations={explanations.map(([label, heading, body]) => <div key={label}>
         <span className="nv-meal-label">{label}</span><h4>{heading}</h4><p>{body}</p>

@@ -3,7 +3,7 @@
   background: #050505;
   color: #f5f5f5;
   color-scheme: dark;
-  font-family: "Suisse Int'l", Arial, sans-serif;
+  font-family: Onest, Arial, sans-serif;
   padding: 52px clamp(24px, 5.5556vw, 80px) 64px;
 }
 
@@ -51,18 +51,6 @@
   gap: 8px;
 }
 
-.snapshot-tags li {
-  height: 26px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  line-height: 1.01;
-  color: #a0a0a0;
-  background: #1c1c1c;
-  border: 1px solid #2e2e2e;
-  border-radius: 100px;
-}
-
 .snapshot-intro { display: grid; gap: 12px; }
 .snapshot-company { color: #a7a7a7; font-size: 18px; font-weight: 500; line-height: 24px; }
 
@@ -95,6 +83,18 @@
 
 .snapshot-visuals { min-width: 0; display: grid; gap: 64px; }
 .snapshot-composition { display: block; width: 100%; height: auto; border-radius: 20px; }
+
+.snapshot-screen-frame {
+  --frame-padding: clamp(8px, 1.25vw, 12px);
+  --screen-radius: 16px;
+  min-width: 0;
+  padding: var(--frame-padding);
+  border-radius: calc(var(--screen-radius) + var(--frame-padding));
+  background: #111;
+  box-shadow: inset 0 0 0 1px #343434;
+}
+
+.snapshot-screen-frame .snapshot-composition { border-radius: var(--screen-radius); }
 
 .snapshot-web {
   min-width: 0;
@@ -171,12 +171,15 @@
   .snapshot-overview { grid-template-columns: 1fr; gap: 24px; }
   .snapshot-scroll-cue { display: none; }
   .snapshot-web-viewport { max-height: 76svh; }
+  .snapshot-related .folio-small-card,
+  .snapshot-related .folio-card-visual,
+  .snapshot-related .folio-card-visual.is-mobile { height: auto; }
   .snapshot-related .folio-card-arrow > span { right: 20px; top: 24px; width: 28px; height: 28px; }
+  .snapshot-related-cards { align-items: start; }
 }
 
 @media (max-width: 600px) {
   .snapshot-related-cards { grid-template-columns: 1fr; }
-  .snapshot-related .folio-small-card { height: 440px; }
 }
 
 /* Shared outlined case navigation buttons. */

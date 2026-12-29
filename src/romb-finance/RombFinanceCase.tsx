@@ -1,6 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { CaseNavigation } from '../CaseNavigation'
-import { CaseBackLink } from '../CaseBackLink'
 import { CaseFlow } from '../CaseFlow'
 import { PortfolioFooter } from '../PortfolioSections'
 import { ChapterMenu } from '../random-recipe/ChapterMenu'
@@ -28,8 +27,37 @@ function Chapter({ index, title, lead, children }: { index: number; title: strin
   </section>
 }
 
-function Visual({ name, width, height, alt, hero = false }: { name: string; width: number; height: number; alt: string; hero?: boolean }) {
-  return <img className="rf-visual" src={assets + name} width={width} height={height} alt={alt} loading={hero ? 'eager' : 'lazy'} decoding="async" style={{ aspectRatio: width + ' / ' + height }} />
+function Visual({ name, width, height, alt }: { name: string; width: number; height: number; alt: string }) {
+  return <img className="rf-visual" src={assets + name} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+}
+
+// Inset the viewport past the antialiased edge baked into each 2× export.
+// The web bezel then supplies the visible corner.
+const heroScreens = {
+  desktop: { sourceWidth: 1680, viewBox: '61 43 1558 994', label: 'Exchange setup on desktop web' },
+  mobile: { sourceWidth: 832, viewBox: '216 105 400 870', label: 'Exchange setup on mobile web' },
+}
+
+function ScreenBezel({ name, sourceWidth, sourceHeight, viewBox, label }: {
+  name: string; sourceWidth: number; sourceHeight: number; viewBox: string; label: string
+}) {
+  return <div className="rf-screen-bezel">
+    <svg viewBox={viewBox} role="img" aria-label={label}>
+      <image href={assets + name} width={sourceWidth} height={sourceHeight} />
+    </svg>
+  </div>
+}
+
+function HeroScreen({ device }: { device: keyof typeof heroScreens }) {
+  return <figure className={'rf-hero-screen rf-hero-screen-' + device}>
+    <ScreenBezel name={'hero-' + device + '.webp'} sourceHeight={1080} {...heroScreens[device]} />
+  </figure>
+}
+
+function ConceptScreen({ name, label, highlighted = false }: { name: string; label: string; highlighted?: boolean }) {
+  return <div className={'rf-concept-preview' + (highlighted ? ' rf-concept-highlight' : '')}>
+    <ScreenBezel name={name} sourceWidth={1256} sourceHeight={832} viewBox="54 54 1148 732" label={label} />
+  </div>
 }
 
 function Fact({ title, children }: { title: string; children: ReactNode }) {
@@ -50,13 +78,30 @@ function JourneyStep({ title, description, file, height }: { title: string; desc
 function ThemeComparison({ device, width }: { device: 'desktop' | 'mobile'; width: number }) {
   const [split, setSplit] = useState(50)
   return <figure className="rf-theme">
-    <div className="rf-theme-screen" style={{ '--rf-split': split + '%' } as CSSProperties}>
+    <div className={`rf-theme-screen rf-theme-screen--${device}`} style={{ '--rf-split': split + '%' } as CSSProperties}>
       <Visual name={device + '-light.webp'} width={width} height={670.64} alt={device + ' exchange screen in light mode'} />
+      {device === 'mobile' && (
+        <svg className="rf-theme-light-chrome" viewBox="171 143 490 1055" aria-hidden="true">
+          {/* Reposition the original browser controls without shifting the app below. */}
+          <rect x="638" y="143" width="23" height="104" fill="#fff" />
+          <rect x="500" y="147" width="161" height="30" fill="#fff" />
+          <svg x="519" y="147" width="138" height="30" viewBox="500 147 138 30">
+            <image href={assets + 'mobile-light.webp'} width="832" height="1342" />
+          </svg>
+          <rect x="548" y="188" width="113" height="59" fill="#fff" />
+          <svg x="567" y="188" width="93" height="59" viewBox="548 188 93 59">
+            <image href={assets + 'mobile-light.webp'} width="832" height="1342" />
+          </svg>
+          <rect x="639" y="247" width="22" height="3" fill="#e6e7ea" />
+        </svg>
+      )}
       <div className="rf-theme-dark"><Visual name={device + '-dark.webp'} width={width} height={670.64} alt={device + ' exchange screen in dark mode'} /></div>
-      <div className="rf-theme-divider" aria-hidden="true" />
-      <span className="rf-theme-handle" aria-hidden="true">‹ ›</span>
-      <input type="range" min="0" max="100" value={split} onChange={event => setSplit(event.currentTarget.valueAsNumber)}
-        aria-label={'Compare light and dark mode on ' + device} aria-valuetext={split + '% light, ' + (100 - split) + '% dark'} />
+      <div className="rf-theme-controls">
+        <div className="rf-theme-divider" aria-hidden="true" />
+        <span className="rf-theme-handle" aria-hidden="true">‹ ›</span>
+        <input type="range" min="0" max="100" value={split} onChange={event => setSplit(event.currentTarget.valueAsNumber)}
+          aria-label={'Compare light and dark mode on ' + device} aria-valuetext={split + '% light, ' + (100 - split) + '% dark'} />
+      </div>
     </div>
     <figcaption><span>Light</span><span>Dark</span></figcaption>
   </figure>
@@ -68,7 +113,6 @@ export default function RombFinanceCase() {
       <ChapterMenu items={chapters} menuId="rf-contents" />
       <header className="rf-hero">
         <div className="rf-inset rf-hero-copy">
-          <CaseBackLink className="rf-back" />
           <p className="rf-label">{hero[0]}</p>
           <ul className="rf-tags case-tags">{hero.slice(1, 5).map(tag => <li key={tag}>{tag}</li>)}</ul>
           <h1>{hero[5]}</h1>
@@ -76,8 +120,8 @@ export default function RombFinanceCase() {
           <dl className="rf-meta case-meta">{[7, 9, 11, 13, 15, 17].map(i => <div key={hero[i]}><dt>{hero[i]}</dt><dd>{hero[i + 1]}</dd></div>)}</dl>
         </div>
         <div className="rf-device-pair">
-          <Visual name="hero-desktop.webp" width={840} height={540} alt="Exchange setup on desktop web" hero />
-          <Visual name="hero-mobile.webp" width={416} height={540} alt="Exchange setup on mobile web" hero />
+          <HeroScreen device="desktop" />
+          <HeroScreen device="mobile" />
         </div>
       </header>
 
@@ -124,10 +168,10 @@ export default function RombFinanceCase() {
 
       <Chapter index={3} title={'Exploring alternative\nexchange flows'} lead={<p>{exploration[2]}</p>}>
         <div className="rf-grid rf-grid-two rf-concepts">
-          <figure><Visual name="concept-steps.webp" width={628} height={416} alt="Original step-by-step exchange interface" />
+          <figure><ConceptScreen name="concept-steps.webp" label="Original step-by-step exchange interface" highlighted />
             <figcaption><h3>{exploration[3]}</h3><p>{exploration[4]}</p><span className="rf-label">{exploration[5]}</span></figcaption>
           </figure>
-          <figure><Visual name="concept-compact.webp" width={628} height={416} alt="Original compact exchange interface" />
+          <figure><ConceptScreen name="concept-compact.webp" label="Original compact exchange interface" />
             <figcaption><h3>{exploration[6]}</h3><p>{exploration[7]}</p></figcaption>
           </figure>
         </div>
