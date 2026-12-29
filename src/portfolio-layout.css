@@ -94,10 +94,10 @@
 .folio-header nav a,.folio-header nav a:first-child{padding:8px 16px;border:1px solid transparent;border-radius:24px;background:transparent;line-height:22px;transition:background .2s,border-color .2s,color .2s}
 .folio-header nav a[aria-current="location"]{background:rgb(254 240 168 / 10%);border-color:#737374}
 .folio-cv{opacity:1;cursor:default}
-.folio-cv,.folio-social a,.folio-view-all,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.folio-cv,.folio-social a,.folio-view-all,.rr-page .rr-back,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
 .folio-card-arrow{transition:background .2s,border-color .2s,color .2s,translate .2s}
 .folio-small-card{transition:border-color .2s,box-shadow .2s}
-.folio-header a:focus-visible,.folio-cv:focus-visible,.folio-social a:focus-visible,.folio-view-all:focus-visible,.folio-contact button:focus-visible,.folio-job button:focus-visible,.work-open:focus-visible,.work-detail-nav button:focus-visible{outline:2px solid #ddcaff;outline-offset:4px}
+.folio-header a:focus-visible,.folio-cv:focus-visible,.folio-social a:focus-visible,.folio-view-all:focus-visible,.rr-page .rr-back:focus-visible,.folio-contact button:focus-visible,.folio-job button:focus-visible,.work-open:focus-visible,.work-detail-nav button:focus-visible{outline:2px solid #ddcaff;outline-offset:4px}
 @media(hover:hover){
  .folio-header nav a:hover{background:#ffffff14;border-color:#737374}
  .folio-header>a:hover,.folio-contact button:hover,.folio-view-all:hover{color:#ddcaff}
@@ -105,10 +105,9 @@
  .folio-job button:hover{background:transparent;color:inherit}
  .folio-job button .folio-chevron:hover{background:#ddcaff20;color:#ddcaff;border-radius:50%}
  .folio-small-card:hover{border-color:#ffffff60;box-shadow:0 0 20px #ffffff08}
- .work-card:hover::after{filter:brightness(1.25)}
 }
 @media(max-width:760px){.folio-header nav{gap:4px}.folio-header nav a,.folio-header nav a:first-child{padding:8px 10px}}
-@media(prefers-reduced-motion:reduce){.folio-header nav a,.folio-cv,.folio-social a,.folio-view-all,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button,.folio-card-arrow,.folio-small-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.folio-header nav a,.folio-cv,.folio-social a,.folio-view-all,.rr-page .rr-back,.folio-contact button,.folio-job button,.work-open,.work-detail-nav button,.folio-card-arrow,.folio-small-card{transition:none}}
 
 /* Light glass hover: bright rim, broad specular light, and inset depth. */
 .folio-header nav a,.folio-cv,.folio-view-all,.work-open,.work-detail-nav button{background-position:50% 50%;transition:background .22s,border-color .22s,box-shadow .22s,color .22s}
@@ -134,19 +133,11 @@
   cursor: pointer;
   transition: color .2s, border-color .2s, background .2s, box-shadow .2s;
 }
-.work-case-status {
-  min-height: 32px;
-  padding: 0 clamp(8px, 1.25vw, 16px);
-  border: 1px solid #8c8c8c;
-  border-radius: 12px;
-  background: #111017;
-  color: #b0b0b0;
-  font: 500 clamp(11px, 1.1vw, 16px)/1.2 Onest, sans-serif;
-}
 .work-card > :is(.work-case-cta, .work-case-status) {
   position: absolute;
   left: calc(31 / 1280 * 100%);
   bottom: calc(47 / 728 * 100%);
+  min-inline-size: 140px;
 }
 .work-detail-body > .work-case-cta { margin-bottom: 16px; }
 @media(hover:hover){
@@ -229,7 +220,7 @@
 .folio-hero .folio-intro { max-width: 520px; margin: 24px 0 0; font-size: 17px; line-height: 25px; color: #b0b0b0; }
 .folio-actions, .folio-hero .folio-social { display: flex; align-items: center; gap: 12px; }
 .folio-actions { margin-top: 32px; }
-.folio-hero .folio-cv, .folio-hero .folio-cv:hover, .work-case-cta {
+.folio-hero .folio-cv, .folio-hero .folio-cv:hover, .work-case-cta, .work-case-status {
   height: 44px;
   padding: 0 18px;
   border: 1px solid #8c8c8c;
@@ -240,11 +231,12 @@
   background: #111017;
   box-shadow: none;
 }
-.work-case-cta { font-family: Onest, Arial, sans-serif; font-weight: 400; }
+.work-case-cta, .work-case-status { font-family: Onest, Arial, sans-serif; font-weight: 400; }
 @media (max-width: 600px) {
-  .work-card > .work-case-cta {
+  .work-card > :is(.work-case-cta, .work-case-status) {
     bottom: 2%;
     height: 26px;
+    min-inline-size: 86px;
     padding-inline: 8px;
     font-size: 11px;
     line-height: 16px;
@@ -492,12 +484,14 @@
   gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
+  font-size: 16px;
+  line-height: 22px;
+}
+.portfolio-home .folio-view-all, .rr-page.case-responsive .rr-back {
   border: 1px solid #8c8c8c;
   border-radius: 999px;
   background: #111017;
   color: #f5f3ee;
-  font-size: 16px;
-  line-height: 22px;
 }
 .portfolio-home .folio-rail.is-grid {
   display: grid;
@@ -578,8 +572,8 @@
     .work-detail-nav button, .snapshot-web button, .snapshot-navigation a,
     .case-back-link, .na-back, .nutrition-back, .nutrition-live, .ru-intro > .ru-pill, .case-navigation a):hover,
   .folio-header nav a[aria-current="location"]:hover,
+  .rr-page.case-responsive .rr-back:hover,
   .folio-job button .folio-chevron:hover,
-  .work-card:hover > .work-case-cta,
   .folio-small-card:hover .folio-card-arrow > span {
     color: #f5f0ff;
     border-color: #cbb1fa;

@@ -33,6 +33,30 @@
 .rr-back, .rr-menu button { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; }
 .rr-back { justify-self: start; min-height: 50px; border: 1px solid #737374; border-radius: 16px; padding: 10px 24px; background: #ffffff12; }
 .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--rr-inset); pointer-events: none; }
+.rr-page.case-responsive .rr-menu-anchor--paired {
+  position: sticky;
+  top: 48px;
+  height: 50px;
+  margin-bottom: 32px;
+  padding-inline: var(--rr-inset);
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rr-menu-anchor--paired > .rr-back { pointer-events: auto; }
+.rr-page.case-responsive .rr-menu-anchor--paired .rr-menu { border-radius: 999px; }
+.rr-page.case-responsive .rr-menu-anchor--paired .rr-menu:has(> button[aria-expanded="true"]) { border-radius: 24px; }
+@media (min-width: 721px) {
+  .rr-menu-anchor--paired .rr-menu > button { min-height: 48px; }
+}
+@media (max-width: 720px) {
+  .rr-page.case-responsive .rr-menu-anchor--paired { height: 32px; }
+  .rr-page.case-responsive .rr-menu-anchor--paired .rr-menu > button { border-radius: 999px; }
+  .rr-page.case-responsive .rr-menu-anchor--paired .rr-menu nav { border-radius: 24px; }
+}
+@media (max-width: 680px) {
+  .rr-page.case-responsive .rr-menu-anchor--paired { top: 24px; margin-bottom: 22px; }
+}
 .rr-menu { pointer-events: auto; width: min(286px, 54%); align-self: flex-start; background: #111; border: 1px solid #373737; border-radius: 12px; color: #fafafa; }
 .rr-menu button { width: 100%; padding: 11px 16px; justify-content: space-between; text-align: left; }
 .rr-menu nav { display: grid; gap: 4px; padding: 0 12px 12px; font-size: 16px; }
@@ -62,7 +86,10 @@
 .rr-fact { display: grid; grid-template-columns: minmax(160px,256px) 1fr; gap: 48px; }
 #project-overview { gap: 56px; }
 .rr-fact { padding-bottom: 24px; }
-html:has(.rr-page) { scroll-padding-top: 40px; }
+html:has(.rr-page) { scroll-padding-top: 80px; }
+@media (max-width: 680px) {
+  html:has(.rr-page) { scroll-padding-top: 48px; }
+}
 #project-scope { gap: 32px; }
 #project-scope .rr-facts { gap: 40px; }
 #project-scope .rr-problems, #project-scope .rr-facts { margin-bottom: 8px; }

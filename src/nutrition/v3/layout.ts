@@ -8,18 +8,18 @@ export const blocks: Block[] = [
         { box: [40, 0, 1200, 550], kind: "group", children: [
           { box: [0, 0, 1200, 50], kind: "back" },
           { box: [0, 82, 248, 23], kind: "text", text: "Perekrestok / Nutrition Assistant", tag: "p", font: [16, 23, 500], color: "#b8e6c8" },
-          { box: [0, 137, 326, 41], kind: "group", mobileLayout: "tags", children: [
-            { box: [0, 0, 92, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
-              { box: [9, 9, 74, 23], kind: "text", text: "FoodTech", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
+          { box: [0, 137, 387, 41], kind: "group", mobileLayout: "tags", children: [
+            { box: [0, 0, 106, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
+              { box: [16, 9, 74, 23], kind: "text", text: "FoodTech", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [104, 0, 94, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
-              { box: [9, 9, 76, 23], kind: "text", text: "E-grocery", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
+            { box: [118, 0, 108, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
+              { box: [16, 9, 76, 23], kind: "text", text: "E-grocery", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [210, 0, 49, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
-              { box: [9, 9, 31, 23], kind: "text", text: "B2C", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
+            { box: [238, 0, 63, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
+              { box: [16, 9, 31, 23], kind: "text", text: "B2C", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] },
-            { box: [271, 0, 55, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
-              { box: [9, 9, 37, 23], kind: "text", text: "0 → 1", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
+            { box: [313, 0, 74, 41], kind: "group", bg: "#121212", stroke: "#262626", radius: 16, children: [
+              { box: [16, 9, 42, 23], kind: "text", text: "0 → 1", tag: "p", font: [16, 23, 400], color: "#ffffff", tagText: true }
             ] }
           ] },
           { box: [0, 210, 1200, 124], kind: "text", text: "Bringing personalized nutrition into everyday grocery shopping", tag: "h1", font: [54, 62, 400], color: "#ffffff", serif: true, desktopText: "Bringing personalized nutrition into everyday\ngrocery shopping" },

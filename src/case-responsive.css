@@ -5,6 +5,10 @@ main.case-responsive {
 }
 
 main.case-responsive .case-tags > :is(li, .nv-surface) { border-radius: 16px; }
+main.case-responsive .case-tags > li { padding-inline: 16px; }
+@media (721px <= width < 1400px) {
+  main.nv-case.case-responsive .case-tags > .nv-surface { padding-inline: 16px; }
+}
 main.nv-case.case-responsive { overflow-x: clip; }
 main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { display: none; }
 
@@ -127,7 +131,7 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
     display: inline-flex;
     align-items: center;
     min-height: 24px;
-    padding: 3px 8px;
+    padding: 3px 12px;
     line-height: 16px;
     font-size: 12px;
   }
@@ -169,7 +173,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
   .nv-case.case-responsive .nv-text:is(h4, h5, h6) { font-size: min(18px, var(--nv-size)); line-height: 1.3; }
   .nv-case.case-responsive h1.nv-serif { font-size: min(32px, 8.3vw); line-height: 1.16; }
   .nv-case.case-responsive .nv-tag-text { font-size: 12px; line-height: 16px; }
-  .nv-case.case-responsive .case-tags > .nv-surface { padding: 3px 8px; }
   .nv-case.case-responsive .case-meta dt { font-size: 12px; }
   .nv-case.case-responsive .case-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 86%; margin-inline: auto; gap: 7px; }
   .nv-case.case-responsive .case-metrics > .nv-surface { gap: 3px; padding: 10px 7px; border-radius: 20px; }
