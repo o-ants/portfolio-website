@@ -48,9 +48,9 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
     contribution: 'Designed the UX/UI of the analytics platform from the ground up, structuring information and key analytical workflows.',
     outcome: "Designed an MVP that established the platform's core information architecture and analytical experience.",
     visuals: [
-      { title: 'Ratio analysis', src: ratios, width: 1280, height: 838 },
-      { title: 'Integration log', src: integration, width: 1280, height: 838 },
-      { title: 'Ratios dashboard in English', src: dashboard, width: 1280, height: 838 },
+      { title: 'Ratio analysis', src: ratios, width: 2428, height: 1604 },
+      { title: 'Integration log', src: integration, width: 2474, height: 1544 },
+      { title: 'Ratios dashboard in English', src: dashboard, width: 2488, height: 1552 },
     ],
   },
   'heavy-item-delivery': {

@@ -84,6 +84,18 @@
 .snapshot-visuals { min-width: 0; display: grid; gap: 64px; }
 .snapshot-composition { display: block; width: 100%; height: auto; border-radius: 20px; }
 
+.snapshot-screen-frame {
+  --frame-padding: clamp(8px, 1.25vw, 12px);
+  --screen-radius: 16px;
+  min-width: 0;
+  padding: var(--frame-padding);
+  border-radius: calc(var(--screen-radius) + var(--frame-padding));
+  background: #111;
+  box-shadow: inset 0 0 0 1px #343434;
+}
+
+.snapshot-screen-frame .snapshot-composition { border-radius: var(--screen-radius); }
+
 .snapshot-web {
   min-width: 0;
   margin: 0;

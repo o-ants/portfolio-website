@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ProjectArrow, RelatedProjects } from '../OtherProjects'
 import { snapshots } from './content'
 import type { SnapshotId } from './route'
@@ -52,6 +52,7 @@ function WebPreview({ title, src, width, height }: {
 
 export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
   const project = snapshots[id]
+  const frameVisuals = id === 'sber-cib'
 
   useEffect(() => {
     const originalTitle = document.title
@@ -84,9 +85,12 @@ export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
         </section>
 
         <section className={`snapshot-visuals${id === 'heavy-item-delivery' ? ' is-phone-flow' : ''}`} aria-label="Project visuals">
-          {project.visuals?.map(({ title, src, width, height }) => (
-            <img key={title} className="snapshot-composition" src={src} alt={title} width={width} height={height} loading="lazy" decoding="async" />
-          ))}
+          {project.visuals?.map(({ title, src, width, height }) => {
+            const screen = <img className="snapshot-composition" src={src} alt={title} width={width} height={height} loading="lazy" decoding="async" />
+            return frameVisuals
+              ? <div key={title} className="snapshot-screen-frame">{screen}</div>
+              : <Fragment key={title}>{screen}</Fragment>
+          })}
           {project.webPreviews?.map(visual => <WebPreview key={visual.title} {...visual} />)}
         </section>
 
