@@ -32,10 +32,11 @@ function Visual({ name, width, height, alt }: { name: string; width: number; hei
   return <img className="rf-visual" src={assets + name} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
 }
 
-// Bounds of the visible screen within each 2× export, excluding its old backing.
+// Inset the viewport past the antialiased edge baked into each 2× export.
+// The web bezel then supplies the visible corner.
 const heroScreens = {
-  desktop: { sourceWidth: 1680, viewBox: '54 36 1572 1008', label: 'Exchange setup on desktop web' },
-  mobile: { sourceWidth: 832, viewBox: '208 97 416 886', label: 'Exchange setup on mobile web' },
+  desktop: { sourceWidth: 1680, viewBox: '61 43 1558 994', label: 'Exchange setup on desktop web' },
+  mobile: { sourceWidth: 832, viewBox: '216 105 400 870', label: 'Exchange setup on mobile web' },
 }
 
 function ScreenBezel({ name, sourceWidth, sourceHeight, viewBox, label }: {

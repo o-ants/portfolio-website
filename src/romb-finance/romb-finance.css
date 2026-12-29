@@ -62,6 +62,10 @@
   border-radius: var(--case-detail-screen-radius);
   overflow: hidden;
 }
+@media (max-width: 720px) {
+  .rf-hero-screen-desktop .rf-screen-bezel { border-radius: 12px; }
+  .rf-hero-screen-desktop .rf-screen-bezel svg { border-radius: 6px; }
+}
 .rf-journey-step > .rf-visual { border-radius: var(--case-frame-radius); }
 
 .rf-page .rr-menu-anchor { position: sticky; top: 16px; z-index: 4; height: 0; display: flex; justify-content: flex-end; padding-right: var(--rf-inset); pointer-events: none; }
