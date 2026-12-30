@@ -423,6 +423,7 @@
     grid-template-columns: minmax(0,1fr) auto;
     gap: 8px;
     padding: 12px;
+    padding-inline-start: 25px;
   }
   .folio-header > a { font-size: 14px; gap: 6px; }
   .folio-header .folio-languages { display: none; }
@@ -432,8 +433,9 @@
     grid-column: 2;
     width: 44px;
     height: 44px;
-    padding: 12px;
+    padding: 0;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 5px;
     border: 1px solid #ffffff40;

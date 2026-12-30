@@ -42,7 +42,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 .case-chapter-trigger {
   width: 100%;
   justify-content: space-between;
-  padding-inline: 16px;
   font: inherit;
   text-align: left;
 }
@@ -75,6 +74,9 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 .case-chapter-menu nav a { padding: 6px 8px; border-radius: 8px; }
 .case-chapter-menu nav a:hover { background: #242424; }
 .case-chapter-menu nav a[aria-current] { color: var(--case-nav-accent); }
+@media (min-width: 721px) {
+  .case-chapter-menu nav { padding-inline: 15px; }
+}
 main.case-responsive :is(.rr-chapter, .ru-chapter, .rf-chapter, .nv-block) {
   scroll-margin-top: calc(var(--case-nav-top) + var(--case-nav-height) + 6px);
 }

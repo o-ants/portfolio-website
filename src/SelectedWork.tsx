@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
 import { nutritionTitles } from './nutrition/content'
 import { nutritionUrl } from './nutrition/route'
+import { isSameTabClick, saveWorkPosition, takeWorkReturn, workHistoryPosition } from './workReturn'
 import folderBack from './assets/selected-work/folder-back.webp'
 import folderFront from './assets/selected-work/folder-front.svg'
 
@@ -42,6 +43,8 @@ export default function SelectedWork({ language }: { language: Language }) {
   const schedule = useRef(() => {})
   const returnIndex = useRef(0)
   const returnScroll = useRef(0)
+  const returnVisit = useRef<ReturnType<typeof takeWorkReturn> | null>(null)
+  const restoredCard = useRef<{ index: number; y: number } | null>(null)
 
   const scrollMetrics = () => {
     const bounds = track.current!.getBoundingClientRect()
@@ -51,7 +54,7 @@ export default function SelectedWork({ language }: { language: Language }) {
     return { height, interval, start: window.scrollY + bounds.top, progress, position: clamp(progress - foldSteps, 0, last), pinned: bounds.top <= 1 && bounds.bottom >= height - 1 }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let previous = 0
@@ -78,7 +81,7 @@ export default function SelectedWork({ language }: { language: Language }) {
       const coverTurn = openness
       stageElement.style.setProperty('--folder-angle', `${reduced.matches ? 0 : coverTurn * deckFoldAngle}deg`)
       deck.current!.inert = openness < .999
-      const selected = openness >= .999 ? focus.current ?? hover.current ?? touchSelection.current ?? Math.round(position) : null
+      const selected = openness >= .999 ? focus.current ?? hover.current ?? touchSelection.current ?? restoredCard.current?.index ?? Math.round(position) : null
       const label = selected ?? Math.round(position)
       const reveal = smoothStep(clamp((openness - .68) / .32, 0, 1))
 
@@ -158,12 +161,43 @@ export default function SelectedWork({ language }: { language: Language }) {
     schedule.current = () => {
       if (!frame && phase.current === 'stack') frame = requestAnimationFrame(draw)
     }
+    const restore = (entry: NonNullable<ReturnType<typeof workHistoryPosition>>) => {
+      const { start, interval } = scrollMetrics()
+      window.scrollTo({ top: start + entry.progress * interval, behavior: 'instant' })
+      restoredCard.current = { index: entry.index, y: window.scrollY }
+      const metrics = scrollMetrics()
+      position = metrics.position
+      scrollProgress = metrics.progress
+      previous = 0
+      poses = []
+      eased = []
+      cancelAnimationFrame(frame)
+      draw(performance.now())
+    }
+
+    if (returnVisit.current === null) returnVisit.current = takeWorkReturn()
+    const entry = returnVisit.current
+    let active = true
+    if (entry) {
+      if (location.href !== entry.home) history.replaceState(history.state, '', entry.home)
+      restore(entry)
+      void document.fonts.ready.then(() => {
+        if (active && restoredCard.current && Math.abs(window.scrollY - restoredCard.current.y) <= 1) restore(entry)
+      })
+    }
+
     const onScroll = () => {
       hover.current = null
       focus.current = null
       pointer.current = null
+      if (restoredCard.current && Math.abs(window.scrollY - restoredCard.current.y) > 1) restoredCard.current = null
       if (!touch.current && !scrollMetrics().pinned) touchSelection.current = null
       schedule.current()
+    }
+    const onPageShow = (event: PageTransitionEvent) => {
+      onScroll()
+      const saved = event.persisted ? workHistoryPosition() : undefined
+      if (saved) restore(saved)
     }
     const observer = new ResizeObserver(() => {
       poses = []
@@ -197,17 +231,18 @@ export default function SelectedWork({ language }: { language: Language }) {
     observer.observe(stage.current!)
     observer.observe(cards.current[0])
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('pageshow', onScroll)
+    window.addEventListener('pageshow', onPageShow)
     reduced.addEventListener('change', schedule.current)
     const scheduleDraw = schedule.current
     scheduleDraw()
     return () => {
+      active = false
       observer.disconnect()
       galleryPanel.removeEventListener('touchmove', captureSwipe)
       casePanel.removeEventListener('touchmove', captureSwipe)
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('pageshow', onScroll)
+      window.removeEventListener('pageshow', onPageShow)
       reduced.removeEventListener('change', scheduleDraw)
       animations.current.forEach(animation => animation.cancel())
       document.documentElement.classList.remove('work-detail-open')
@@ -348,14 +383,19 @@ export default function SelectedWork({ language }: { language: Language }) {
                   onFocus={event => { if (phase.current === 'stack' && event.target.matches(':focus-visible')) { focus.current = index; schedule.current() } }}
                   onBlur={() => { if (focus.current === index) focus.current = null; schedule.current() }}
                   onClick={item.caseHref ? event => {
-                    if (!(event.target as Element).closest('a') && !event.metaKey && !event.ctrlKey && performance.now() - swipeEnd.current >= 350) {
-                      window.location.assign(projectHref(item))
+                    if (!(event.target as Element).closest('a') && isSameTabClick(event) && performance.now() - swipeEnd.current >= 350) {
+                      const href = projectHref(item)
+                      saveWorkPosition(href, index, scrollMetrics().progress)
+                      window.location.assign(href)
                     }
                   } : undefined}
                   >
                   <ProjectVisual project={item} />
                   {item.caseHref
-                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${projectAction}: ${projectTitle(item)}`}>{projectAction}</a>
+                    ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${projectAction}: ${projectTitle(item)}`}
+                        onClick={event => {
+                          if (isSameTabClick(event)) saveWorkPosition(event.currentTarget.href, index, scrollMetrics().progress)
+                        }}>{projectAction}</a>
                     : <span className="work-case-status">{language === 'ru' ? 'Скоро' : 'Coming soon'}</span>}
                 </div>
               ))}

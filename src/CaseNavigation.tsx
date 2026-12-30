@@ -1,3 +1,4 @@
+import { returnToWork } from './workReturn'
 import { nutritionUrl } from './nutrition/route'
 import './case-navigation.css'
 
@@ -21,7 +22,7 @@ export function CaseNavigation({ caseId, previousLabel, nextLabel, homeIcon = 'â
   const next = cases[(index + 1) % cases.length]
   return <nav className="case-navigation" aria-label="Case navigation">
     <a href={base + previous.href}><span>{previousLabel}</span>{previous.title}</a>
-    <a className="case-navigation-home" href={base} aria-label="Home">{homeIcon}</a>
+    <a className="case-navigation-home" href={base} aria-label="Home" onClick={returnToWork}>{homeIcon}</a>
     <a href={base + next.href}><span>{nextLabel}</span>{next.title}</a>
   </nav>
 }
