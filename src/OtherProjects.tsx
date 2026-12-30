@@ -56,12 +56,13 @@ export function OtherProjectCard({ index, duplicate = false }: { index: number; 
 }
 
 export function RelatedProjects({ active }: { active: SnapshotId }) {
-  const related = snapshotIds.map((id, index) => ({ id, index })).filter(({ id }) => id !== active).slice(0, 2)
+  const current = snapshotIds.indexOf(active)
+  const related = [1, 2].map(offset => (current + offset) % snapshotIds.length)
   return (
     <section className="snapshot-related" aria-label="Next projects">
       <h2>Next projects</h2>
       <div className="snapshot-related-cards">
-        {related.map(({ id, index }) => <OtherProjectCard key={id} index={index} />)}
+        {related.map(index => <OtherProjectCard key={snapshotIds[index]} index={index} />)}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 main.case-responsive {
+  --case-page-gutter: clamp(20px, 5.5556vw, 80px);
   --case-frame-radius: 32px;
   --case-nav-top: 48px;
   --case-nav-height: 50px;
@@ -42,7 +43,6 @@ main.case-responsive .case-flow, main.case-responsive .rr-mobile-illustration { 
 .case-chapter-trigger {
   width: 100%;
   justify-content: space-between;
-  padding-inline: 16px;
   font: inherit;
   text-align: left;
 }
@@ -88,7 +88,12 @@ html:has(.case-chapter-bar) { scroll-padding-top: 0; }
 
 @media (max-width: 720px) {
   main.case-responsive { --case-nav-height: 32px; }
-  .case-chapter-bar { font-size: 12px; line-height: 1; }
+  .case-chapter-bar {
+    margin-inline: calc(24px - var(--case-page-gutter));
+    padding-inline: 0;
+    font-size: 12px;
+    line-height: 1;
+  }
   .case-chapter-bar .case-back-link,
   .case-chapter-trigger { gap: 6px; padding-inline: 8px; }
   .case-chapter-bar .case-back-link svg { width: 16px; height: 16px; }
