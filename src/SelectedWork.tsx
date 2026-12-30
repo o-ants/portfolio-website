@@ -15,21 +15,25 @@ const detailEasing = 'cubic-bezier(.38,0,.25,1)'
 const smoothStep = (value: number) => value * value * (3 - 2 * value)
 
 function ProjectVisual({ project, alt = '', showDescription = false }: { project: (typeof selectedProjects)[number]; alt?: string; showDescription?: boolean }) {
-  const { coverDescription, coverMetrics } = project
-  const metrics = showDescription ? coverMetrics : undefined
-  return <span className="work-project-visual" style={metrics && {
-    '--work-metrics-top': `${metrics.top / 728 * 100}%`,
-    '--work-metrics-height': `${(metrics.bottom - metrics.top) / 728 * 100}%`,
-    '--work-metrics-shift': `${metrics.offset / 728 * 100}%`,
-  } as CSSProperties}>
+  const { coverDescription, coverHeading, coverMetrics } = project
+  const copyTop = coverHeading ? 201 : coverDescription.top
+  const copyBottom = coverMetrics?.bottom ?? coverDescription.top + coverDescription.originalHeight
+  const copyStyle = {
+    '--work-copy-top': `${copyTop / 728 * 100}%`,
+    '--work-copy-mask-height': `${(copyBottom - copyTop) / 728 * 100}%`,
+    '--work-metrics-source-top': coverMetrics ? `calc(${coverMetrics.top} / 1280 * 100cqw)` : undefined,
+    '--work-metrics-height': coverMetrics ? `calc(${coverMetrics.bottom - coverMetrics.top} / 1280 * 100cqw)` : undefined,
+  } as CSSProperties
+
+  return <span className="work-project-visual">
     <img className="work-cover" src={project.image} alt={alt} width={1280} height={728} draggable={false} />
-    {metrics && <span className="work-cover-metrics" aria-hidden="true">
-      <img className="work-cover" src={project.image} alt="" width={1280} height={728} draggable={false} />
+    {showDescription && <span className="work-cover-copy" style={copyStyle}>
+      {coverHeading && <span className="work-cover-heading" role="heading" aria-level={3}>{coverHeading}</span>}
+      <span className="work-cover-description" data-compact={coverDescription.compact || undefined}>{coverDescription.text}</span>
+      {coverMetrics && <span className="work-cover-metrics" aria-hidden="true">
+        <img src={project.image} alt="" width={1280} height={728} draggable={false} />
+      </span>}
     </span>}
-    {showDescription && <span className="work-cover-description" data-compact={coverDescription.compact || undefined} style={{
-      '--work-description-top': `${coverDescription.top / 728 * 100}%`,
-      '--work-description-mask-height': `${coverDescription.originalHeight / 728 * 100}%`,
-    } as CSSProperties}>{coverDescription.text}</span>}
   </span>
 }
 

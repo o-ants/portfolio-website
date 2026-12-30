@@ -143,49 +143,55 @@
   pointer-events: none;
 }
 
-/* Replace the body copy baked into each project cover. */
-.work-project-visual:has(> .work-cover-description) { container-type: inline-size; }
-.work-cover-description {
+/* Cover the exported text area and lay out the replacement copy at the cover scale. */
+.work-project-visual:has(> .work-cover-copy) { container-type: inline-size; }
+.work-cover-copy {
   position: absolute;
-  top: var(--work-description-top);
   z-index: 2;
+  top: var(--work-copy-top);
   left: calc(28 / 1280 * 100%);
   width: calc(394 / 1280 * 100%);
-  min-height: var(--work-description-mask-height);
-  padding: 0 calc(3 / 1280 * 100%);
-  background: #0d0d0d;
+  min-height: var(--work-copy-mask-height);
+  padding-inline: calc(3 / 1280 * 100%);
+  background: #111;
+  filter: brightness(calc(1 - var(--shade, 0)));
+}
+.work-cover-heading {
+  display: block;
+  margin-bottom: calc(24 / 1280 * 100cqw);
+  color: #f4f1f5;
+  font: 400 calc(40 / 1280 * 100cqw) / 1.125 "New York", Georgia, serif;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 30, "wght" 400;
+}
+.work-cover-description {
+  display: block;
   color: #c7c3cb;
   font: 400 calc(20 / 1280 * 100cqw) / 1.42 Onest, Arial, sans-serif;
-  filter: brightness(calc(1 - var(--shade, 0)));
 }
-
 .work-cover-description[data-compact] { line-height: 1.2; }
 
-/* Reposition the metric strip from the exported cover at its original scale. */
-.work-project-visual:has(> .work-cover-metrics)::before {
-  content: "";
-  position: absolute;
-  top: var(--work-metrics-top);
-  z-index: 1;
-  left: calc(28 / 1280 * 100%);
-  width: calc(382 / 1280 * 100%);
+/* Keep the original metric artwork, cropped at its original scale. */
+.work-cover-metrics {
+  display: block;
+  position: relative;
   height: var(--work-metrics-height);
-  background: #0d0d0d;
-  filter: brightness(calc(1 - var(--shade, 0)));
+  margin-top: calc(32 / 1280 * 100cqw);
+  overflow: hidden;
+  mix-blend-mode: lighten;
   pointer-events: none;
 }
-.work-cover-metrics {
+@media (min-width: 761px) {
+  .work-cover-metrics { margin-top: max(32px, calc(32 / 1280 * 100cqw)); }
+}
+.work-cover-metrics img {
   position: absolute;
-  z-index: 2;
-  inset: 0;
-  clip-path: inset(
-    var(--work-metrics-top)
-    calc(870 / 1280 * 100%)
-    calc(100% - var(--work-metrics-top) - var(--work-metrics-height))
-    calc(28 / 1280 * 100%)
-  );
-  translate: 0 var(--work-metrics-shift);
-  pointer-events: none;
+  top: calc(-1 * var(--work-metrics-source-top));
+  left: calc(-31 / 1280 * 100cqw);
+  display: block;
+  width: 100cqw;
+  max-width: none;
+  height: auto;
 }
 
 .work-case-cta, .work-case-status {
@@ -307,9 +313,6 @@
     line-height: 16px;
   }
 }
-@media (max-width: 360px) {
-  .work-card:has(.work-cover-metrics) > .work-case-status { height: 22px; }
-}
 .folio-hero .folio-social img, .folio-hero .folio-social a { width: 44px; height: 44px; border-radius: 50%; }
 
 .folio-portrait { position: relative; width: 100%; aspect-ratio: 1; margin-top: 20px; }
@@ -357,7 +360,7 @@
   .folio-header nav a, .folio-header nav a:first-child { padding-inline: 8px; }
   .folio-hero { margin-top: 56px; grid-template-columns: 1fr; gap: 32px; }
   .folio-hero .folio-greeting { font-size: 24px; font-variation-settings: "opsz" 21, "wght" 400; }
-  .folio-portrait { max-width: 310px; justify-self: center; margin-top: 0; }
+  .folio-portrait { max-width: 280px; justify-self: center; margin-top: 0; }
   .work-gallery > .section-heading { margin-bottom: 24px; }
 }
 
@@ -529,7 +532,7 @@
     padding-inline: var(--page-gutter);
     scroll-padding-inline: var(--page-gutter);
     scroll-snap-type: x mandatory;
-    align-items: flex-start;
+    align-items: stretch;
   }
   .folio-rail .folio-small-card {
     flex-basis: 100%;
@@ -562,6 +565,10 @@
     max-height: 280px;
     margin: 0 20px;
     overflow: visible;
+  }
+  .folio-rail:not(.is-grid) .folio-card-visual {
+    flex-grow: 1;
+    max-height: none;
   }
   .folio-card-visual .folio-screen {
     position: absolute;
@@ -679,7 +686,7 @@
 .folio-portrait svg text { fill: #89858f; }
 @media (min-width: 761px) {
   .folio-portrait {
-    width: min(100%, 368px);
+    width: min(100%, 336px);
     justify-self: center;
     align-self: center;
     margin-top: 0;
