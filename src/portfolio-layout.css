@@ -143,6 +143,51 @@
   pointer-events: none;
 }
 
+/* Replace the body copy baked into each project cover. */
+.work-project-visual:has(> .work-cover-description) { container-type: inline-size; }
+.work-cover-description {
+  position: absolute;
+  top: var(--work-description-top);
+  z-index: 2;
+  left: calc(28 / 1280 * 100%);
+  width: calc(394 / 1280 * 100%);
+  min-height: var(--work-description-mask-height);
+  padding: 0 calc(3 / 1280 * 100%);
+  background: #0d0d0d;
+  color: #c7c3cb;
+  font: 400 calc(20 / 1280 * 100cqw) / 1.42 Onest, Arial, sans-serif;
+  filter: brightness(calc(1 - var(--shade, 0)));
+}
+
+.work-cover-description[data-compact] { line-height: 1.2; }
+
+/* Reposition the metric strip from the exported cover at its original scale. */
+.work-project-visual:has(> .work-cover-metrics)::before {
+  content: "";
+  position: absolute;
+  top: var(--work-metrics-top);
+  z-index: 1;
+  left: calc(28 / 1280 * 100%);
+  width: calc(382 / 1280 * 100%);
+  height: var(--work-metrics-height);
+  background: #0d0d0d;
+  filter: brightness(calc(1 - var(--shade, 0)));
+  pointer-events: none;
+}
+.work-cover-metrics {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  clip-path: inset(
+    var(--work-metrics-top)
+    calc(870 / 1280 * 100%)
+    calc(100% - var(--work-metrics-top) - var(--work-metrics-height))
+    calc(28 / 1280 * 100%)
+  );
+  translate: 0 var(--work-metrics-shift);
+  pointer-events: none;
+}
+
 .work-case-cta, .work-case-status {
   display: inline-flex;
   align-items: center;
@@ -261,6 +306,9 @@
     font-size: 11px;
     line-height: 16px;
   }
+}
+@media (max-width: 360px) {
+  .work-card:has(.work-cover-metrics) > .work-case-status { height: 22px; }
 }
 .folio-hero .folio-social img, .folio-hero .folio-social a { width: 44px; height: 44px; border-radius: 50%; }
 

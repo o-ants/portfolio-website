@@ -14,8 +14,23 @@ const totalSteps = last + foldSteps * 2 + .5
 const detailEasing = 'cubic-bezier(.38,0,.25,1)'
 const smoothStep = (value: number) => value * value * (3 - 2 * value)
 
-function ProjectVisual({ project, alt = '' }: { project: (typeof selectedProjects)[number]; alt?: string }) {
-  return <span className="work-project-visual"><img className="work-cover" src={project.image} alt={alt} width={1280} height={728} draggable={false} /></span>
+function ProjectVisual({ project, alt = '', showDescription = false }: { project: (typeof selectedProjects)[number]; alt?: string; showDescription?: boolean }) {
+  const { coverDescription, coverMetrics } = project
+  const metrics = showDescription ? coverMetrics : undefined
+  return <span className="work-project-visual" style={metrics && {
+    '--work-metrics-top': `${metrics.top / 728 * 100}%`,
+    '--work-metrics-height': `${(metrics.bottom - metrics.top) / 728 * 100}%`,
+    '--work-metrics-shift': `${metrics.offset / 728 * 100}%`,
+  } as CSSProperties}>
+    <img className="work-cover" src={project.image} alt={alt} width={1280} height={728} draggable={false} />
+    {metrics && <span className="work-cover-metrics" aria-hidden="true">
+      <img className="work-cover" src={project.image} alt="" width={1280} height={728} draggable={false} />
+    </span>}
+    {showDescription && <span className="work-cover-description" data-compact={coverDescription.compact || undefined} style={{
+      '--work-description-top': `${coverDescription.top / 728 * 100}%`,
+      '--work-description-mask-height': `${coverDescription.originalHeight / 728 * 100}%`,
+    } as CSSProperties}>{coverDescription.text}</span>}
+  </span>
 }
 
 export default function SelectedWork({ language }: { language: Language }) {
@@ -390,7 +405,7 @@ export default function SelectedWork({ language }: { language: Language }) {
                     }
                   } : undefined}
                   >
-                  <ProjectVisual project={item} />
+                  <ProjectVisual project={item} showDescription />
                   {item.caseHref
                     ? <a className="work-case-cta" href={projectHref(item)} aria-label={`${projectAction}: ${projectTitle(item)}`}
                         onClick={event => {
