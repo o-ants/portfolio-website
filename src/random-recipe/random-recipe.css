@@ -4,12 +4,13 @@
   --rr-yellow: #ffed90;
   --rr-surface: #121212;
   --rr-secondary: #b0b0b0;
+  --rr-edge: clamp(20px, 5.5556vw, 80px);
   --rr-inset: clamp(0px, 2.7778vw, 40px);
   width: 100%;
   background: #010101;
   color: #fff;
   font: 400 24px/1.42 Onest, Arial, sans-serif;
-  padding: 48px var(--case-page-gutter) 80px;
+  padding: 48px var(--rr-edge) 80px;
 }
 .rr-page *, .rr-page *::before, .rr-page *::after { box-sizing: border-box; }
 .rr-page :is(h1,h2,h3,h4,p,ol,ul,dl,dd,figure) { margin: 0; }

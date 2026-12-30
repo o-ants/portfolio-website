@@ -6,7 +6,7 @@
   --rf-surface: #121212;
   --rf-border: #262626;
   --rf-inset: 40px;
-  padding: 48px var(--case-page-gutter) 80px;
+  padding: 48px clamp(20px, 5.5556vw, 80px) 80px;
   background: #010101;
   color: #fff;
   font: 400 24px/34px Onest, Arial, sans-serif;

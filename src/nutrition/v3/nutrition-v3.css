@@ -4,7 +4,7 @@
   --nv-accent: #b8e6c8;
   --nv-copy: #b0b0b0;
   --nv-inset: 40px;
-  padding: 48px var(--case-page-gutter) 48px;
+  padding: 48px clamp(20px, 5.5556vw, 80px) 48px;
   color: #fff;
   background: #010101;
   font: 400 24px/34px Onest, Arial, sans-serif;
