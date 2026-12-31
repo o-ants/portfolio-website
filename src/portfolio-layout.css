@@ -791,3 +791,73 @@
     margin-bottom: 8px;
   }
 }
+
+@media (max-width: 760px) {
+  .portfolio-home .folio-experience > .folio-heading { margin-bottom: 24px; }
+  .portfolio-home .folio-experience .folio-heading h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .folio-experience .folio-job button {
+    min-height: 72px;
+    padding: 14px 0;
+  }
+  .folio-experience .folio-job strong {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .folio-experience .folio-job small {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .folio-experience .folio-chevron,
+  .folio-experience .folio-chevron svg {
+    width: 28px;
+    height: 28px;
+  }
+  .folio-experience .folio-job-panel p {
+    padding: 0 0 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-home > .folio-footer {
+    margin-top: 56px;
+    padding-bottom: 24px;
+  }
+  .portfolio-home > .folio-footer h2 {
+    font-size: 32px;
+    line-height: 40px;
+    --new-york-opsz: 24;
+  }
+  .portfolio-home > .folio-footer > p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .portfolio-home > .folio-footer .folio-contact {
+    gap: 4px 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .portfolio-home > .folio-footer .folio-contact :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .portfolio-home > .folio-footer > small {
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .portfolio-home > .folio-footer .folio-copy-status {
+    bottom: 44px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
