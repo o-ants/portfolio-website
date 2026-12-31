@@ -1,0 +1,166 @@
+.work-mobile-list {
+  display: grid;
+  gap: 24px;
+  margin-inline: calc(8px - var(--page-gutter, 24px));
+}
+
+.work-mobile-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #494949;
+  border-radius: 20px;
+  background: var(--work-paper, #121212);
+  color: var(--work-ink, #f5f3ee);
+  scroll-margin-top: 16px;
+}
+
+.work-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 8px;
+  padding: 8px 10px 8px 16px;
+}
+
+.work-mobile-name {
+  color: var(--work-accent);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.work-mobile-visual {
+  position: relative;
+  aspect-ratio: 788 / 490;
+  margin-inline: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Show only the original mockup composition from the 1280 × 728 cover. */
+.work-mobile-visual img {
+  position: absolute;
+  display: block;
+  width: calc(1280 / 788 * 100%);
+  max-width: none;
+  height: auto;
+  left: calc(-444 / 788 * 100%);
+  top: calc(-191 / 490 * 100%);
+}
+
+.work-mobile-body {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  padding: 16px;
+}
+
+.work-mobile-category {
+  color: #b4b4b4;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.work-mobile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.work-mobile-tags li {
+  padding: 3px 8px;
+  border: 1px solid #494949;
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #dedede;
+}
+
+.work-mobile-body h3 {
+  margin: 2px 0 0;
+  font: 400 24px/30px "New York", Georgia, serif;
+}
+
+.work-mobile-description {
+  color: #b4b4b4;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.work-mobile-metrics {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #ffffff20;
+}
+
+.work-mobile-metrics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.work-mobile-metrics dt {
+  color: #b4b4b4;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.work-mobile-metrics dd {
+  margin: 0;
+  color: var(--work-accent);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+}
+
+.work-mobile-action {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.work-mobile-action::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.work-mobile-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #8c8c8c;
+  border-radius: 50%;
+}
+
+.work-mobile-action:focus-visible .work-mobile-arrow {
+  outline: 2px solid var(--work-accent);
+  outline-offset: 2px;
+}
+
+.work-mobile-status {
+  margin-right: 6px;
+  padding: 4px 8px;
+  border: 1px solid #494949;
+  border-radius: 20px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}

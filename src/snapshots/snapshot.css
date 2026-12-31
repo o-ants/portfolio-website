@@ -174,7 +174,7 @@
   .snapshot-related .folio-small-card,
   .snapshot-related .folio-card-visual,
   .snapshot-related .folio-card-visual.is-mobile { height: auto; }
-  .snapshot-related .folio-card-arrow > span { right: 20px; top: 24px; width: 28px; height: 28px; }
+  .snapshot-related .folio-card-arrow > span { right: 20px; top: 24px; width: 32px; height: 32px; }
   .snapshot-related-cards { align-items: start; }
 }
 

@@ -1,7 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type TouchEvent } from 'react'
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
+import { ProjectArrow } from './OtherProjects'
+import './selected-work-mobile.css'
 import { nutritionTitles } from './nutrition/content'
 import { nutritionUrl } from './nutrition/route'
 import { isSameTabClick, saveWorkPosition, takeWorkReturn, workHistoryPosition } from './workReturn'
@@ -37,11 +39,104 @@ function ProjectVisual({ project, alt = '', showDescription = false }: { project
   </span>
 }
 
+const mobileWorkQuery = '(max-width: 760px)'
+
+function subscribeToMobileWork(onChange: () => void) {
+  const media = window.matchMedia(mobileWorkQuery)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+type WorkProject = (typeof selectedProjects)[number]
+
+function workAction(language: Language) {
+  return language === 'ru' ? 'Смотреть проект' : 'View Project'
+}
+
+function workHref(item: WorkProject, language: Language) {
+  return item.caseHref?.startsWith('?project=') ? item.caseHref : nutritionUrl(language)
+}
+
+function workTitle(item: WorkProject, language: Language) {
+  return item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
+}
+
+function MobileSelectedWork({ language }: { language: Language }) {
+  const list = useRef<HTMLDivElement>(null)
+  const returnVisit = useRef<ReturnType<typeof takeWorkReturn> | null>(null)
+
+  useLayoutEffect(() => {
+    const restore = (entry: NonNullable<ReturnType<typeof takeWorkReturn>>) => {
+      const card = list.current?.children[entry.index]
+      if (!card) return
+      if (location.href !== entry.home) history.replaceState(history.state, '', entry.home)
+      card.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+    if (returnVisit.current === null) returnVisit.current = takeWorkReturn()
+    if (returnVisit.current) restore(returnVisit.current)
+
+    const onPageShow = (event: PageTransitionEvent) => {
+      const entry = event.persisted ? workHistoryPosition() : undefined
+      if (entry) restore(entry)
+    }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
+
+  return <div ref={list} className="work-mobile-list">
+    {selectedProjects.map((item, index) => {
+      const title = workTitle(item, language)
+      const action = workAction(language)
+      const { category, tags, heading, metrics } = item.mobileCard
+      return <article key={item.title} className="work-mobile-card" style={{ '--work-accent': item.glow } as CSSProperties}>
+        <div className="work-mobile-top">
+          <p className="work-mobile-name">{title}</p>
+          {item.caseHref
+            ? <a className="work-mobile-action" href={workHref(item, language)} aria-label={`${action}: ${title}`}
+                onClick={event => {
+                  if (isSameTabClick(event)) saveWorkPosition(event.currentTarget.href, index, foldSteps + index)
+                }}>
+                <span className="work-mobile-arrow"><ProjectArrow size={20} /></span>
+              </a>
+            : <span className="work-mobile-status">{language === 'ru' ? 'Скоро' : 'Coming soon'}</span>}
+        </div>
+        <div className="work-mobile-visual">
+          <img src={item.image} alt={`${title} — interface preview`} width={1280} height={728}
+            loading={index === 0 ? undefined : 'lazy'} decoding="async" />
+        </div>
+        <div className="work-mobile-body">
+          <p className="work-mobile-category">{category}</p>
+          <ul className="work-mobile-tags" aria-label="Project tags">
+            {tags.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
+          <h3>{item.coverHeading ?? heading}</h3>
+          <p className="work-mobile-description">{item.coverDescription.text}</p>
+          {metrics && <dl className="work-mobile-metrics">
+            {metrics.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>}
+        </div>
+      </article>
+    })}
+  </div>
+}
+
 export default function SelectedWork({ language }: { language: Language }) {
+  const mobile = useSyncExternalStore(subscribeToMobileWork, () => window.matchMedia(mobileWorkQuery).matches)
+  return (
+    <section id="work" className="selected-section work-gallery" aria-labelledby="selected-title">
+      <div className="section-heading">
+        <h2 id="selected-title"><span className="section-index">Case/01</span>Selected Projects</h2>
+      </div>
+      {mobile ? <MobileSelectedWork language={language} /> : <DesktopSelectedWork language={language} />}
+    </section>
+  )
+}
+
+function DesktopSelectedWork({ language }: { language: Language }) {
   const text = copy[language]
-  const projectAction = language === 'ru' ? 'Смотреть проект' : 'View Project'
-  const projectHref = (item: (typeof selectedProjects)[number]) => item.caseHref?.startsWith('?project=') ? item.caseHref : nutritionUrl(language)
-  const projectTitle = (item: (typeof selectedProjects)[number]) => item.caseHref === nutritionUrl() && language === 'ru' ? nutritionTitles.ru : item.title
+  const projectAction = workAction(language)
+  const projectHref = (item: WorkProject) => workHref(item, language)
+  const projectTitle = (item: WorkProject) => workTitle(item, language)
   const [detail, setDetail] = useState<number | null>(null)
   const track = useRef<HTMLDivElement>(null)
   const scene = useRef<HTMLDivElement>(null)
@@ -367,10 +462,7 @@ export default function SelectedWork({ language }: { language: Language }) {
 
   const project = detail === null ? null : selectedProjects[detail]
   return (
-    <section id="work" className="selected-section work-gallery" aria-labelledby="selected-title">
-      <div className="section-heading">
-        <h2 id="selected-title"><span className="section-index">Case/01</span>Selected Projects</h2>
-      </div>
+    <>
       <div ref={track} className="work-track" style={{ '--work-steps': totalSteps } as CSSProperties}>
         <div ref={scene} className="work-scene">
           <div ref={stage} className="work-panel"
@@ -449,6 +541,6 @@ export default function SelectedWork({ language }: { language: Language }) {
           </div>}
         </div>
       </dialog>
-    </section>
+    </>
   )
 }
