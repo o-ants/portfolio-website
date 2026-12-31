@@ -222,7 +222,7 @@
 .folio-rail .folio-card-arrow,.folio-rail .folio-small-card:hover .folio-card-arrow{position:absolute;inset:0;width:100%;height:100%;z-index:4;border:0;border-radius:inherit;background:transparent;box-shadow:none;translate:none;font-size:20px;cursor:pointer}
 .folio-rail .folio-card-arrow>span{position:absolute;right:32px;top:32px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #8c8c8c;border-radius:50%;pointer-events:none}
 .folio-rail .folio-card-arrow:focus-visible{outline:2px solid #ddcaff;outline-offset:-4px}
-@media(max-width:760px){.folio-rail .folio-card-arrow>span{right:20px;top:24px;width:28px;height:28px}}
+@media(max-width:760px){.folio-rail .folio-card-arrow>span{right:20px;top:24px;width:32px;height:32px}}
 .folio-small-card:has(:focus-visible){outline:2px solid #ddcaff;outline-offset:4px}
 .folio-rail .folio-card-arrow>span{transition:background .22s,border-color .22s,box-shadow .22s,color .22s,translate .22s}
 @media(hover:hover){.folio-rail .folio-small-card:hover .folio-card-arrow>span{translate:2px -2px}}
