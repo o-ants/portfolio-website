@@ -88,12 +88,20 @@ html:has(.case-chapter-bar) { scroll-padding-top: 0; }
   .nv-case .case-chapter-bar { margin-bottom: calc(-1 * var(--case-nav-height)); }
 }
 
+@media (max-width: 760px) {
+  main.case-responsive {
+    --rr-inset: 0px;
+    --ru-inset: 0px;
+    --rf-inset: 0px;
+    padding-inline: var(--mobile-page-gutter);
+  }
+}
+
 @media (max-width: 720px) {
   main.case-responsive { --case-nav-height: 32px; }
   .case-chapter-bar { font-size: 12px; line-height: 1; }
   .case-chapter-bar .case-back-link,
   .case-chapter-trigger { gap: 6px; padding-inline: 8px; }
-  .case-chapter-bar .case-back-link svg { width: 16px; height: 16px; }
   .case-chapter-menu { width: min(200px, 60%); }
   .case-chapter-menu nav { width: min(230px, calc(100vw - 40px)); font-size: 13px; line-height: 1.35; }
 }

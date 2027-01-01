@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { CaseBackArrow } from '../CaseBackLink'
 import { PortfolioFooter } from '../PortfolioSections'
 import type { Language } from '../content'
 import { liveUrl, nutritionCopy, press } from './content'
@@ -114,7 +115,7 @@ export default function NutritionCase({ language }: { language: Language }) {
       <a className="skip-link" href="#nutrition-main">{t.skip}</a>
       <main id="nutrition-main" tabIndex={-1}>
         <div className="nutrition-toolbar">
-          <a className="nutrition-back" href="./#work"><span aria-hidden="true">←</span> {t.back}</a>
+          <a className="nutrition-back" href="./#work"><CaseBackArrow /><span>{t.back}</span></a>
           <nav className="nutrition-language" aria-label={t.language}>
             <a href={nutritionUrl('en')} lang="en" hrefLang="en" aria-current={language === 'en' ? 'page' : undefined}>EN</a>
             <a href={nutritionUrl('ru')} lang="ru" hrefLang="ru" aria-current={language === 'ru' ? 'page' : undefined}>RU</a>

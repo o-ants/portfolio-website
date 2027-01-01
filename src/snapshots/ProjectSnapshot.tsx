@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { CaseBackArrow } from '../CaseBackLink'
 import { ProjectArrow, RelatedProjects } from '../OtherProjects'
 import { snapshots } from './content'
 import type { SnapshotId } from './route'
@@ -71,7 +72,7 @@ export default function ProjectSnapshot({ id }: { id: SnapshotId }) {
       <div className="snapshot-content">
         <header className="snapshot-header">
           <div className="snapshot-navigation">
-            <a href={`${import.meta.env.BASE_URL}#other`}>← Back to Projects</a>
+            <a href={`${import.meta.env.BASE_URL}#other`}><CaseBackArrow /><span>Back to Projects</span></a>
             {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="snapshot-live-project"><span>Live project</span><ProjectArrow /></a>}
           </div>
           <ul className="snapshot-tags" aria-label="Project tags">

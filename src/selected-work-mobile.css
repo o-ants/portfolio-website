@@ -1,7 +1,6 @@
 .work-mobile-list {
   display: grid;
   gap: 24px;
-  margin-inline: calc(8px - var(--page-gutter, 24px));
 }
 
 .work-mobile-card {

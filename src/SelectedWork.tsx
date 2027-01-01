@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, typ
 import { copy, type Language } from './content'
 import { clamp, deckFoldAngle, deckPose, mix, swipeSteps } from './deckMotion'
 import { selectedProjects } from './selectedProjects'
+import { CaseBackArrow } from './CaseBackLink'
 import { ProjectArrow } from './OtherProjects'
 import './selected-work-mobile.css'
 import { nutritionTitles } from './nutrition/content'
@@ -528,7 +529,7 @@ function DesktopSelectedWork({ language }: { language: Language }) {
         <div ref={detailPanel} className="work-detail" onTouchStart={event => startTouch(event, true)}
           onTouchEnd={event => finishTouch(event, true)} onTouchCancel={() => { touch.current = null }}>
           <div className="work-detail-nav">
-            <button ref={back} type="button" onClick={() => void close()}>← {language === 'ru' ? 'К проектам' : 'Back to projects'}</button>
+            <button ref={back} type="button" onClick={() => void close()}><CaseBackArrow /><span>{language === 'ru' ? 'К проектам' : 'Back to projects'}</span></button>
             <span>{text.details}</span>
           </div>
           {project && detail !== null && <div className="work-detail-body">

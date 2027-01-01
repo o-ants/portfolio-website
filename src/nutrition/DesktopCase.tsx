@@ -1,3 +1,4 @@
+import { CaseBackArrow } from '../CaseBackLink'
 import { CaseNavigation } from '../CaseNavigation'
 import { useEffect, type ReactNode } from 'react'
 import { PortfolioFooter } from '../PortfolioSections'
@@ -69,7 +70,7 @@ export default function DesktopCase() {
       <a className="skip-link" href="#nutrition-main">Skip to content</a>
       <main id="nutrition-main" className="na-main" tabIndex={-1}>
         <section className="na-hero" aria-labelledby="nutrition-title">
-          <a className="na-back" href="./#work">{copy[720650]}</a>
+          <a className="na-back" href="./#work"><CaseBackArrow /><span>{copy[720650]}</span></a>
           <div className="na-hero-copy">
             <ul className="na-tags" aria-label="Project categories">
               {[720654, 720656, 720658, 720660].map(id => <li key={id}>{copy[id]}</li>)}
