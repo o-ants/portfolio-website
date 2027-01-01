@@ -1,6 +1,6 @@
 // English portfolio copy from the approved Nutrition Assistant desktop frame.
 export const desktopCopy = {
-  "720650": "←  Back to projects",
+  "720650": "Back to projects",
   "720654": "X5 Group",
   "720656": "FoodTech",
   "720658": "E-Grocery",

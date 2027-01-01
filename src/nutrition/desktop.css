@@ -40,7 +40,7 @@
 .na-section-heading h2 { margin-top: 24px; }
 .na-section-heading p:not(.na-label) { max-width: 1120px; }
 .na-back {
-  display: inline-flex; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: 1px solid var(--na-rule); border-radius: 999px;
   background: var(--na-surface);
 }
