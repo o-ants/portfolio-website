@@ -6,8 +6,7 @@ import delivery from './assets/other-projects/delivery-front.svg'
 import banking from './assets/other-projects/banking.png'
 import deliveryBack from './assets/other-projects/delivery-back.svg'
 import recipes from './assets/other-projects/recipes.png'
-import mealCover from './assets/other-projects/snapshots/meal-cover.webp'
-import mealHomeCover from './assets/other-projects/snapshots/meal-home-cover.webp'
+import mealCover from './assets/other-projects/snapshots/meal-home-cover.webp'
 import eventFront from './assets/other-projects/snapshots/event-front.webp'
 import eventBack from './assets/other-projects/snapshots/event-back.webp'
 import { snapshots } from './snapshots/content'
@@ -36,9 +35,8 @@ export function ProjectArrow({ size = 16 }: { size?: number }) {
   )
 }
 
-export function OtherProjectCard({ index, duplicate = false, related = false }: { index: number; duplicate?: boolean; related?: boolean }) {
+export function OtherProjectCard({ index, duplicate = false }: { index: number; duplicate?: boolean }) {
   const project = projects[index]
-  const image = !related && snapshotIds[index] === 'weekly-meal-planner' ? mealHomeCover : project.image
   return (
     <article className="folio-small-card" data-project={snapshotIds[index]} aria-hidden={duplicate || undefined}>
       <div className="folio-small-content">
@@ -50,7 +48,7 @@ export function OtherProjectCard({ index, duplicate = false, related = false }: 
         <p>{project.text.replace(/\.$/, '')}</p>
       </div>
       <div className={`folio-card-visual${project.backImage ? ' is-mobile' : ''}`}>
-        <div className="folio-screen"><img src={image} alt="" draggable="false" /></div>
+        <div className="folio-screen"><img src={project.image} alt="" draggable="false" /></div>
         {project.backImage && <div className="folio-screen is-back"><img src={project.backImage} alt="" draggable="false" /></div>}
       </div>
     </article>
@@ -64,7 +62,7 @@ export function RelatedProjects({ active }: { active: SnapshotId }) {
     <section className="snapshot-related" aria-label="Next projects">
       <h2>Next projects</h2>
       <div className="snapshot-related-cards">
-        {related.map(index => <OtherProjectCard key={snapshotIds[index]} index={index} related />)}
+        {related.map(index => <OtherProjectCard key={snapshotIds[index]} index={index} />)}
       </div>
     </section>
   )

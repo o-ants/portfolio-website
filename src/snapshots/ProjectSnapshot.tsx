@@ -16,10 +16,17 @@ function WebPreview({ title, src, width, height }: {
   const viewport = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const scrollPosition = useRef(0)
+  const restoreFocus = useRef(false)
   const [expanded, setExpanded] = useState(false)
 
   useLayoutEffect(() => {
-    if (!expanded && viewport.current) viewport.current.scrollTop = scrollPosition.current
+    if (expanded || !viewport.current) return
+    viewport.current.scrollTop = scrollPosition.current
+    if (restoreFocus.current) {
+      restoreFocus.current = false
+      frame.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      toggle.current?.focus({ preventScroll: true })
+    }
   }, [expanded])
 
   function showFullPage() {
@@ -28,9 +35,8 @@ function WebPreview({ title, src, width, height }: {
   }
 
   function showScrollPreview() {
+    restoreFocus.current = true
     setExpanded(false)
-    frame.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
-    toggle.current?.focus({ preventScroll: true })
   }
 
   return (
@@ -45,7 +51,7 @@ function WebPreview({ title, src, width, height }: {
       <div className="snapshot-web-viewport" id={viewportId} ref={viewport} tabIndex={expanded ? undefined : 0} role="region" aria-labelledby={titleId}>
         <img src={src} width={width} height={height} alt={`${title} website screenshot`} loading="lazy" decoding="async" />
       </div>
-      {expanded && <button className="snapshot-collapse-bottom" type="button" onClick={showScrollPreview}>Back to scroll preview</button>}
+      {expanded && <button className="snapshot-collapse-bottom" type="button" aria-controls={viewportId} onClick={showScrollPreview}>Back to scroll preview</button>}
     </section>
   )
 }

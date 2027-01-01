@@ -24,8 +24,9 @@
   min-height: 24px;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   font-size: 16px;
   font-weight: 500;
   color: #ebebeb;
@@ -35,11 +36,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.snapshot-navigation a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .snapshot-tags {
@@ -103,32 +99,34 @@
   background: #111;
   box-shadow: inset 0 0 0 1px #343434;
   padding: 0 16px 16px;
-  scroll-margin-top: 12px;
+  scroll-margin-top: 76px;
 }
 
 .snapshot-web-bar {
   display: flex;
   align-items: center;
   min-height: 54px;
-  gap: 20px;
+  gap: 8px;
 }
 
 .snapshot-web-bar h2 { margin-right: auto; font-size: 14px; font-weight: 500; }
 .snapshot-scroll-cue { color: #a0a0a0; font-size: 12px; }
-.snapshot-web button { border: 1px solid #343434; border-radius: 8px; padding: 8px 14px; background: #171717; font-size: 13px; font-weight: 500; }
+.snapshot-web button { flex-shrink: 0; white-space: nowrap; border: 1px solid #343434; border-radius: 8px; padding: 6px 10px; min-height: 36px; background: #171717; font-size: 13px; font-weight: 500; }
 .snapshot-web button:hover { background: #252525; }
 .snapshot-web button:focus-visible, .snapshot-web-viewport:focus-visible { outline: 2px solid #aaa; outline-offset: 2px; }
 
 .snapshot-web-viewport {
-  max-height: 720px;
-  overflow: auto;
-  overscroll-behavior-y: contain;
+  min-height: 0;
+  overflow: hidden;
   border-radius: 12px;
   background: #ececec;
 }
 
 .snapshot-web-viewport img { display: block; width: 100%; height: auto; }
-.snapshot-web[data-expanded="true"] .snapshot-web-viewport { max-height: none; overflow: clip; }
+.snapshot-web[data-expanded="false"] .snapshot-web-viewport {
+  max-height: min(600px, 60svh);
+  overflow-y: auto;
+}
 .snapshot-collapse-bottom { display: block; margin: 16px 0 0 auto; }
 
 .snapshot-related { border-top: 1px solid #303030; padding-top: 40px; }
@@ -170,7 +168,8 @@
   .snapshot-description { font-size: 20px; line-height: 29px; }
   .snapshot-overview { grid-template-columns: 1fr; gap: 24px; }
   .snapshot-scroll-cue { display: none; }
-  .snapshot-web-viewport { max-height: 76svh; }
+  .snapshot-web[data-expanded="false"] .snapshot-web-viewport { max-height: min(420px, 52svh); }
+  .snapshot-web-bar { flex-wrap: wrap; padding-block: 8px; }
   .snapshot-related .folio-small-card,
   .snapshot-related .folio-card-visual,
   .snapshot-related .folio-card-visual.is-mobile { height: auto; }
@@ -189,17 +188,19 @@
   justify-content: center;
   gap: 8px;
   width: fit-content;
-  min-height: 44px;
-  padding: 10px 18px;
+  min-height: 40px;
+  padding: 6px 12px;
+  white-space: nowrap;
   border: 1px solid #8c8c8c;
   border-radius: 999px;
   background: #111017;
   color: #f5f3ee;
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 14px;
+  line-height: 20px;
   text-decoration: none;
   transition: background .2s, border-color .2s, box-shadow .2s, color .2s;
 }
+.snapshot-navigation a:is(:hover, :focus-visible, :active) { text-decoration: none; }
 @media (hover: hover) {
   .snapshot-navigation a:hover {
     color: #f5f0ff;

@@ -861,3 +861,30 @@
     line-height: 16px;
   }
 }
+
+@media (max-width: 760px) {
+  .folio-small-card[data-project="event-calendar"] .folio-card-visual.is-mobile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 8px;
+    flex-grow: 0;
+    aspect-ratio: auto;
+    max-height: none;
+    margin-bottom: 12px;
+  }
+
+  .folio-small-card[data-project="event-calendar"] .folio-screen,
+  .folio-small-card[data-project="event-calendar"] .folio-screen.is-back {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 5px;
+    border-bottom: 1px solid #ffffff20;
+    border-radius: 16px;
+  }
+
+  .folio-small-card[data-project="event-calendar"] .folio-screen img {
+    border-radius: 10px;
+  }
+}
