@@ -40,3 +40,28 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .case-navigation a { transition: none; } }
+
+@media (max-width: 760px) {
+  .case-navigation {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+    min-height: 0;
+    gap: 8px;
+    border-radius: 24px;
+  }
+
+  .case-navigation a {
+    min-height: 48px;
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .case-navigation a > span {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .case-navigation .case-navigation-home { min-height: 40px; }
+}

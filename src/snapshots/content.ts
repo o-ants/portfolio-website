@@ -7,7 +7,10 @@ import read from '../assets/other-projects/snapshots/read.webp'
 import meal1 from '../assets/other-projects/snapshots/meal-1.webp'
 import meal2 from '../assets/other-projects/snapshots/meal-2.webp'
 import meal3 from '../assets/other-projects/snapshots/meal-3.webp'
-import eventMobile from '../assets/other-projects/snapshots/event-mobile.webp'
+import eventVenue from '../assets/other-projects/snapshots/event-screen-venue.webp'
+import eventList from '../assets/other-projects/snapshots/event-screen-list.webp'
+import eventHome from '../assets/other-projects/snapshots/event-screen-home.webp'
+import eventDetail from '../assets/other-projects/snapshots/event-screen-detail.webp'
 import eventDesktop from '../assets/other-projects/snapshots/event-desktop.webp'
 import ratios from '../assets/other-projects/snapshots/banking-ratios.webp'
 import integration from '../assets/other-projects/snapshots/banking-integration.webp'
@@ -35,6 +38,7 @@ type Snapshot = {
   outcomeTitle?: string
   liveUrl?: string
   webPreviews?: Visual[]
+  phoneVisuals?: Visual[]
   visuals?: Visual[]
 }
 
@@ -61,8 +65,8 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
     task: 'Make it easier for customers to transport heavy groceries without carrying them home.',
     contribution: 'Designed the end-to-end UX/UI flow, covering delivery setup, address selection, order confirmation, and edge cases.',
     outcome: 'Completed the design of the delivery journey, including its main scenarios and exception states.',
-    visuals: [
-            { title: 'Delivery introduction', src: deliveryStart, width: 706, height: 1568 },
+    phoneVisuals: [
+      { title: 'Delivery introduction', src: deliveryStart, width: 706, height: 1568 },
       { title: 'Pickup and delivery addresses', src: deliveryAddress, width: 706, height: 1568 },
       { title: 'Delivery time and order', src: deliveryTime, width: 706, height: 1568 },
       { title: 'Completed delivery and feedback', src: deliveryComplete, width: 706, height: 1568 },
@@ -106,8 +110,13 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
     task: "Make it easy for customers to discover upcoming events and plan their store visits.",
     contribution: "Designed the UX/UI of the event calendar, including date selection, event filters, venue navigation, and event cards.",
     outcome: "Launched a digital event calendar for Perekrestok’s flagship supermarket at Afimall City.",
+    phoneVisuals: [
+      { title: 'Flagship store calendar', src: eventVenue, width: 450, height: 1002 },
+      { title: 'Upcoming events list', src: eventList, width: 450, height: 1002 },
+      { title: 'Calendar home and date filters', src: eventHome, width: 450, height: 1002 },
+      { title: 'Event details', src: eventDetail, width: 450, height: 1002 },
+    ],
     visuals: [
-      { title: 'Event calendar on mobile', src: eventMobile, width: 1280, height: 655 },
       { title: 'Event calendar on desktop', src: eventDesktop, width: 1280, height: 838 },
     ],
   },
