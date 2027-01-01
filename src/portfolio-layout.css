@@ -871,7 +871,6 @@
     flex-grow: 0;
     aspect-ratio: auto;
     max-height: none;
-    margin-bottom: 12px;
   }
 
   .folio-small-card[data-project="event-calendar"] .folio-screen,
@@ -879,12 +878,12 @@
     position: static;
     width: 100%;
     height: auto;
-    padding: 5px;
-    border-bottom: 1px solid #ffffff20;
-    border-radius: 16px;
+    padding: 5px 5px 0;
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
   }
 
   .folio-small-card[data-project="event-calendar"] .folio-screen img {
-    border-radius: 10px;
+    border-radius: 10px 10px 0 0;
   }
 }
