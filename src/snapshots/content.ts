@@ -104,7 +104,7 @@ export const snapshots: Record<SnapshotId, Snapshot> = {
   },
   'event-calendar': {
     title: "Event Calendar — Perekrestok",
-    company: "Pyaterochka",
+    company: "Perekrestok",
     tags: ["Retail","Event Discovery","B2C"],
     description: "A mobile-friendly event calendar helping customers discover culinary workshops, tastings, and other in-store experiences.",
     task: "Make it easy for customers to discover upcoming events and plan their store visits.",
